@@ -28,14 +28,14 @@ export const metadata: Metadata = {
     template: '%s · Zi Wei Insight',
   },
   description:
-    '精准紫微斗数排盘，克制的白话解读。注册即享一次免费基础解读，保存在你的私人账户。',
+    '精准紫微斗数排盘，克制的白话解读。无需注册即可排盘，先看基础解读；注册后可保存并解锁完整报告。',
   applicationName: 'Zi Wei Insight',
   keywords: ['紫微斗数', '命盘', '排盘', 'Zi Wei Dou Shu', 'astrology', 'birth chart'],
   openGraph: {
     type: 'website',
     siteName: 'Zi Wei Insight',
     title: 'Zi Wei Insight · 紫微光年',
-    description: '精准紫微斗数排盘，克制的白话解读。注册即享一次免费基础解读。',
+    description: '精准紫微斗数排盘，克制的白话解读。无需注册即可排盘，先看基础解读。',
     url: '/',
     locale: 'zh_CN',
   },

@@ -81,7 +81,7 @@ export function Home() {
               {t(lang, 'heroSub')}
             </p>
             <div className="hero-actions" data-reveal style={revealDelay('.34s')}>
-              <Link href={signedIn ? '/account?v=3' : '/auth?next=%2Fchart%2Fnew'} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: signedIn ? 'hero_account' : 'hero_free_chart' })}>
+              <Link href={signedIn ? '/account?v=3' : '/chart/new'} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: signedIn ? 'hero_account' : 'hero_free_chart' })}>
                 {signedIn ? t(lang, 'account') : t(lang, 'ctaFreeChart')}
                 <span className="arw" aria-hidden="true">→</span>
               </Link>
@@ -262,7 +262,7 @@ export function Home() {
             <h2>{t(lang, 'finalTitle')}</h2>
             <p>{t(lang, 'finalBody')}</p>
             <div className="final-actions">
-              <Link href={signedIn ? '/account?v=3' : '/auth?next=%2Fchart%2Fnew'} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: signedIn ? 'final_account' : 'final_free_chart' })}>
+              <Link href={signedIn ? '/account?v=3' : '/chart/new'} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: signedIn ? 'final_account' : 'final_free_chart' })}>
                 {signedIn ? t(lang, 'account') : t(lang, 'ctaFreeChart')}
                 <span className="arw" aria-hidden="true">→</span>
               </Link>
