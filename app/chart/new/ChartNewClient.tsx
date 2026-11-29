@@ -94,6 +94,42 @@ const PROFILE_NAME: Record<Lang, string> = {
   zh: '姓名', en: 'Name', es: 'Nombre', fr: 'Nom', de: 'Name', ja: 'お名前',
 };
 
+/**
+ * 登录跳转前把已填表单暂存在本标签页（sessionStorage），登录回来后回填。
+ * 只暂存「填新资料」模式：已保存档案走 profileId，登录后仍在服务端，不需要暂存。
+ */
+const CHART_DRAFT_KEY = 'ziwei_chart_draft_v1';
+
+type ChartDraft = {
+  mode: 'new';
+  full: boolean;
+  label: string;
+  birthDate: string;
+  birthTime: string;
+  timeKnown: boolean;
+  birthPlace: string;
+  timezone: string;
+  longitude: string;
+  cityPicked: boolean;
+  pickedCityTz: string;
+  gender: 'male' | 'female';
+  saveAsProfile: boolean;
+};
+
+function readChartDraft(): ChartDraft | null {
+  try {
+    const raw = window.sessionStorage.getItem(CHART_DRAFT_KEY);
+    const draft = raw ? (JSON.parse(raw) as ChartDraft) : null;
+    return draft && draft.mode === 'new' && draft.birthDate && draft.birthPlace ? draft : null;
+  } catch {
+    return null;
+  }
+}
+
+function clearChartDraft() {
+  try { window.sessionStorage.removeItem(CHART_DRAFT_KEY); } catch { /* 隐私模式下无法访问存储时忽略 */ }
+}
+
 export default function NewChartPage() {
   const { lang } = useLang();
   const s = S[lang];
@@ -132,6 +168,10 @@ export default function NewChartPage() {
   const [stage, setStage] = useState(0);
   const [error, setError] = useState('');
   const [idempotencyKey] = useState(() => crypto.randomUUID());
+
+  // 登录跳转回来后的续跑标记：回填完成后自动提交一次（full 模式不自动提交）。
+  const [resumeDraft, setResumeDraft] = useState(false);
+  const resumedRef = useRef(false);
 
   // 生成通常要一分钟：给用户一个可感知的阶段，而不是一个转圈的按钮。
   useEffect(() => {
@@ -193,6 +233,25 @@ export default function NewChartPage() {
       if (list.length) setSelectedId(list[0].id);
       else setMode('new');
       setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai');
+
+      // 刚才因为未登录被弹去登录页：把提交前的表单原样填回来。
+      const draft = readChartDraft();
+      if (draft) {
+        setMode('new');
+        setLabel(draft.label);
+        setBirthDate(draft.birthDate);
+        setBirthTime(draft.birthTime);
+        setTimeKnown(draft.timeKnown);
+        setBirthPlace(draft.birthPlace);
+        setTimezone(draft.timezone);
+        setLongitude(draft.longitude);
+        setCityPicked(draft.cityPicked);
+        setPickedCityTz(draft.pickedCityTz);
+        setGender(draft.gender);
+        setSaveAsProfile(draft.saveAsProfile);
+        // 完整解读生成即消耗权益，登录后只回填、不自动下单。
+        setResumeDraft(!draft.full);
+      }
     });
   }, [router]);
 
@@ -209,10 +268,21 @@ export default function NewChartPage() {
     if (cityPicked) { setCityPicked(false); setLongitude(''); setPickedCityTz(''); }
   }
 
+  /** 跳登录前暂存表单，避免用户回来重新填一遍（登录是当前最大的流失点）。 */
+  function saveChartDraft() {
+    if (mode !== 'new') return;
+    const draft: ChartDraft = {
+      mode: 'new', full: fullMode, label, birthDate, birthTime, timeKnown,
+      birthPlace, timezone, longitude, cityPicked, pickedCityTz, gender, saveAsProfile,
+    };
+    try { window.sessionStorage.setItem(CHART_DRAFT_KEY, JSON.stringify(draft)); } catch { /* 隐私模式下无法访问存储时忽略 */ }
+  }
+
   async function submit() {
     setBusy(true); setError('');
     // 完整解读必须登录后才可购买/生成。
     if (fullMode && anonymous) {
+      saveChartDraft();
       router.replace('/auth?next=%2Fchart%2Fnew%3Ffull%3D1');
       return;
     }
@@ -292,7 +362,11 @@ export default function NewChartPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        if (data.error === 'NEED_LOGIN') router.replace('/auth?next=%2Fchart%2Fnew%3Fv%3D3');
+        if (data.error === 'NEED_LOGIN') {
+          // 已填的出生资料带到登录后继续用，不在这一步丢掉。
+          saveChartDraft();
+          router.replace('/auth?next=%2Fchart%2Fnew%3Fv%3D3');
+        }
         else if (data.error === 'FREE_USED') setError(t(lang, 'freeUsed'));
         else if (data.error === 'PAYMENT_REQUIRED') router.push('/full-preview?v=3');
         else if (data.error === 'NEED_VERIFY') setError('__NEED_VERIFY__');
@@ -327,6 +401,18 @@ export default function NewChartPage() {
       setBusy(false);
     }
   }
+
+  // 登录回来、表单已回填：自动接上刚才那一次提交（只跑一次，成功后清掉暂存）。
+  useEffect(() => {
+    if (!resumeDraft || resumedRef.current) return;
+    if (anonymous || busy || mode !== 'new' || !birthDate || !birthPlace || !timezone) return;
+    resumedRef.current = true;
+    setResumeDraft(false);
+    clearChartDraft();
+    void submit();
+    // submit 依赖的表单状态都在依赖列表里，不需要把它自身加进依赖。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeDraft, anonymous, busy, mode, birthDate, birthPlace, timezone]);
 
   function profileSummary(p: DemoBirthProfile) {
     const date = p.birthDate;
