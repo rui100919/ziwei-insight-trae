@@ -326,6 +326,75 @@ async function checkGsc() {
   say('');
 }
 
+// —————————————————— 注册与转化（Supabase，只读） ——————————————————
+/**
+ * 为什么单独拉一次：注册、报告、订单三个数在 Plausible / GSC 里都看不到，
+ * 想知道「有没有人来、有没有人买」，只能直接读库。
+ * 用 service role key 只做 select，不写任何数据。
+ */
+async function checkAccounts() {
+  const base = (env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
+  const key = env.SUPABASE_SERVICE_ROLE_KEY || '';
+  say('### 注册与转化（Supabase，只读）');
+  say('');
+  if (!base || !key) {
+    flag('WARN', '未配置 Supabase 服务端密钥，注册/报告/订单本节跳过');
+    say('_未配置 Supabase 服务端密钥，跳过。_');
+    say('');
+    return;
+  }
+
+  const headers = { apikey: key, Authorization: `Bearer ${key}` };
+  const get = async (path) => {
+    const res = await fetch(`${base}${path}`, { headers });
+    if (!res.ok) throw new Error(`${path} → ${res.status}`);
+    return res.json();
+  };
+
+  const [usersRaw, reports, orders] = await Promise.all([
+    get('/auth/v1/admin/users?per_page=1000'),
+    get('/rest/v1/reports?select=created_at&order=created_at.desc&limit=1000'),
+    get('/rest/v1/orders?select=status,amount,currency,created_at&order=created_at.desc&limit=1000'),
+  ]);
+
+  const users = usersRaw.users || usersRaw;
+  const day = (value) => String(value).slice(0, 10);
+  const start = daysAgo(7);
+  const prevStart = daysAgo(14);
+  const count = (rows, field, from, to) => rows.filter((r) => day(r[field]) >= from && day(r[field]) < to).length;
+
+  const signupNow = count(users, 'created_at', start, daysAgo(-1));
+  const signupPrev = count(users, 'created_at', prevStart, start);
+  const reportNow = count(reports, 'created_at', start, daysAgo(-1));
+  const reportPrev = count(reports, 'created_at', prevStart, start);
+  const paid = orders.filter((o) => o.status === 'paid');
+  const paidNow = count(paid, 'created_at', start, daysAgo(-1));
+  const pending = orders.filter((o) => o.status === 'pending').length;
+
+  say('| 指标 | 近 7 天 | 前 7 天 | 累计 |');
+  say('| --- | --- | --- | --- |');
+  say(`| 新注册 | ${signupNow} | ${signupPrev} | ${users.length} |`);
+  say(`| 新报告 | ${reportNow} | ${reportPrev} | ${reports.length} |`);
+  say(`| 已付款订单 | ${paidNow} | ${count(paid, 'created_at', prevStart, start)} | ${paid.length} |`);
+  say('');
+
+  const byDay = {};
+  for (const u of users) {
+    const d = day(u.created_at);
+    if (d >= start) byDay[d] = (byDay[d] || 0) + 1;
+  }
+  if (Object.keys(byDay).length) {
+    say(`近 7 天注册分布：${Object.entries(byDay).sort().map(([d, n]) => `${d.slice(5)} ×${n}`).join('　')}`);
+  } else {
+    say(`近 7 天无新注册（最近一次：${users.length ? day(users.map((u) => u.created_at).sort().at(-1)) : '—'}）`);
+  }
+  say('');
+
+  if (signupNow === 0) flag('WARN', '近 7 天 0 新注册：先看收录与首单，不要急着改注册流程');
+  if (paid.length > 0) flag('INFO', `累计 ${paid.length} 笔已付款订单，请到支付后台核对是否为真实用户（排除自测）`);
+  if (pending > 0) flag('WARN', `有 ${pending} 笔 pending 订单：可能是拉起支付未完成，属正常，但数量上升要看支付页`);
+}
+
 // —————————————————— 主流程 ——————————————————
 async function main() {
   say(`# 数据体检 · ${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })}`);
@@ -343,6 +412,11 @@ async function main() {
     await checkGsc();
   } catch (error) {
     flag('ALERT', `GSC 拉数失败：${error.message}`);
+  }
+  try {
+    await checkAccounts();
+  } catch (error) {
+    flag('ALERT', `账号数据拉取失败：${error.message}`);
   }
 
   say('## 需要处理');
