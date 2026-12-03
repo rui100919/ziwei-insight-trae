@@ -371,17 +371,20 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
   const caveatsSuffix = opts?.variant === 'preview' ? L(CAVEATS_PREVIEW) : L(CAVEATS_DEMO);
   const caveats = L(CAVEATS_INTRO) + timePlain + dstPlain + L(CAVEATS_MIDDLE) + caveatsSuffix;
 
-  // 节选：只给总述与性格两段。优势、边界说明与后续引导留到注册后，注册才换得到东西。
+  // 节选：总述 + 性格两段，优势只放第一句（让节选看起来是被截断，而不是没写完），
+  // 完整的优势、边界说明与后续引导留到注册后。
   if (opts?.variant === 'teaser') {
+    const firstSentence = (text: string) => text.match(/^[^。！？.!?]+[。！？.!?]?/)?.[0] || text;
+    const strengthsLead = firstSentence(L(STRENGTHS_PREFIX) + talents);
     const TEASER_NOTE: Record<Lang, string> = {
-      zh: '以上是这份基础解读的前两段。注册后可以看到完整的基础解读——你的优势、需要注意的地方，以及这份解读到哪里为止。仍然免费，也只描述倾向，不做预言。',
-      en: 'Those are the first two parts of the basic reading. Sign in to see the rest — your strengths, the points worth watching, and where this reading stops. Still free, still descriptive only.',
-      es: 'Estas son las dos primeras partes de la lectura básica. Regístrate para ver el resto: tus puntos fuertes, lo que conviene vigilar y hasta dónde llega esta lectura. Sigue siendo gratis y solo descriptiva.',
-      fr: 'Voici les deux premières parties de la lecture de base. Inscrivez-vous pour voir la suite : vos points forts, ce qui mérite attention et jusqu’où va cette lecture. Toujours gratuit, toujours descriptif.',
-      de: 'Das sind die ersten zwei Teile der Basisdeutung. Registriere dich, um den Rest zu sehen: deine Stärken, worauf zu achten ist und wo diese Deutung endet. Weiterhin kostenlos und rein beschreibend.',
-      ja: 'ここまでが基礎解読の前の2つです。登録すると残り——得意なこと、気をつけたい点、この解読がどこまでを扱うか——を読めます。無料のままで、傾向を述べるだけです。',
+      zh: '以上是这份基础解读的开头，优势只说到一句。注册后可以看完整版本——完整的优势、需要注意的地方，以及这份解读到哪里为止。仍然免费，也不主动发邮件。',
+      en: 'That is the opening of the basic reading; the strengths part stops after one sentence. Sign in to see the rest — the full strengths, the points worth watching, and where this reading ends. Still free, no unprompted email.',
+      es: 'Ese es el comienzo de la lectura básica; la parte de fortalezas se corta tras una frase. Regístrate para ver el resto: todas tus fortalezas, lo que conviene vigilar y hasta dónde llega esta lectura. Sigue siendo gratis y sin correos no solicitados.',
+      fr: 'Voici le début de la lecture de base ; la partie « points forts » s’arrête après une phrase. Inscrivez-vous pour voir la suite : tous vos points forts, ce qui mérite attention et jusqu’où va cette lecture. Toujours gratuit, sans e-mail non sollicité.',
+      de: 'Das ist der Anfang der Basisdeutung; der Teil zu den Stärken endet nach einem Satz. Registriere dich für den Rest: alle Stärken, worauf zu achten ist und wo diese Deutung endet. Weiterhin kostenlos, ohne unaufgeforderte E-Mails.',
+      ja: 'ここまでが基礎解読の冒頭で、得意なことは一文だけです。登録すると残り——得意なことの全体、気をつけたい点、この解読がどこまでを扱うか——を読めます。無料のままで、勝手にメールを送ることもありません。',
     };
-    return { overview, personality, strengths: '', caveats: L(TEASER_NOTE), teaser: true as const };
+    return { overview, personality, strengths: strengthsLead, caveats: L(TEASER_NOTE), teaser: true as const };
   }
 
   return { overview, personality, strengths, caveats };
