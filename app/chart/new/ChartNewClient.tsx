@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { demoStore, isDemoMode, type DemoBirthProfile, type DemoReport } from '@/lib/demo';
 import { chartCacheKey } from '@/lib/chart-cache';
+import { clearChartDraft, readChartDraft, writeChartDraft, type ChartDraft } from '@/lib/chart-draft';
 import { CityPicker } from '@/components/CityPicker';
 import { cityName, type City } from '@/lib/cities';
 import { t, type Lang } from '@/lib/i18n';
@@ -93,42 +94,6 @@ const S: Record<Lang, {
 const PROFILE_NAME: Record<Lang, string> = {
   zh: '姓名', en: 'Name', es: 'Nombre', fr: 'Nom', de: 'Name', ja: 'お名前',
 };
-
-/**
- * 登录跳转前把已填表单暂存在本标签页（sessionStorage），登录回来后回填。
- * 只暂存「填新资料」模式：已保存档案走 profileId，登录后仍在服务端，不需要暂存。
- */
-const CHART_DRAFT_KEY = 'ziwei_chart_draft_v1';
-
-type ChartDraft = {
-  mode: 'new';
-  full: boolean;
-  label: string;
-  birthDate: string;
-  birthTime: string;
-  timeKnown: boolean;
-  birthPlace: string;
-  timezone: string;
-  longitude: string;
-  cityPicked: boolean;
-  pickedCityTz: string;
-  gender: 'male' | 'female';
-  saveAsProfile: boolean;
-};
-
-function readChartDraft(): ChartDraft | null {
-  try {
-    const raw = window.sessionStorage.getItem(CHART_DRAFT_KEY);
-    const draft = raw ? (JSON.parse(raw) as ChartDraft) : null;
-    return draft && draft.mode === 'new' && draft.birthDate && draft.birthPlace ? draft : null;
-  } catch {
-    return null;
-  }
-}
-
-function clearChartDraft() {
-  try { window.sessionStorage.removeItem(CHART_DRAFT_KEY); } catch { /* 隐私模式下无法访问存储时忽略 */ }
-}
 
 export default function NewChartPage() {
   const { lang } = useLang();
@@ -275,7 +240,7 @@ export default function NewChartPage() {
       mode: 'new', full: fullMode, label, birthDate, birthTime, timeKnown,
       birthPlace, timezone, longitude, cityPicked, pickedCityTz, gender, saveAsProfile,
     };
-    try { window.sessionStorage.setItem(CHART_DRAFT_KEY, JSON.stringify(draft)); } catch { /* 隐私模式下无法访问存储时忽略 */ }
+    writeChartDraft(draft);
   }
 
   async function submit() {

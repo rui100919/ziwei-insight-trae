@@ -60,7 +60,15 @@ export type DemoReport = {
   /** 命盘缓存键：同一份出生资料再次提交时，直接复用这份报告。 */
   cacheKey?: string;
   /** 生成这份报告所用的出生档案快照，用于列表摘要与报告页标注。 */
-  profile?: { label: string; birthDate: string; birthTime: string; birthPlace: string; timezone: string; timeKnown: boolean };
+  profile?: {
+    label: string; birthDate: string; birthTime: string; birthPlace: string;
+    timezone: string; timeKnown: boolean;
+    /** 经度与性别随快照带回，匿名报告页跳注册时用来还原同一份排盘输入。 */
+    longitude?: string;
+    gender?: 'male' | 'female';
+  };
+  /** 匿名访客的节选报告：正文只有前两段，报告页据此插入注册引导。 */
+  teaser?: boolean;
 };
 
 /** 演示账号预置的两份出生档案，对应参考产品的 My Chart / Mum。 */
@@ -204,11 +212,12 @@ type ChartFacts = {
 /**
  * 基础解读：把引擎算出的星曜翻译成大白话，不调用 AI、不预测、不判吉凶。
  *
- * variant 只影响结尾的说明文字：
- *   - 'demo'（默认）：本地演示环境用，明说「这是演示版」。
- *   - 'preview'：正式环境的未登录访客用，不暴露演示口径，改为引导解锁完整报告。
+ * variant 决定给多少内容：
+ *   - 'demo'（默认）：本地演示环境用，给完整四段，明说「这是演示版」。
+ *   - 'preview'：正式环境用，给完整四段，结尾引导解锁完整报告。
+ *   - 'teaser'：未登录访客用，只给前两段（总述 + 性格），优势与边界留到注册后。
  */
-export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { variant?: 'demo' | 'preview' }) {
+export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { variant?: 'demo' | 'preview' | 'teaser' }) {
   const L = (r: Record<Lang, string>): string => r[lang];
 
   const majorNames = facts.mingPalace?.majorStars ?? [];
@@ -361,6 +370,19 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
   };
   const caveatsSuffix = opts?.variant === 'preview' ? L(CAVEATS_PREVIEW) : L(CAVEATS_DEMO);
   const caveats = L(CAVEATS_INTRO) + timePlain + dstPlain + L(CAVEATS_MIDDLE) + caveatsSuffix;
+
+  // 节选：只给总述与性格两段。优势、边界说明与后续引导留到注册后，注册才换得到东西。
+  if (opts?.variant === 'teaser') {
+    const TEASER_NOTE: Record<Lang, string> = {
+      zh: '以上是这份基础解读的前两段。注册后可以看到完整的基础解读——你的优势、需要注意的地方，以及这份解读到哪里为止。仍然免费，也只描述倾向，不做预言。',
+      en: 'Those are the first two parts of the basic reading. Sign in to see the rest — your strengths, the points worth watching, and where this reading stops. Still free, still descriptive only.',
+      es: 'Estas son las dos primeras partes de la lectura básica. Regístrate para ver el resto: tus puntos fuertes, lo que conviene vigilar y hasta dónde llega esta lectura. Sigue siendo gratis y solo descriptiva.',
+      fr: 'Voici les deux premières parties de la lecture de base. Inscrivez-vous pour voir la suite : vos points forts, ce qui mérite attention et jusqu’où va cette lecture. Toujours gratuit, toujours descriptif.',
+      de: 'Das sind die ersten zwei Teile der Basisdeutung. Registriere dich, um den Rest zu sehen: deine Stärken, worauf zu achten ist und wo diese Deutung endet. Weiterhin kostenlos und rein beschreibend.',
+      ja: 'ここまでが基礎解読の前の2つです。登録すると残り——得意なこと、気をつけたい点、この解読がどこまでを扱うか——を読めます。無料のままで、傾向を述べるだけです。',
+    };
+    return { overview, personality, strengths: '', caveats: L(TEASER_NOTE), teaser: true as const };
+  }
 
   return { overview, personality, strengths, caveats };
 }

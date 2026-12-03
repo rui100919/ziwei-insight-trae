@@ -13,9 +13,15 @@ import { ReportCoverDesktop, type CoverProps, type CoverText } from '@/component
 import { ReportCoverMobile } from '@/components/report/ReportCoverMobile';
 import { Starfield } from '@/components/oriental/Starfield';
 import { trackEvent, E } from '@/lib/analytics';
+import { writeChartDraft } from '@/lib/chart-draft';
 import type { ChartView } from '@/lib/chart-preview';
 
-type Profile = { label: string; birthDate: string; birthTime: string; birthPlace: string; timezone: string; timeKnown: boolean };
+type Profile = {
+  label: string; birthDate: string; birthTime: string; birthPlace: string; timezone: string; timeKnown: boolean;
+  /** 匿名报告带回的排盘输入，注册续跑时用来还原同一份盘。 */
+  longitude?: string;
+  gender?: 'male' | 'female';
+};
 /** 兼容单语言新报告与旧双语报告：palaces / daXian / patterns 两种字段形态都接受。 */
 type CompatPalace = { key: string; title?: string; titleZh?: string; titleEn?: string; text?: string; textZh?: string; textEn?: string };
 type CompatDaXian = { label?: string; labelZh?: string; labelEn?: string; text?: string; textZh?: string; textEn?: string };
@@ -42,6 +48,8 @@ type Report = {
   created_at: string;
   profile?: Profile;
   chart?: ChartView | null;
+  /** 匿名节选报告：正文只有前两段，正文后插入注册引导。 */
+  teaser?: boolean;
 };
 
 /** 报告页局部文案（字典里没有的条目），六语言各自独立翻译。 */
@@ -59,6 +67,16 @@ const S: Record<Lang, ReportStrings> = {
   fr: { chart: 'Thème', backToAccount: 'Mon compte', statusFailed: 'Échec', statusProcessing: 'En cours', statusCompleted: 'Terminé', fullReportTitle: 'Rapport complet Zi Wei', basicReportTitle: 'Lecture de base Zi Wei', savedToAccount: 'Enregistré dans votre compte', savedLocally: 'Enregistré dans ce navigateur', savePdf: 'Enregistrer en PDF', deleteReport: 'Supprimer le rapport', demoReport: 'Rapport de démonstration : le thème et la base de données sont réels, mais le texte provient d’un modèle local. Ajoutez une clé d’IA pour l’interprétation complète.', anonReportNote: 'Cette lecture de base n’est enregistrée que dans ce navigateur. Connectez-vous pour l’enregistrer dans votre compte et débloquer le rapport complet.', entitlement: 'Rédigé en langage simple à partir de votre heure et lieu de naissance. Pour la réflexion personnelle et la recherche culturelle uniquement — pas une prédiction ni un conseil.' },
   de: { chart: 'Horoskop', backToAccount: 'Mein Konto', statusFailed: 'Fehlgeschlagen', statusProcessing: 'In Bearbeitung', statusCompleted: 'Abgeschlossen', fullReportTitle: 'Zi Wei Vollbericht', basicReportTitle: 'Zi Wei Basisdeutung', savedToAccount: 'In deinem Konto gespeichert', savedLocally: 'In diesem Browser gespeichert', savePdf: 'Als PDF speichern', deleteReport: 'Bericht löschen', demoReport: 'Demo-Bericht: Das Horoskop und die Datenbank sind echt, aber der Text stammt aus einer lokalen Vorlage. Füge einen KI-Schlüssel hinzu für die vollständige Deutung.', anonReportNote: 'Diese Basisdeutung wird nur in diesem Browser gespeichert. Melde dich an, um sie in deinem Konto zu speichern und den Vollbericht freizuschalten.', entitlement: 'In einfacher Sprache aus deiner Geburtszeit und deinem Geburtsort erstellt. Nur zur Selbstreflexion und kulturellen Forschung — keine Vorhersage oder Beratung.' },
   ja: { chart: '命盤', backToAccount: 'アカウントに戻る', statusFailed: '生成失敗', statusProcessing: '生成中', statusCompleted: '完了', fullReportTitle: '紫微完全版レポート', basicReportTitle: '紫微基礎解読', savedToAccount: 'アカウントに保存済みです', savedLocally: 'このブラウザに保存済み', savePdf: 'PDFとして保存', deleteReport: 'レポートを削除', demoReport: 'デモレポート：命盤は実際のエンジンで計算されデータも保存されていますが、文章はローカルのテンプレートで生成されています。AIキーを設定すると完全な解読になります。', anonReportNote: 'この基礎解読は現在のブラウザにのみ保存されています。ログインするとアカウントに保存し、完全版レポートを解除できます。', entitlement: '出生時刻と場所に基づいて平易な言葉で記述されています。自己理解と文化研究のみを目的とし、予測や助言ではありません。' },
+};
+
+/** 节选报告的注册引导文案。单独成表，避免改动上面既有的六语言长行。 */
+const TEASER: Record<Lang, { label: string; title: string; body: string; cta: string; sample: string }> = {
+  zh: { label: '节选到此', title: '注册后可以看完整的基础解读', body: '剩下的部分是你的优势、需要注意的地方，以及这份解读到哪儿为止。注册免费，不收费，也不会主动发邮件打扰你。', cta: '注册后继续', sample: '先看样例报告' },
+  en: { label: 'End of excerpt', title: 'Sign in to read the full basic reading', body: 'What is left covers your strengths, the points worth watching, and where this reading stops. Signing up is free — no charge, and no unprompted email.', cta: 'Continue after sign-up', sample: 'See a sample instead' },
+  es: { label: 'Fin del extracto', title: 'Regístrate para leer la lectura básica completa', body: 'Lo que falta cubre tus puntos fuertes, lo que conviene vigilar y hasta dónde llega esta lectura. El registro es gratis: sin cargos y sin correos no solicitados.', cta: 'Continuar tras registrarte', sample: 'Ver un ejemplo' },
+  fr: { label: 'Fin de l’extrait', title: 'Inscrivez-vous pour lire la lecture de base complète', body: 'La suite couvre vos points forts, ce qui mérite attention et jusqu’où va cette lecture. L’inscription est gratuite : aucun frais, aucun e-mail non sollicité.', cta: 'Continuer après inscription', sample: 'Voir un exemple' },
+  de: { label: 'Ende des Auszugs', title: 'Registriere dich für die vollständige Basisdeutung', body: 'Der Rest behandelt deine Stärken, worauf zu achten ist und wo diese Deutung endet. Die Registrierung ist kostenlos – keine Gebühr, keine unaufgeforderten E-Mails.', cta: 'Nach der Registrierung weiterlesen', sample: 'Stattdessen ein Beispiel ansehen' },
+  ja: { label: '抜粋はここまで', title: '登録すると基礎解読の全文が読めます', body: '残りは、得意なこと、気をつけたい点、この解読がどこまでを扱うかです。登録は無料で、料金はかからず、勝手にメールを送ることもありません。', cta: '登録して続きを読む', sample: '代わりにサンプルを見る' },
 };
 
 /**
@@ -212,6 +230,11 @@ export default function ReportPage() {
     });
   }, [id, lang, router]);
 
+  // 节选被看到：量一次，用来观察「看到引导 → 点注册」的转化，不影响渲染。
+  useEffect(() => {
+    if (report?.teaser) trackEvent(E.TEASER_LOCK_VIEW, { lang });
+  }, [report?.teaser, lang]);
+
   // 权益状态：决定基础报告显示「锁定区」还是「完整版入口」，不参与报告内容渲染。
   useEffect(() => {
     let alive = true;
@@ -316,7 +339,33 @@ export default function ReportPage() {
     }
   }
 
+  // 匿名节选 → 注册：把同一份出生资料写进草稿，注册回来在 /chart/new 自动续跑，
+  // 经度与性别随报告快照带回，保证续跑后排出来的是同一张盘。
+  function continueAfterSignup() {
+    trackEvent(E.TEASER_LOCK_CLICK, { from: 'report' });
+    const p = report?.profile;
+    if (p?.birthDate && p?.birthPlace) {
+      writeChartDraft({
+        mode: 'new',
+        full: false,
+        label: p.label || '',
+        birthDate: p.birthDate,
+        birthTime: p.birthTime || '12:00',
+        timeKnown: Boolean(p.timeKnown),
+        birthPlace: p.birthPlace,
+        timezone: p.timezone || 'Asia/Shanghai',
+        longitude: p.longitude ?? '',
+        cityPicked: Boolean(p.longitude),
+        pickedCityTz: p.timezone || '',
+        gender: p.gender === 'female' ? 'female' : 'male',
+        saveAsProfile: true,
+      });
+    }
+    router.push('/auth?next=%2Fchart%2Fnew');
+  }
+
   const isFull = report?.report_type === 'full';
+  const isTeaser = Boolean(!isFull && report?.teaser);
   const fullContent = isFull ? report?.content : null;
   const sections = report?.content
     ? [
@@ -589,6 +638,21 @@ export default function ReportPage() {
                     </div>
                   </section>
                 ))}
+
+                {isTeaser && (
+                  <section className="unlock" aria-labelledby="teaser-lock-title">
+                    <p className="label">{TEASER[lang].label}</p>
+                    <h2 id="teaser-lock-title">{TEASER[lang].title}</h2>
+                    <p>{TEASER[lang].body}</p>
+                    <div className="unlock-actions">
+                      <button type="button" className="btn" onClick={continueAfterSignup}>
+                        {TEASER[lang].cta}
+                        <span className="arw" aria-hidden="true">→</span>
+                      </button>
+                      <Link className="btn-ghost" href="/full-preview?v=3">{TEASER[lang].sample}</Link>
+                    </div>
+                  </section>
+                )}
 
                 {isFull && fullContent?.oneLine && (
                   <section className="chapter" id="oneline">

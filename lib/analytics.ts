@@ -32,6 +32,8 @@ export const E = {
   PAYMENT_START: 'payment_start',
   PAYMENT_SUCCESS: 'payment_success',
   AUTH_REDIRECT: 'auth_redirect',
+  TEASER_LOCK_VIEW: 'teaser_lock_view',
+  TEASER_LOCK_CLICK: 'teaser_lock_click',
 } as const;
 
 export function trackEvent(name: string, props?: TrackProps) {
