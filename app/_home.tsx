@@ -43,7 +43,7 @@ function sealLines(s: string): string[] {
   return s.includes(' ') ? s.split(' ') : Array.from(s);
 }
 
-export function Home({ reportCount }: { reportCount?: number | null }) {
+export function Home() {
   const { lang } = useLang();
   // 已登录时首屏主按钮改为「我的账户」，不再展示无意义的「注册」。
   const [signedIn, setSignedIn] = useState(false);
@@ -92,11 +92,9 @@ export function Home({ reportCount }: { reportCount?: number | null }) {
             <p className="mt-5 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.42)]" data-reveal style={revealDelay('.52s')}>
               {t(lang, 'heroReassure')}
             </p>
-            {typeof reportCount === 'number' && reportCount > 0 && (
-              <p className="mt-2 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.34)]" data-reveal style={revealDelay('.56s')}>
-                {t(lang, 'socialProof').replace('{n}', String(reportCount))}
-              </p>
-            )}
+            <p className="mt-2 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.34)]" data-reveal style={revealDelay('.56s')}>
+              {t(lang, 'engineTrust')}
+            </p>
             <p className="hero-note" data-reveal style={revealDelay('.46s')}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
                 <path d="M12 2.6l2.2 6.1 6.1 2.2-6.1 2.2L12 19.2l-2.2-6.1L3.7 10.9l6.1-2.2z" />
