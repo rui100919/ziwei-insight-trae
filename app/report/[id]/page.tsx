@@ -70,13 +70,13 @@ const S: Record<Lang, ReportStrings> = {
 };
 
 /** 节选报告的注册引导文案。单独成表，避免改动上面既有的六语言长行。 */
-const TEASER: Record<Lang, { label: string; title: string; body: string; cta: string; sample: string }> = {
-  zh: { label: '节选到此', title: '注册后可以看完整的基础解读', body: '上面的优势只说了一句。注册后可以看完整版本——完整的优势、需要注意的地方，以及这份解读到哪儿为止。注册免费，不收费，也不会主动发邮件打扰你。', cta: '注册后继续', sample: '先看样例报告' },
-  en: { label: 'End of excerpt', title: 'Sign in to read the full basic reading', body: 'The strengths part above stops after one sentence. Signing in unlocks the full version — complete strengths, the points worth watching, and where this reading ends. Free, no charge, no unprompted email.', cta: 'Continue after sign-up', sample: 'See a sample instead' },
-  es: { label: 'Fin del extracto', title: 'Regístrate para leer la lectura básica completa', body: 'La parte de fortalezas se corta tras una frase. Al registrarte ves la versión completa: todas tus fortalezas, lo que conviene vigilar y hasta dónde llega esta lectura. Gratis, sin cargos y sin correos no solicitados.', cta: 'Continuar tras registrarte', sample: 'Ver un ejemplo' },
-  fr: { label: 'Fin de l’extrait', title: 'Inscrivez-vous pour lire la lecture de base complète', body: 'La partie « points forts » s’arrête après une phrase. L’inscription donne accès à la version complète : tous vos points forts, ce qui mérite attention et jusqu’où va cette lecture. Gratuit, sans frais, sans e-mail non sollicité.', cta: 'Continuer après inscription', sample: 'Voir un exemple' },
-  de: { label: 'Ende des Auszugs', title: 'Registriere dich für die vollständige Basisdeutung', body: 'Der Teil zu den Stärken endet oben nach einem Satz. Mit der Registrierung siehst du alles: alle Stärken, worauf zu achten ist und wo diese Deutung endet. Kostenlos, keine Gebühr, keine unaufgeforderten E-Mails.', cta: 'Nach der Registrierung weiterlesen', sample: 'Stattdessen ein Beispiel ansehen' },
-  ja: { label: '抜粋はここまで', title: '登録すると基礎解読の全文が読めます', body: '上の「得意なこと」は一文だけです。登録すると全文——得意なことの全体、気をつけたい点、この解読がどこまでを扱うか——が読めます。無料で、料金はかからず、勝手にメールを送ることもありません。', cta: '登録して続きを読む', sample: '代わりにサンプルを見る' },
+const TEASER: Record<Lang, { label: string; title: string; body: string; cta: string; sample: string; payNote: string }> = {
+  zh: { label: '节选到此', title: '注册后可以看完整的基础解读', body: '上面的优势只说了一句。注册后可以看完整版本——完整的优势、需要注意的地方，以及这份解读到哪儿为止。注册免费，不收费，也不会主动发邮件打扰你。', cta: '注册后继续', sample: '先看样例报告', payNote: '想直接解锁完整版也可以：注册后回到这一页付费即可，不用重新排盘。' },
+  en: { label: 'End of excerpt', title: 'Sign in to read the full basic reading', body: 'The strengths part above stops after one sentence. Signing in unlocks the full version — complete strengths, the points worth watching, and where this reading ends. Free, no charge, no unprompted email.', cta: 'Continue after sign-up', sample: 'See a sample instead', payNote: 'You can also go straight for the full version: sign up, come back to this page and pay — no need to re-enter your details.' },
+  es: { label: 'Fin del extracto', title: 'Regístrate para leer la lectura básica completa', body: 'La parte de fortalezas se corta tras una frase. Al registrarte ves la versión completa: todas tus fortalezas, lo que conviene vigilar y hasta dónde llega esta lectura. Gratis, sin cargos y sin correos no solicitados.', cta: 'Continuar tras registrarte', sample: 'Ver un ejemplo', payNote: 'También puedes ir directo a la versión completa: regístrate, vuelve a esta página y paga; no hace falta volver a introducir tus datos.' },
+  fr: { label: 'Fin de l’extrait', title: 'Inscrivez-vous pour lire la lecture de base complète', body: 'La partie « points forts » s’arrête après une phrase. L’inscription donne accès à la version complète : tous vos points forts, ce qui mérite attention et jusqu’où va cette lecture. Gratuit, sans frais, sans e-mail non sollicité.', cta: 'Continuer après inscription', sample: 'Voir un exemple', payNote: 'Vous pouvez aussi passer directement à la version complète : inscrivez-vous, revenez sur cette page et payez — sans ressaisir vos données.' },
+  de: { label: 'Ende des Auszugs', title: 'Registriere dich für die vollständige Basisdeutung', body: 'Der Teil zu den Stärken endet oben nach einem Satz. Mit der Registrierung siehst du alles: alle Stärken, worauf zu achten ist und wo diese Deutung endet. Kostenlos, keine Gebühr, keine unaufgeforderten E-Mails.', cta: 'Nach der Registrierung weiterlesen', sample: 'Stattdessen ein Beispiel ansehen', payNote: 'Du kannst auch direkt zur Vollversion: registrieren, zu dieser Seite zurückkehren und bezahlen – ohne die Daten erneut einzugeben.' },
+  ja: { label: '抜粋はここまで', title: '登録すると基礎解読の全文が読めます', body: '上の「得意なこと」は一文だけです。登録すると全文——得意なことの全体、気をつけたい点、この解読がどこまでを扱うか——が読めます。無料で、料金はかからず、勝手にメールを送ることもありません。', cta: '登録して続きを読む', sample: '代わりにサンプルを見る', payNote: '完全版に直接進むこともできます。登録後にこのページへ戻ってお支払いください。命盤の再入力は不要です。' },
 };
 
 /**
@@ -651,6 +651,7 @@ export default function ReportPage() {
                       </button>
                       <Link className="btn-ghost" href="/full-preview?v=3">{TEASER[lang].sample}</Link>
                     </div>
+                    <p className="fine">{TEASER[lang].payNote}</p>
                   </section>
                 )}
 
@@ -847,6 +848,7 @@ export default function ReportPage() {
                         <Link className="btn-ghost" href="/full-preview?v=3">{t(lang, 'lockedCtaSample')}</Link>
                       </div>
                       <p className="fine">{t(lang, 'buyPrice')}</p>
+                      {!pay?.loggedIn && <p className="fine">{t(lang, 'lockedAnonHint')}</p>}
                       <p className="fine">{t(lang, 'buyTrust')}</p>
                     </div>
                   ))}
