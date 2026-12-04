@@ -71,6 +71,7 @@ const dict = {
   account: m('我的账户', 'My account', 'Mi cuenta', 'Mon compte', 'Mein Konto', 'マイアカウント'),
   ctaFreeChart: m('免费排盘', 'Get my free chart', 'Ver mi carta gratis', 'Obtenir mon thème offert', 'Kostenloses Horoskop', '無料で命盤を作る'),
   heroReassure: m('不需要信用卡 · 无需注册即可排盘 · 约 1 分钟出盘', 'No credit card · no sign-up to see your chart · about a minute', 'Sin tarjeta · sin registro para ver tu carta · un minuto', 'Sans carte bancaire · sans inscription pour voir votre thème · une minute', 'Keine Kreditkarte · ohne Registrierung zum Horoskop · etwa eine Minute', 'クレジットカード不要 · 登録なしで命盤作成 · 約1分'),
+  socialProof: m('已生成 {n} 份解读 · 全部由开源引擎排盘、原文可核对', 'Charts generated so far: {n} · all calculated by the open-source engine', 'Cartas generadas hasta ahora: {n} · todas calculadas por el motor open source', 'Thèmes générés à ce jour : {n} · tous calculés par le moteur open source', 'Bisher erstellte Horoskope: {n} · alle mit der Open-Source-Engine berechnet', 'これまでに生成した命盤：{n} 件 · すべてオープンソースエンジンで計算'),
   emailTab: m('邮箱', 'Email', 'Correo', 'E-mail', 'E-Mail', 'メール'),
   phoneTab: m('手机', 'Phone', 'Teléfono', 'Téléphone', 'Telefon', '電話'),
   emailLabel: m('邮箱地址', 'Email address', 'Correo electrónico', 'Adresse e-mail', 'E-Mail-Adresse', 'メールアドレス'),

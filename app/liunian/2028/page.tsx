@@ -139,6 +139,7 @@ export default function Liunian2028Page() {
       faq={FAQ}
       related={RELATED}
       prevYear={{ href: '/liunian/2027', name: '2027 丁未年' }}
+      share={{ href: '/share/ziwei-2028-card.png', label: '保存这一年的分享图（1080×1440，可直接发社交平台）' }}
     />
   );
 }

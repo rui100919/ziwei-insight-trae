@@ -841,6 +841,12 @@ export default function ReportPage() {
                           </div>
                         </div>
                       </div>
+                      <ul className="buy-includes">
+                        <li>{t(lang, 'buyInc1')}</li>
+                        <li>{t(lang, 'buyInc2')}</li>
+                        <li>{t(lang, 'buyInc3')}</li>
+                        <li>{t(lang, 'buyInc4')}</li>
+                      </ul>
                       <div className="locked-actions">
                         <button className="btn" onClick={buy} disabled={buying}>
                           {buying ? t(lang, 'payOverlaySub') : t(lang, 'readingUnlock')}

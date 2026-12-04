@@ -24,6 +24,8 @@ type Props = {
   /** 相邻年份互链，让同系列页面连成一条线而不是孤岛。 */
   prevYear?: { href: string; name: string };
   nextYear?: { href: string; name: string };
+  /** 分享图下载入口：社交平台不支持正文外链，读者可存图自用。 */
+  share?: { href: string; label: string };
 };
 
 /**
@@ -46,6 +48,7 @@ export default function ForecastArticle({
   related,
   prevYear,
   nextYear,
+  share,
 }: Props) {
   const url = `${SITE}${path}`;
   const jsonLd = {
@@ -148,6 +151,12 @@ export default function ForecastArticle({
           <p className="digest-note">
             以上内容基于传统紫微斗数，只描述倾向，不构成任何预测、诊断或决策建议。命盘是观察自己的一个角度，不是结论。
           </p>
+
+          {share && (
+            <p className="digest-note">
+              <a href={share.href} download>{share.label}</a>
+            </p>
+          )}
 
           <div className="guide-cta">
             <div>

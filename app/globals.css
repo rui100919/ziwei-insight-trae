@@ -4699,3 +4699,24 @@ footer {
   }
 }
 
+
+/* 报告页付费区的「包含什么」清单：与 /full-preview 的 buyInc 同源，此处只做紧凑排版。 */
+.buy-includes {
+  margin: 16px 0 4px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.buy-includes li {
+  margin-bottom: 2px;
+}
+
+@media (max-width: 480px) {
+  .buy-includes {
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+}
