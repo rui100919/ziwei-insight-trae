@@ -70,6 +70,13 @@ export default function GuidesPage() {
         <section className="guide-section">
           <h2>流年</h2>
           <div className="guide-grid">
+            <Link className="guide-card" href="/liunian/2026">
+              <span className="idx">2026</span>
+              <span className="body">
+                <span className="nm">丙午年</span>
+                <span className="tt">节奏快，先稳住再加速</span>
+              </span>
+            </Link>
             <Link className="guide-card" href="/liunian/2027">
               <span className="idx">2027</span>
               <span className="body">
@@ -82,6 +89,13 @@ export default function GuidesPage() {
               <span className="body">
                 <span className="nm">戊申年</span>
                 <span className="tt">机会变多，怎么选才不白忙</span>
+              </span>
+            </Link>
+            <Link className="guide-card" href="/liunian/2029">
+              <span className="idx">2029</span>
+              <span className="body">
+                <span className="nm">己酉年</span>
+                <span className="tt">靠做完的事说话</span>
               </span>
             </Link>
           </div>

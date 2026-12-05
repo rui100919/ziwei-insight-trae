@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -127,13 +127,29 @@ export default function ForecastArticle({
             </p>
           ))}
 
-          {sections.map((section) => (
-            <section className="guide-section" key={section.heading}>
-              <h2>{section.heading}</h2>
-              {section.paragraphs.map((text) => (
-                <p key={text.slice(0, 12)}>{text}</p>
-              ))}
-            </section>
+          {sections.map((section, i) => (
+            <Fragment key={section.heading}>
+              <section className="guide-section">
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((text) => (
+                  <p key={text.slice(0, 12)}>{text}</p>
+                ))}
+              </section>
+              {i === 2 && (
+                <aside className="guide-cta guide-inline-cta">
+                  <div>
+                    <p className="eyebrow">看到这里，可以顺手做一件事</p>
+                    <p>上面说的是这一年的气候。同样的年份，落在不同宫位，影响的是完全不同的地方——想看清自己那份，就把出生时间填进去。</p>
+                  </div>
+                  <Link href="/chart/new" className="btn">
+                    看自己的盘
+                    <span className="arw" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </aside>
+              )}
+            </Fragment>
           ))}
 
           <section className="guide-faq" aria-labelledby="forecast-faq-title">

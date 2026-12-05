@@ -7,7 +7,7 @@ const DESC =
   '2027 是丁未年，传统紫微斗数里丁年四化为太阴化禄、天同化权、天机化科、巨门化忌。这一年的底色是「把话说清楚」：适合做深已有的事、主动减项、把方法写成文字；不适合押注新方向、含糊分工。附十二宫各一句与常见误读。';
 
 export const metadata: Metadata = {
-  title: '2027 丁未年流年简看',
+  title: '2027 丁未年流年：适合做什么，别硬扛什么',
   description: DESC,
   alternates: { canonical: PATH },
   openGraph: {
@@ -138,6 +138,7 @@ export default function Liunian2027Page() {
       sections={SECTIONS}
       faq={FAQ}
       related={RELATED}
+      prevYear={{ href: '/liunian/2026', name: '2026 丙午年' }}
       nextYear={{ href: '/liunian/2028', name: '2028 戊申年' }}
       share={{ href: '/share/ziwei-2027-card.png', label: '保存这一年的分享图（1080×1440，可直接发社交平台）' }}
     />

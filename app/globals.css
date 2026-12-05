@@ -4720,3 +4720,13 @@ footer {
     line-height: 1.75;
   }
 }
+
+/* 正文中部的排盘入口：沿用 .guide-cta 的视觉，只压一下上下留白，避免打断阅读节奏。 */
+.guide-inline-cta {
+  margin: 34px 0 30px;
+  padding: 22px 24px;
+}
+
+.guide-inline-cta .eyebrow {
+  margin-bottom: 6px;
+}
