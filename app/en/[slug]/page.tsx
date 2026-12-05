@@ -9,14 +9,16 @@ export function generateStaticParams() {
   return EN_ARTICLES.map((article) => ({ slug: article.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const article = getEnArticle(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = getEnArticle(slug);
   if (!article) return {};
   return articleMetadata(article);
 }
 
-export default function EnArticlePage({ params }: { params: { slug: string } }) {
-  const article = getEnArticle(params.slug);
+export default async function EnArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = getEnArticle(slug);
   if (!article) notFound();
 
   const path = articlePath(article);
