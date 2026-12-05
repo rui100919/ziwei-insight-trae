@@ -191,6 +191,10 @@ export function Home() {
               {LIUNIAN_LINK[lang]}
               <span aria-hidden="true">→</span>
             </Link>
+            <Link href="/en" className="btn-ghost">
+              English version
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
