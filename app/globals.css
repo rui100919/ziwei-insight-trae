@@ -4730,3 +4730,11 @@ footer {
 .guide-inline-cta .eyebrow {
   margin-bottom: 6px;
 }
+
+/* 英文内容页的首屏按钮组：与正文同宽，小屏自动换行。 */
+.guide-screen-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 28px 0 8px;
+}
