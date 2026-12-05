@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { ALL_GUIDES, guidePath } from '@/lib/guides';
+import { EN_ARTICLES, articlePath } from '@/lib/en';
 
 /**
  * 站点地图：收录全部公开可索引页面。
@@ -32,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/en`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/en/what-is-zi-wei-dou-shu`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/en/free-zi-wei-chart`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    ...EN_ARTICLES.map((article) => ({
+      url: `${base}${articlePath(article)}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
     { url: `${base}/legal`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 }

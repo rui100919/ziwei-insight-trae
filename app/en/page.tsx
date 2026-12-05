@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { EN_ARTICLES, articlePath } from '@/lib/en';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -120,6 +121,15 @@ export default function EnglishHome() {
                   <span className="tt">What you get, what you need to enter, and what the reading will not do.</span>
                 </span>
               </Link>
+              {EN_ARTICLES.map((article, i) => (
+                <Link className="guide-card" key={article.slug} href={articlePath(article)}>
+                  <span className="idx">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="body">
+                    <span className="nm">{article.name}</span>
+                    <span className="tt">{article.title}</span>
+                  </span>
+                </Link>
+              ))}
             </div>
           </section>
 
