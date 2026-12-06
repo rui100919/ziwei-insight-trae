@@ -12,6 +12,7 @@ import { t, type Lang } from '@/lib/i18n';
 import { useLang } from '@/components/LangProvider';
 import { Starfield } from '@/components/oriental/Starfield';
 import { BRANCH } from '@/components/ChartBoard';
+import { candidateChecks } from '@/lib/ziwei/candidate-checks';
 import { trackEvent, E } from '@/lib/analytics';
 
 /** 印章文字拆成竖排两行：拉丁按空格拆，中文按字拆（与首页一致）。 */
@@ -105,6 +106,8 @@ type TimeFacts = {
 };
 
 /** 时辰未定时 /api/chart/candidates 返回的候选盘（每个都按对应钟表时间真实排过）。 */
+type CandidateStars = { stars: string[]; borrowed: boolean };
+
 type CandidateChart = {
   clock: string;
   hour: number;
@@ -115,6 +118,9 @@ type CandidateChart = {
   shenZhu: string | null;
   mingMajorStars: string[];
   mingBorrowed: boolean;
+  shenPalace: string;
+  parentsPalace: CandidateStars;
+  siblingsPalace: CandidateStars;
 };
 
 /** 候选盘时段文案：'00:00' → '00:00–01:59'。 */
@@ -146,6 +152,8 @@ export default function NewChartPage() {
   const [timeFacts, setTimeFacts] = useState<TimeFacts | null>(null);
   // 时辰未定：十二个时段的候选盘，供用户并排比对后选定。
   const [candidates, setCandidates] = useState<CandidateChart[] | null>(null);
+  // 逐盘核对：用户对每条特征的勾选，键为 `${clock}:${kind}`。
+  const [checks, setChecks] = useState<Record<string, 'like' | 'unlike'>>({});
   const timeRowRef = useRef<HTMLDivElement>(null);
   const [birthPlace, setBirthPlace] = useState('');
   const [timezone, setTimezone] = useState('Asia/Shanghai');
@@ -280,6 +288,7 @@ export default function NewChartPage() {
   async function loadTimeFacts() {
     setTimeFacts(null);
     setCandidates(null);
+    setChecks({});
     try {
       if (mode === 'select' && !selectedId) { setError(s.errChooseProfile); return; }
       const saved = mode === 'select' ? selectedProfile : undefined;
@@ -335,6 +344,16 @@ export default function NewChartPage() {
     }
   }
 
+  /** 逐盘核对：同一条再点一次即取消。 */
+  function toggleCheck(key: string, value: 'like' | 'unlike') {
+    setChecks((prev) => {
+      const next = { ...prev };
+      if (next[key] === value) delete next[key];
+      else next[key] = value;
+      return next;
+    });
+  }
+
   /** 选定候选盘：把该时段的钟表时间写回表单，回到「按此时间排盘」的路径。 */
   function pickCandidate(c: CandidateChart) {
     if (mode === 'select' && selectedProfile) {
@@ -353,6 +372,7 @@ export default function NewChartPage() {
     setMode('new');
     setTimeFacts(null);
     setCandidates(null);
+    setChecks({});
     setError('');
     window.setTimeout(() => {
       timeRowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -554,6 +574,24 @@ export default function NewChartPage() {
   // 注意不能用「经度 vs 中央经线」判断——新疆按北京时间（+8）排盘时，经度天然离 120° 很远。
   const tzCityMismatch = cityPicked && pickedCityTz !== '' && timezone !== pickedCityTz;
 
+  // 逐盘核对：按命中数排序，同分保持时间顺序；一条都没勾时就是原始十二盘顺序。
+  const checkRows = useMemo(() => {
+    if (!candidates) return [];
+    return candidates
+      .map((chart) => {
+        const items = candidateChecks(chart, lang);
+        let like = 0;
+        let unlike = 0;
+        for (const item of items) {
+          const vote = checks[item.key];
+          if (vote === 'like') like += 1;
+          else if (vote === 'unlike') unlike += 1;
+        }
+        return { chart, items, like, unlike };
+      })
+      .sort((a, b) => b.like - a.like || a.unlike - b.unlike);
+  }, [candidates, checks, lang]);
+
   return (
     <main className="page">
       <div className="page-bg" aria-hidden="true" />
@@ -721,7 +759,7 @@ export default function NewChartPage() {
                             const unknown = e.target.checked;
                             setTimeKnown(!unknown);
                             // 切回「时间已知」时清掉旧的确定信息，避免和真实解读混在一起。
-                            if (!unknown) { setTimeFacts(null); setCandidates(null); }
+                            if (!unknown) { setTimeFacts(null); setCandidates(null); setChecks({}); }
                           }}
                         />
                         {t(lang, 'chartTimeUnknown')}
@@ -945,6 +983,7 @@ export default function NewChartPage() {
 
                     {/* 候选盘：十二个时段并排对比，选一个最贴近自己的。 */}
                     {candidates && candidates.length > 0 && (
+                      <>
                       <div className="mt-5">
                         <p className="text-sm font-medium text-[rgba(27,23,16,.9)]">{t(lang, 'candidatesTitle')}</p>
                         <p className="mt-2 text-[13px] leading-relaxed text-[rgba(27,23,16,.7)]">
@@ -992,6 +1031,95 @@ export default function NewChartPage() {
                           {t(lang, 'candidatesNote')}
                         </p>
                       </div>
+
+                      {/* 逐盘核对：每条点「像我 / 不像我」，命中多的盘排到前面。 */}
+                      <div className="mt-6">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <p className="text-sm font-medium text-[rgba(27,23,16,.9)]">{t(lang, 'checkTitle')}</p>
+                          {Object.keys(checks).length > 0 && (
+                            <button
+                              type="button"
+                              className="shrink-0 text-[11px] text-[rgba(27,23,16,.5)] underline-offset-4 hover:underline"
+                              onClick={() => setChecks({})}
+                            >
+                              {t(lang, 'checkReset')}
+                            </button>
+                          )}
+                        </div>
+                        <p className="mt-2 text-[13px] leading-relaxed text-[rgba(27,23,16,.7)]">
+                          {t(lang, 'checkLead')}
+                        </p>
+                        <ul className="mt-3 grid gap-3">
+                          {checkRows.map(({ chart, items, like }) => (
+                            <li
+                              key={chart.clock}
+                              className={`border px-4 py-3 ${
+                                like > 0
+                                  ? 'border-[var(--gold-deep)] bg-[rgba(27,23,16,.04)]'
+                                  : 'border-[rgba(27,23,16,.14)]'
+                              }`}
+                            >
+                              <div className="flex items-baseline justify-between gap-3">
+                                <span className="text-[13px] font-medium text-[rgba(27,23,16,.9)]">
+                                  {clockWindow(chart.clock)}
+                                </span>
+                                <span className="shrink-0 text-[11px] text-[rgba(27,23,16,.5)]">
+                                  {t(lang, 'checkHits')} {like}/{items.length}
+                                </span>
+                              </div>
+                              <ul className="mt-2 grid gap-2">
+                                {items.map((item) => {
+                                  const vote = checks[item.key];
+                                  return (
+                                    <li
+                                      key={item.key}
+                                      className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5"
+                                    >
+                                      <span className="min-w-0 flex-1 text-[12px] leading-relaxed text-[rgba(27,23,16,.8)]">
+                                        {item.text}
+                                      </span>
+                                      <span className="flex shrink-0 gap-1.5">
+                                        <button
+                                          type="button"
+                                          aria-pressed={vote === 'like'}
+                                          onClick={() => toggleCheck(item.key, 'like')}
+                                          className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
+                                            vote === 'like'
+                                              ? 'border-[#8e3527] bg-[#8e3527] text-[#FBF3E4]'
+                                              : 'border-[rgba(27,23,16,.22)] text-[rgba(27,23,16,.6)] hover:border-[#8e3527]'
+                                          }`}
+                                        >
+                                          {t(lang, 'checkLike')}
+                                        </button>
+                                        <button
+                                          type="button"
+                                          aria-pressed={vote === 'unlike'}
+                                          onClick={() => toggleCheck(item.key, 'unlike')}
+                                          className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
+                                            vote === 'unlike'
+                                              ? 'border-[rgba(27,23,16,.7)] bg-[rgba(27,23,16,.72)] text-[#FBF3E4]'
+                                              : 'border-[rgba(27,23,16,.22)] text-[rgba(27,23,16,.6)] hover:border-[rgba(27,23,16,.5)]'
+                                          }`}
+                                        >
+                                          {t(lang, 'checkUnlike')}
+                                        </button>
+                                      </span>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                              <button
+                                type="button"
+                                className="mt-2.5 text-[11px] text-[#8e3527] underline-offset-4 hover:underline"
+                                onClick={() => pickCandidate(chart)}
+                              >
+                                {t(lang, 'candidatesPick')} →
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      </>
                     )}
 
                     <p className="mt-5 text-sm font-medium text-[rgba(27,23,16,.9)]">{t(lang, 'timeUnknownHow')}</p>
@@ -1006,6 +1134,7 @@ export default function NewChartPage() {
                       onClick={() => {
                         setTimeFacts(null);
                         setCandidates(null);
+                        setChecks({});
                         setError('');
                         // 已保存的资料也带回表单：补上时辰后按同一份出生资料重排。
                         if (mode === 'select' && selectedProfile) {
