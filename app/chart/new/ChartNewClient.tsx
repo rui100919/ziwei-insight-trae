@@ -11,6 +11,7 @@ import { cityName, type City } from '@/lib/cities';
 import { t, type Lang } from '@/lib/i18n';
 import { useLang } from '@/components/LangProvider';
 import { Starfield } from '@/components/oriental/Starfield';
+import { BRANCH } from '@/components/ChartBoard';
 import { trackEvent, E } from '@/lib/analytics';
 
 /** 印章文字拆成竖排两行：拉丁按空格拆，中文按字拆（与首页一致）。 */
@@ -33,7 +34,7 @@ const S: Record<Lang, {
     errChooseProfile: '请选择一份出生资料', errPlaceTimezone: '请填写出生地和时区',
     defaultProfileLabel: '我的命盘', newReadingEyebrow: '新解读',
     tabSaved: '用已保存的资料', tabNew: '填新资料', chooseBirthDetails: '选择出生资料',
-    timeUnknownNote: '出生时间未知 — 将按子时（00:00–01:00）默认，涉及时辰的细节仅供参考。',
+    timeUnknownNote: '时辰未定：这份资料暂不出解读，补上出生时间后即可排盘。',
     profileNameLabel: '资料名称（选填）', profileNamePlaceholder: '例如：我的命盘 / 孩子',
     saveProfileHint: '保存这份资料，方便下次直接选用',
     freeNote: '每个账号有一次免费解读，生成通常需要一分钟。',
@@ -43,7 +44,7 @@ const S: Record<Lang, {
     errChooseProfile: 'Please choose a birth profile', errPlaceTimezone: 'Please enter birth place and timezone',
     defaultProfileLabel: 'My Chart', newReadingEyebrow: 'New reading',
     tabSaved: 'Saved profiles', tabNew: 'New details', chooseBirthDetails: 'Birth details',
-    timeUnknownNote: 'Birth time unknown — a 子时 (00:00–01:00) default is used; hour-dependent details are provisional.',
+    timeUnknownNote: 'Hour not set: no reading for this profile until the birth time is added.',
     profileNameLabel: 'Profile name (optional)', profileNamePlaceholder: 'e.g. My Chart / My child',
     saveProfileHint: 'Save these details for next time',
     freeNote: 'One complimentary basic reading per account. Generation usually takes about a minute.',
@@ -53,7 +54,7 @@ const S: Record<Lang, {
     errChooseProfile: 'Selecciona un perfil de nacimiento', errPlaceTimezone: 'Introduce el lugar de nacimiento y la zona horaria',
     defaultProfileLabel: 'Mi carta', newReadingEyebrow: 'Nueva lectura',
     tabSaved: 'Perfiles guardados', tabNew: 'Nuevos datos', chooseBirthDetails: 'Datos de nacimiento',
-    timeUnknownNote: 'Hora de nacimiento desconocida — se usará 子时 (00:00–01:00) por defecto; los detalles que dependen de la hora son orientativos.',
+    timeUnknownNote: 'Hora sin definir: este perfil no tendrá lectura hasta añadir la hora de nacimiento.',
     profileNameLabel: 'Nombre del perfil (opcional)', profileNamePlaceholder: 'p. ej. Mi carta / Mi hijo',
     saveProfileHint: 'Guarda estos datos para usarlos directamente la próxima vez',
     freeNote: 'Cada cuenta tiene una lectura gratuita; la generación suele tardar un minuto.',
@@ -63,7 +64,7 @@ const S: Record<Lang, {
     errChooseProfile: 'Choisissez un profil de naissance', errPlaceTimezone: 'Saisissez le lieu de naissance et le fuseau horaire',
     defaultProfileLabel: 'Mon thème', newReadingEyebrow: 'Nouvelle lecture',
     tabSaved: 'Profils enregistrés', tabNew: 'Nouvelles données', chooseBirthDetails: 'Données de naissance',
-    timeUnknownNote: 'Heure de naissance inconnue — 子时 (00:00–01:00) est utilisé par défaut ; les détails dépendant de l’heure sont indicatifs.',
+    timeUnknownNote: 'Heure non définie : pas de lecture pour ce profil tant que l’heure de naissance n’est pas ajoutée.',
     profileNameLabel: 'Nom du profil (facultatif)', profileNamePlaceholder: 'ex. Mon thème / Mon enfant',
     saveProfileHint: 'Enregistrez ces données pour les réutiliser la prochaine fois',
     freeNote: 'Chaque compte a droit à une lecture gratuite ; la génération prend généralement une minute.',
@@ -73,7 +74,7 @@ const S: Record<Lang, {
     errChooseProfile: 'Bitte wähle ein Geburtsprofil', errPlaceTimezone: 'Gib Geburtsort und Zeitzone ein',
     defaultProfileLabel: 'Mein Horoskop', newReadingEyebrow: 'Neue Deutung',
     tabSaved: 'Gespeicherte Profile', tabNew: 'Neue Daten', chooseBirthDetails: 'Geburtsdaten',
-    timeUnknownNote: 'Geburtszeit unbekannt — standardmäßig wird 子时 (00:00–01:00) verwendet; stundenabhängige Details sind vorläufig.',
+    timeUnknownNote: 'Stunde fehlt: Für dieses Profil gibt es keine Deutung, bis die Geburtszeit ergänzt ist.',
     profileNameLabel: 'Profilname (optional)', profileNamePlaceholder: 'z. B. Mein Horoskop / Mein Kind',
     saveProfileHint: 'Diese Daten speichern, um sie beim nächsten Mal direkt auszuwählen',
     freeNote: 'Jedes Konto erhält eine kostenlose Deutung; die Erstellung dauert in der Regel etwa eine Minute.',
@@ -83,7 +84,7 @@ const S: Record<Lang, {
     errChooseProfile: '出生プロフィールを選択してください', errPlaceTimezone: '出生地とタイムゾーンを入力してください',
     defaultProfileLabel: 'マイ命盤', newReadingEyebrow: '新しい解読',
     tabSaved: '保存済みプロフィール', tabNew: '新しい情報', chooseBirthDetails: '出生情報',
-    timeUnknownNote: '出生時刻が不明の場合は子時（00:00–01:00）をデフォルトとして使用します。時刻に依存する詳細は参考値となります。',
+    timeUnknownNote: '時刻が未定のため、出生時刻を補うまでこのプロフィールの解読は行いません。',
     profileNameLabel: 'プロフィール名（任意）', profileNamePlaceholder: '例：マイ命盤 / 子ども',
     saveProfileHint: '次回そのまま使えるよう、この情報を保存する',
     freeNote: 'アカウントごとに無料解読を1回利用できます。生成には通常1分ほどかかります。',
@@ -93,6 +94,14 @@ const S: Record<Lang, {
 
 const PROFILE_NAME: Record<Lang, string> = {
   zh: '姓名', en: 'Name', es: 'Nombre', fr: 'Nom', de: 'Name', ja: 'お名前',
+};
+
+/** 时辰未定时 /api/chart/year-facts 返回的「已确定」信息。 */
+type TimeFacts = {
+  lunarDate: { year: number; month: number; day: number; isLeapMonth: boolean } | null;
+  yearPillar: string | null;
+  siHua: { hua: string; star: string }[];
+  stars: { name: string; branch: number }[];
 };
 
 export default function NewChartPage() {
@@ -114,6 +123,9 @@ export default function NewChartPage() {
   const dayInputRef = useRef<HTMLInputElement>(null);
   const [birthTime, setBirthTime] = useState('12:00');
   const [timeKnown, setTimeKnown] = useState(true);
+  // 时辰未定：只展示不随时辰改变的信息，不生成解读、不进入付费。
+  const [timeFacts, setTimeFacts] = useState<TimeFacts | null>(null);
+  const timeRowRef = useRef<HTMLDivElement>(null);
   const [birthPlace, setBirthPlace] = useState('');
   const [timezone, setTimezone] = useState('Asia/Shanghai');
   const [longitude, setLongitude] = useState('');
@@ -243,8 +255,60 @@ export default function NewChartPage() {
     writeChartDraft(draft);
   }
 
+  /** 时辰未定：只查「已经能确定」的年 / 月信息，不生成任何解读。 */
+  async function loadTimeFacts() {
+    setTimeFacts(null);
+    try {
+      if (mode === 'select' && !selectedId) { setError(s.errChooseProfile); return; }
+      const saved = mode === 'select' ? selectedProfile : undefined;
+      if (!saved) {
+        if (!birthDate || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) { setError(t(lang, 'birthDateRequired')); return; }
+        if (!birthPlace || !timezone) { setError(s.errPlaceTimezone); return; }
+        if (!cityPicked && longitude === '') { setError(t(lang, 'chooseCityHint')); return; }
+      }
+      const source = saved
+        ? {
+            birthDate: saved.birthDate,
+            birthTime: saved.birthTime || '12:00',
+            birthPlace: saved.birthPlace,
+            timezone: saved.timezone,
+            longitude: saved.longitude === '' ? null : Number(saved.longitude),
+            gender: saved.gender,
+          }
+        : {
+            birthDate,
+            birthTime: birthTime || '12:00',
+            birthPlace,
+            timezone,
+            longitude: longitude === '' ? null : Number(longitude),
+            gender,
+          };
+      const res = await fetch('/api/chart/year-facts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...source, lang }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error === 'RATE_LIMITED' ? t(lang, 'rateLimited') : t(lang, 'errorGeneric'));
+        return;
+      }
+      setTimeFacts(data.facts as TimeFacts);
+    } catch {
+      setError(t(lang, 'errorGeneric'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function submit() {
     setBusy(true); setError('');
+    // 出生时辰未定：不排盘、不出解读、不进入购买，只展示能确定的信息。
+    const hourKnown = mode === 'select' ? selectedProfile?.timeKnown !== false : timeKnown;
+    if (!hourKnown) {
+      await loadTimeFacts();
+      return;
+    }
     // 完整解读必须登录后才可购买/生成。
     if (fullMode && anonymous) {
       saveChartDraft();
@@ -337,6 +401,7 @@ export default function NewChartPage() {
         else if (data.error === 'NEED_VERIFY') setError('__NEED_VERIFY__');
         else if (data.error === 'RATE_LIMITED') setError(t(lang, 'rateLimited'));
         else if (data.error === 'INVALID_TIMEZONE') setError(t(lang, 'invalidTimezone'));
+        else if (data.error === 'TIME_UNKNOWN') setError(t(lang, 'timeUnknownError'));
         else setError(t(lang, 'errorGeneric'));
         return;
       }
@@ -424,6 +489,8 @@ export default function NewChartPage() {
     setBirthTime(next.slice(0, 2).join(':'));
   };
   const selectedProfile = profiles.find((p) => p.id === selectedId);
+  // 当前选择是否「时辰未定」：决定按钮文案与提交走哪条路径。
+  const submitUnknown = mode === 'select' ? selectedProfile?.timeKnown === false : !timeKnown;
 
   // 从候选里选了城市后又手动改时区：两者不一致时提示，避免真太阳时偏差数小时。
   // 注意不能用「经度 vs 中央经线」判断——新疆按北京时间（+8）排盘时，经度天然离 120° 很远。
@@ -556,7 +623,7 @@ export default function NewChartPage() {
                   </div>
 
                   {/* 出生时间：时 : 分 + 24H + 时间未知 */}
-                  <div className="row">
+                  <div className="row" ref={timeRowRef}>
                     <span className="fl">{t(lang, 'birthTime')}</span>
                     <div>
                       <div className="fields">
@@ -592,10 +659,20 @@ export default function NewChartPage() {
                         <input
                           type="checkbox"
                           checked={!timeKnown}
-                          onChange={(e) => setTimeKnown(!e.target.checked)}
+                          onChange={(e) => {
+                            const unknown = e.target.checked;
+                            setTimeKnown(!unknown);
+                            // 切回「时间已知」时清掉旧的确定信息，避免和真实解读混在一起。
+                            if (!unknown) setTimeFacts(null);
+                          }}
                         />
                         {t(lang, 'chartTimeUnknown')}
                       </label>
+                      {!timeKnown && (
+                        <p className="mt-1.5 text-[11px] leading-relaxed text-[rgba(27,23,16,.55)]">
+                          {t(lang, 'chartTimeUnknownNote')}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -731,11 +808,11 @@ export default function NewChartPage() {
                   disabled={busy || (mode === 'select' ? !selectedId : !birthDate || !birthPlace || !timezone)}
                   onClick={submit}
                 >
-                  {busy ? t(lang, 'generating') : t(lang, 'submit')}
+                  {busy ? t(lang, 'generating') : submitUnknown ? t(lang, 'submitTimeFacts') : t(lang, 'submit')}
                   <span className="arw" aria-hidden="true">→</span>
                 </button>
 
-                {busy && (
+                {busy && !submitUnknown && (
                   <div className="mt-4 border border-[rgba(27,23,16,.12)] bg-[rgba(27,23,16,.03)] px-4 py-4">
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-[rgba(27,23,16,.12)]">
                       <div
@@ -762,6 +839,86 @@ export default function NewChartPage() {
                 ) : error ? (
                   <p className="form-err">{error}</p>
                 ) : null}
+
+                {/* 时辰未定：只列「已经能确定」的信息，说明为什么不解读、不收费，并给出补时辰的路。 */}
+                {timeFacts && (
+                  <div className="mt-4 border border-[rgba(27,23,16,.16)] bg-[rgba(27,23,16,.03)] px-4 py-5">
+                    <p className="text-sm font-medium text-[rgba(27,23,16,.9)]">{t(lang, 'timeUnknownTitle')}</p>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[rgba(27,23,16,.7)]">
+                      {t(lang, 'timeUnknownLead')}
+                    </p>
+                    <p className="mt-4 text-[13px] leading-relaxed text-[rgba(27,23,16,.7)]">
+                      {t(lang, 'timeUnknownFixed')}
+                    </p>
+                    <ul className="mt-3 grid gap-1.5 text-[13px] leading-relaxed text-[rgba(27,23,16,.85)]">
+                      {timeFacts.lunarDate && (
+                        <li>
+                          <b>{t(lang, 'timeUnknownLunar')}</b>
+                          {' · '}
+                          {`${timeFacts.lunarDate.year}-${String(Math.abs(timeFacts.lunarDate.month)).padStart(2, '0')}-${String(timeFacts.lunarDate.day).padStart(2, '0')}`}
+                          {timeFacts.lunarDate.isLeapMonth ? ` (${t(lang, 'timeUnknownLeap')})` : ''}
+                        </li>
+                      )}
+                      {timeFacts.yearPillar && (
+                        <li>
+                          <b>{t(lang, 'timeUnknownYearPillar')}</b>
+                          {' · '}
+                          {timeFacts.yearPillar}
+                        </li>
+                      )}
+                      {timeFacts.siHua.length > 0 && (
+                        <li>
+                          <b>{t(lang, 'timeUnknownSiHua')}</b>
+                          {' · '}
+                          {timeFacts.siHua.map((x) => `${x.star}化${x.hua}`).join('，')}
+                        </li>
+                      )}
+                      {timeFacts.stars.length > 0 && (
+                        <li>
+                          <b>{t(lang, 'timeUnknownStars')}</b>
+                          {' · '}
+                          {timeFacts.stars.map((s) => `${s.name}·${BRANCH[lang][s.branch]}`).join('，')}
+                        </li>
+                      )}
+                    </ul>
+                    <p className="mt-2 text-[11px] leading-relaxed text-[rgba(27,23,16,.5)]">
+                      {t(lang, 'timeUnknownBranchNote')}
+                    </p>
+                    <p className="mt-5 text-sm font-medium text-[rgba(27,23,16,.9)]">{t(lang, 'timeUnknownHow')}</p>
+                    <ol className="mt-2 grid list-decimal gap-1.5 pl-5 text-[13px] leading-relaxed text-[rgba(27,23,16,.7)]">
+                      <li>{t(lang, 'timeUnknownHow1')}</li>
+                      <li>{t(lang, 'timeUnknownHow2')}</li>
+                      <li>{t(lang, 'timeUnknownHow3')}</li>
+                    </ol>
+                    <button
+                      type="button"
+                      className="btn-ghost mt-5"
+                      onClick={() => {
+                        setTimeFacts(null);
+                        setError('');
+                        // 已保存的资料也带回表单：补上时辰后按同一份出生资料重排。
+                        if (mode === 'select' && selectedProfile) {
+                          setLabel(selectedProfile.label);
+                          setBirthDate(selectedProfile.birthDate);
+                          setBirthTime(selectedProfile.birthTime || '12:00');
+                          setBirthPlace(selectedProfile.birthPlace);
+                          setTimezone(selectedProfile.timezone);
+                          setLongitude(selectedProfile.longitude);
+                          setCityPicked(Boolean(selectedProfile.longitude));
+                          setPickedCityTz(selectedProfile.timezone);
+                          setGender(selectedProfile.gender);
+                          setMode('new');
+                        }
+                        setTimeKnown(true);
+                        window.setTimeout(() => {
+                          timeRowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }, 60);
+                      }}
+                    >
+                      {t(lang, 'timeUnknownCta')} →
+                    </button>
+                  </div>
+                )}
 
                 <p className="fine">{t(lang, 'chartFinePrint')}</p>
               </div>

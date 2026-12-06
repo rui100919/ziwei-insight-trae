@@ -76,6 +76,10 @@ export async function POST(request: Request) {
     if (!profile) {
       return NextResponse.json({ error: 'NOT_FOUND' }, { status: 404 });
     }
+    // 时辰未知：宫位不成立，不能升级为完整解读，也不消耗已购权益。
+    if (!profile.birth_time_known) {
+      return NextResponse.json({ error: 'TIME_UNKNOWN' }, { status: 400 });
+    }
 
     const lang = isLang(row.language) ? row.language : 'zh';
     const prefs = profile.chart_preferences ?? {};

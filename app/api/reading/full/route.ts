@@ -69,6 +69,10 @@ export async function POST(request: Request) {
     if (!isSample && body.gender !== 'male' && body.gender !== 'female') {
       return NextResponse.json({ error: 'INVALID_GENDER' }, { status: 400 });
     }
+    // 时辰未知：不出完整解读，也不允许消耗已购买的完整报告权益。
+    if (!isSample && body.timeKnown !== true) {
+      return NextResponse.json({ error: 'TIME_UNKNOWN' }, { status: 400 });
+    }
     if (!demo && !isSample && (!body.idempotencyKey || body.idempotencyKey.length < 8)) {
       return NextResponse.json({ error: 'INVALID_REQUEST' }, { status: 400 });
     }

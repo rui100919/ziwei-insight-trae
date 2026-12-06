@@ -81,6 +81,10 @@ export async function POST(request: Request) {
       if (input.gender !== 'male' && input.gender !== 'female') {
         return NextResponse.json({ error: 'INVALID_GENDER' }, { status: 400 });
       }
+      // 时辰未知：命宫与十二宫都不成立，不出解读、不消耗任何额度。
+      if (!input.timeKnown) {
+        return NextResponse.json({ error: 'TIME_UNKNOWN' }, { status: 400 });
+      }
       const built = buildChart(input, lang);
       const facts = chartFacts(built.chart, built.timeNote, lang, built.timeStatus, built.hasDST);
       const report: DemoReport = {
@@ -122,6 +126,10 @@ export async function POST(request: Request) {
       }
       if (input.gender !== 'male' && input.gender !== 'female') {
         return NextResponse.json({ error: 'INVALID_GENDER' }, { status: 400 });
+      }
+      // 时辰未知：连节选解读也不生成，改为前端展示「已确定的信息」。
+      if (!input.timeKnown) {
+        return NextResponse.json({ error: 'TIME_UNKNOWN' }, { status: 400 });
       }
       const built = buildChart(input, lang);
       const facts = chartFacts(built.chart, built.timeNote, lang, built.timeStatus, built.hasDST);
@@ -190,6 +198,10 @@ export async function POST(request: Request) {
     }
     if (!input.timezone || !input.birthDate || !input.birthPlace) {
       return NextResponse.json({ error: 'INVALID_REQUEST' }, { status: 400 });
+    }
+    // 时辰未知：不命中缓存、不建盘、不占免费额度、不调用 AI。
+    if (!input.timeKnown) {
+      return NextResponse.json({ error: 'TIME_UNKNOWN' }, { status: 400 });
     }
 
     // 同一命盘已有基础解读：直接返回，不扣额度、不新建命盘、不调用 AI。

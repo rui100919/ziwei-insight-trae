@@ -1,8 +1,8 @@
 import type { ChartView } from '@/lib/chart-preview';
 import type { Lang } from '@/lib/i18n';
 
-// 地支：中文与日文共用汉字，其它语言用通行拼音。
-const BRANCH: Record<Lang, string[]> = {
+// 地支：中文与日文共用汉字，其它语言用通行拼音。（导出给「时辰未定」的确定信息面板复用）
+export const BRANCH: Record<Lang, string[]> = {
   zh: ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'],
   ja: ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'],
   en: ['Zi', 'Chou', 'Yin', 'Mao', 'Chen', 'Si', 'Wu', 'Wei', 'Shen', 'You', 'Xu', 'Hai'],

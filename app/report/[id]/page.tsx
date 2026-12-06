@@ -365,9 +365,11 @@ export default function ReportPage() {
   }
 
   const isFull = report?.report_type === 'full';
-  const isTeaser = Boolean(!isFull && report?.teaser);
-  const fullContent = isFull ? report?.content : null;
-  const sections = report?.content
+  /** 旧报告里可能留着「时辰未定」的命盘：宫位不成立，正文与付费入口一律不展示。 */
+  const timeUnknown = report?.profile?.timeKnown === false;
+  const isTeaser = Boolean(!isFull && report?.teaser) && !timeUnknown;
+  const fullContent = isFull && !timeUnknown ? report?.content : null;
+  const sections = report?.content && !timeUnknown
     ? [
         ['overview', t(lang, 'overview'), report.content.overview],
         ['personality', t(lang, 'personality'), report.content.personality],
@@ -542,7 +544,7 @@ export default function ReportPage() {
             </section>
           )}
 
-          {report.chart && (
+          {report.chart && !timeUnknown && (
             <section id="chart" className="bg-paper scroll-mt-24" data-reveal>
               <div className="wrap py-10">
                 <ChartBoard
@@ -627,6 +629,29 @@ export default function ReportPage() {
               ) : null}
 
               <article>
+                {/* 时辰未定的旧报告：命宫与十二宫不成立，正文和购买入口都不展示。 */}
+                {timeUnknown && (
+                  <section className="chapter" id="time-unknown">
+                    <div className="ch-head">
+                      <span className="ch-no">—</span>
+                      <h2>{t(lang, 'timeUnknownTitle')}</h2>
+                    </div>
+                    <div className="ch-body">
+                      <p>{t(lang, 'timeUnknownLead')}</p>
+                      <p className="mt-3">{t(lang, 'timeUnknownPayBlocked')}</p>
+                      <p className="mt-5 font-medium">{t(lang, 'timeUnknownHow')}</p>
+                      <ol className="mt-2 grid list-decimal gap-1.5 pl-5">
+                        <li>{t(lang, 'timeUnknownHow1')}</li>
+                        <li>{t(lang, 'timeUnknownHow2')}</li>
+                        <li>{t(lang, 'timeUnknownHow3')}</li>
+                      </ol>
+                      <Link className="btn mt-6 inline-flex" href="/chart/new?v=3">
+                        {t(lang, 'timeUnknownCta')} →
+                      </Link>
+                    </div>
+                  </section>
+                )}
+
                 {sections.map(([anchor, title, value], i) => (
                   <section className="chapter" id={anchor} key={anchor}>
                     <div className="ch-head">
@@ -801,6 +826,7 @@ export default function ReportPage() {
 
                 {/* 基础报告：未拥有完整版 → 锁定区 + 真实支付 CTA；已拥有 → 完整版入口 */}
                 {!isFull &&
+                  !timeUnknown &&
                   (pay?.unlocked ? (
                     <div className="unlock" data-reveal>
                       <p className="eyebrow">{t(lang, 'reportFullReadingLabel')}</p>
