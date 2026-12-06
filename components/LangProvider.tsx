@@ -10,6 +10,14 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>('zh');
 
   useEffect(() => {
+    // ?lang=ko 这类显式链接优先（/ko、/en 落地页与站外分享都用它），
+    // 记进本地后，后续页面就不必再带参数。
+    const fromQuery = new URLSearchParams(window.location.search).get('lang');
+    if (isLang(fromQuery)) {
+      window.localStorage.setItem('zw-lang', fromQuery);
+      setLangState(fromQuery);
+      return;
+    }
     const saved = window.localStorage.getItem('zw-lang');
     if (isLang(saved)) { setLangState(saved); return; }
     // 没有手动选择过时，按浏览器语言列表的第一个受支持主语言显示。
