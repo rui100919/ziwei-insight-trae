@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "cp -r public .next/standalone/ 2>/dev/null; mkdir -p .next/standalone/.next && cp -r .next/static .next/standalone/.next/ && HOSTNAME=0.0.0.0 node .next/standalone/server.js",
     "typecheck": "tsc --noEmit",
-    "monitor": "node scripts/monitor.mjs",
+    "monitor": "node scripts/monitor.mjs && node scripts/render-check.mjs",
     "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
@@ -32,6 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.20",
+    "playwright": "^1.65.2",
     "playwright-core": "^1.65.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
