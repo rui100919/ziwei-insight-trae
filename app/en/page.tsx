@@ -5,7 +5,7 @@ import { EN_ARTICLES, articlePath } from '@/lib/en';
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
 export const metadata: Metadata = {
-  title: 'Zi Wei Dou Shu, read plainly',
+  title: 'Zi Wei Dou Shu (Purple Star Astrology), read plainly',
   description:
     'A free Zi Wei Dou Shu (Purple Star Astrology) chart, calculated by an open-source engine. No sign-up, no phone number, no predictions — just your chart and a reading that stays inside it.',
   alternates: { canonical: '/en', languages: { en: '/en', 'x-default': '/' } },
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/en',
     siteName: 'Zi Wei Insight',
-    title: 'Zi Wei Dou Shu, read plainly',
+    title: 'Zi Wei Dou Shu (Purple Star Astrology), read plainly',
     description:
       'Free Zi Wei Dou Shu chart. No sign-up. An open-source engine does the calculation; the reading only uses what is actually in your chart.',
   },
