@@ -13,6 +13,10 @@ import { useLang } from '@/components/LangProvider';
 import { Starfield } from '@/components/oriental/Starfield';
 import { BRANCH } from '@/components/ChartBoard';
 import { candidateChecks } from '@/lib/ziwei/candidate-checks';
+import {
+  EVENT_KINDS, eventBasis, scoreEvent,
+  type EventKind, type EventYearFact,
+} from '@/lib/ziwei/event-types';
 import { trackEvent, E } from '@/lib/analytics';
 
 /** 印章文字拆成竖排两行：拉丁按空格拆，中文按字拆（与首页一致）。 */
@@ -129,6 +133,24 @@ function clockWindow(clock: string): string {
   return `${clock}–${String((h + 1) % 24).padStart(2, '0')}:59`;
 }
 
+/** 事件类型 → 文案 key。 */
+const EVENT_KEY: Record<EventKind, string> = {
+  career: 'eventsCareer',
+  move: 'eventsMove',
+  love: 'eventsLove',
+  health: 'eventsHealth',
+};
+
+/** 请求候选盘 / 事件回溯共用的出生资料。 */
+type CandidateSource = {
+  birthDate: string;
+  birthTime: string;
+  birthPlace: string;
+  timezone: string;
+  longitude: number | null;
+  gender: 'male' | 'female';
+};
+
 export default function NewChartPage() {
   const { lang } = useLang();
   const s = S[lang];
@@ -154,6 +176,12 @@ export default function NewChartPage() {
   const [candidates, setCandidates] = useState<CandidateChart[] | null>(null);
   // 逐盘核对：用户对每条特征的勾选，键为 `${clock}:${kind}`。
   const [checks, setChecks] = useState<Record<string, 'like' | 'unlike'>>({});
+  // 事件回溯：每类事件选一个年份；结果按钟表时间对齐十二个候选盘。
+  const [candidateInput, setCandidateInput] = useState<CandidateSource | null>(null);
+  const [eventYears, setEventYears] = useState<Partial<Record<EventKind, number>>>({});
+  const [eventFacts, setEventFacts] = useState<Record<string, EventYearFact[]> | null>(null);
+  const [eventBusy, setEventBusy] = useState(false);
+  const [eventError, setEventError] = useState('');
   const timeRowRef = useRef<HTMLDivElement>(null);
   const [birthPlace, setBirthPlace] = useState('');
   const [timezone, setTimezone] = useState('Asia/Shanghai');
@@ -289,6 +317,9 @@ export default function NewChartPage() {
     setTimeFacts(null);
     setCandidates(null);
     setChecks({});
+    setEventYears({});
+    setEventFacts(null);
+    setEventError('');
     try {
       if (mode === 'select' && !selectedId) { setError(s.errChooseProfile); return; }
       const saved = mode === 'select' ? selectedProfile : undefined;
@@ -314,6 +345,8 @@ export default function NewChartPage() {
             longitude: longitude === '' ? null : Number(longitude),
             gender,
           };
+      // 事件回溯沿用这一份出生资料，保证与候选盘同源。
+      setCandidateInput(source);
       const [factsRes, candRes] = await Promise.all([
         fetch('/api/chart/year-facts', {
           method: 'POST',
@@ -341,6 +374,36 @@ export default function NewChartPage() {
       setError(t(lang, 'errorGeneric'));
     } finally {
       setBusy(false);
+    }
+  }
+
+  /** 事件回溯：取指定年份在十二个候选盘上的大限 / 流年事实。 */
+  async function loadEventFacts() {
+    const source = candidateInput;
+    const years = [...new Set(Object.values(eventYears).filter((y): y is number => typeof y === 'number'))];
+    if (!source || years.length === 0) return;
+    setEventBusy(true);
+    setEventError('');
+    try {
+      const res = await fetch('/api/chart/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...source, years }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setEventError(data.error === 'RATE_LIMITED' ? t(lang, 'rateLimited') : t(lang, 'errorGeneric'));
+        return;
+      }
+      const map: Record<string, EventYearFact[]> = {};
+      for (const row of data.candidates as { clock: string; events: EventYearFact[] }[]) {
+        map[row.clock] = row.events;
+      }
+      setEventFacts(map);
+    } catch {
+      setEventError(t(lang, 'errorGeneric'));
+    } finally {
+      setEventBusy(false);
     }
   }
 
@@ -373,6 +436,9 @@ export default function NewChartPage() {
     setTimeFacts(null);
     setCandidates(null);
     setChecks({});
+    setEventYears({});
+    setEventFacts(null);
+    setEventError('');
     setError('');
     window.setTimeout(() => {
       timeRowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -574,7 +640,25 @@ export default function NewChartPage() {
   // 注意不能用「经度 vs 中央经线」判断——新疆按北京时间（+8）排盘时，经度天然离 120° 很远。
   const tzCityMismatch = cityPicked && pickedCityTz !== '' && timezone !== pickedCityTz;
 
-  // 逐盘核对：按命中数排序，同分保持时间顺序；一条都没勾时就是原始十二盘顺序。
+  // 事件回溯可选年份：过去十年，且不早于出生年。
+  const birthYearForEvents = Number(
+    String(mode === 'select' ? selectedProfile?.birthDate ?? '' : birthDate).slice(0, 4),
+  );
+  const currentYear = new Date().getFullYear();
+  const eventYearOptions = Number.isInteger(birthYearForEvents) && birthYearForEvents >= 1900
+    ? Array.from(
+        { length: currentYear - Math.max(birthYearForEvents, currentYear - 9) + 1 },
+        (_, i) => currentYear - i,
+      )
+    : [];
+  const chosenEvents = useMemo(
+    () => EVENT_KINDS
+      .filter((kind) => typeof eventYears[kind] === 'number')
+      .map((kind) => ({ kind, year: eventYears[kind] as number })),
+    [eventYears],
+  );
+
+  // 逐盘核对 + 事件回溯：按总命中数排序，同分保持时间顺序。
   const checkRows = useMemo(() => {
     if (!candidates) return [];
     return candidates
@@ -587,10 +671,21 @@ export default function NewChartPage() {
           if (vote === 'like') like += 1;
           else if (vote === 'unlike') unlike += 1;
         }
-        return { chart, items, like, unlike };
+        const facts = eventFacts?.[chart.clock] ?? null;
+        let eventPoints = 0;
+        let eventMax = 0;
+        if (facts) {
+          for (const { kind, year } of chosenEvents) {
+            const fact = facts.find((f) => f.year === year);
+            if (!fact) continue;
+            eventPoints += scoreEvent(fact, kind).points;
+            eventMax += 2;
+          }
+        }
+        return { chart, items, like, unlike, facts, eventPoints, eventMax };
       })
-      .sort((a, b) => b.like - a.like || a.unlike - b.unlike);
-  }, [candidates, checks, lang]);
+      .sort((a, b) => (b.like + b.eventPoints) - (a.like + a.eventPoints) || a.unlike - b.unlike);
+  }, [candidates, checks, lang, eventFacts, chosenEvents]);
 
   return (
     <main className="page">
@@ -759,7 +854,14 @@ export default function NewChartPage() {
                             const unknown = e.target.checked;
                             setTimeKnown(!unknown);
                             // 切回「时间已知」时清掉旧的确定信息，避免和真实解读混在一起。
-                            if (!unknown) { setTimeFacts(null); setCandidates(null); setChecks({}); }
+                            if (!unknown) {
+                              setTimeFacts(null);
+                              setCandidates(null);
+                              setChecks({});
+                              setEventYears({});
+                              setEventFacts(null);
+                              setEventError('');
+                            }
                           }}
                         />
                         {t(lang, 'chartTimeUnknown')}
@@ -1049,12 +1151,64 @@ export default function NewChartPage() {
                         <p className="mt-2 text-[13px] leading-relaxed text-[rgba(27,23,16,.7)]">
                           {t(lang, 'checkLead')}
                         </p>
+
+                        {/* 事件回溯：每类事件选一个年份，对照大限与流年。 */}
+                        <div className="mt-4 border border-[rgba(27,23,16,.14)] bg-[rgba(27,23,16,.02)] px-4 py-4">
+                          <p className="text-[13px] font-medium text-[rgba(27,23,16,.9)]">{t(lang, 'eventsTitle')}</p>
+                          <p className="mt-1.5 text-[12px] leading-relaxed text-[rgba(27,23,16,.65)]">
+                            {t(lang, 'eventsLead')}
+                          </p>
+                          <div className="mt-3 grid gap-2">
+                            {EVENT_KINDS.map((kind) => (
+                              <label key={kind} className="flex items-center justify-between gap-3">
+                                <span className="text-[12px] text-[rgba(27,23,16,.8)]">{t(lang, EVENT_KEY[kind])}</span>
+                                <select
+                                  className="border border-[rgba(27,23,16,.22)] bg-transparent px-2 py-1 text-[12px] text-[#1B1710]"
+                                  value={eventYears[kind] ?? ''}
+                                  onChange={(e) => {
+                                    const value = e.target.value ? Number(e.target.value) : undefined;
+                                    setEventYears((prev) => {
+                                      const next = { ...prev };
+                                      if (value) next[kind] = value;
+                                      else delete next[kind];
+                                      return next;
+                                    });
+                                    setEventFacts(null);
+                                    setEventError('');
+                                  }}
+                                >
+                                  <option value="">{t(lang, 'eventsYearNone')}</option>
+                                  {eventYearOptions.map((year) => (
+                                    <option key={year} value={year}>{year}</option>
+                                  ))}
+                                </select>
+                              </label>
+                            ))}
+                          </div>
+                          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                            <button
+                              type="button"
+                              className="btn-ghost"
+                              disabled={eventBusy || chosenEvents.length === 0}
+                              onClick={loadEventFacts}
+                            >
+                              {eventBusy ? t(lang, 'generating') : t(lang, 'eventsRun')} →
+                            </button>
+                            {eventBusy ? null : chosenEvents.length === 0 ? (
+                              <span className="text-[11px] leading-relaxed text-[rgba(27,23,16,.5)]">
+                                {t(lang, 'eventsEmpty')}
+                              </span>
+                            ) : null}
+                            {eventError && <span className="text-[11px] text-[#8e3527]">{eventError}</span>}
+                          </div>
+                        </div>
+
                         <ul className="mt-3 grid gap-3">
-                          {checkRows.map(({ chart, items, like }) => (
+                          {checkRows.map(({ chart, items, like, facts, eventPoints, eventMax }) => (
                             <li
                               key={chart.clock}
                               className={`border px-4 py-3 ${
-                                like > 0
+                                like + eventPoints > 0
                                   ? 'border-[var(--gold-deep)] bg-[rgba(27,23,16,.04)]'
                                   : 'border-[rgba(27,23,16,.14)]'
                               }`}
@@ -1065,6 +1219,9 @@ export default function NewChartPage() {
                                 </span>
                                 <span className="shrink-0 text-[11px] text-[rgba(27,23,16,.5)]">
                                   {t(lang, 'checkHits')} {like}/{items.length}
+                                  {facts && chosenEvents.length > 0 && (
+                                    <> · {t(lang, 'eventsCount')} {eventPoints}/{eventMax}</>
+                                  )}
                                 </span>
                               </div>
                               <ul className="mt-2 grid gap-2">
@@ -1108,6 +1265,35 @@ export default function NewChartPage() {
                                   );
                                 })}
                               </ul>
+                              {facts && chosenEvents.length > 0 && (
+                                <div className="mt-2 border-t border-[rgba(27,23,16,.1)] pt-2">
+                                  <ul className="grid gap-1.5">
+                                    {chosenEvents.map(({ kind, year }) => {
+                                      const fact = facts.find((f) => f.year === year);
+                                      if (!fact) return null;
+                                      const score = scoreEvent(fact, kind);
+                                      return (
+                                        <li key={kind} className="text-[11px] leading-relaxed text-[rgba(27,23,16,.6)]">
+                                          <span className="text-[rgba(27,23,16,.8)]">
+                                            {year} {t(lang, EVENT_KEY[kind])}
+                                          </span>
+                                          {' · '}
+                                          <span className={score.daXian ? 'text-[#2f6b46]' : 'text-[rgba(27,23,16,.4)]'}>
+                                            {t(lang, 'eventsDaXian')} {score.daXian ? '✓' : '✗'}
+                                          </span>
+                                          {' · '}
+                                          <span className={score.liuNian ? 'text-[#2f6b46]' : 'text-[rgba(27,23,16,.4)]'}>
+                                            {t(lang, 'eventsLiuNian')} {score.liuNian ? '✓' : '✗'}
+                                          </span>
+                                          <span className="mt-0.5 block text-[rgba(27,23,16,.5)]">
+                                            {eventBasis(fact, lang)}
+                                          </span>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              )}
                               <button
                                 type="button"
                                 className="mt-2.5 text-[11px] text-[#8e3527] underline-offset-4 hover:underline"
@@ -1135,6 +1321,9 @@ export default function NewChartPage() {
                         setTimeFacts(null);
                         setCandidates(null);
                         setChecks({});
+                        setEventYears({});
+                        setEventFacts(null);
+                        setEventError('');
                         setError('');
                         // 已保存的资料也带回表单：补上时辰后按同一份出生资料重排。
                         if (mode === 'select' && selectedProfile) {

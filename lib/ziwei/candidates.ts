@@ -36,7 +36,7 @@ export interface CandidateChart {
 export type CandidateInput = Omit<ChartInput, 'birthTime' | 'timeKnown'>;
 
 /** 十二个时段各取一个代表时刻：子 00:00、丑 02:00 …… 亥 22:00。 */
-const CLOCK_HOURS = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];
+export const CANDIDATE_CLOCKS = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22];
 
 /** 取某宫的主星；空宫时返回借自对宫的主星，并标出这是借来的。 */
 function majorsOf(chart: ZiweiChart, name: string): CandidateStars {
@@ -47,7 +47,7 @@ function majorsOf(chart: ZiweiChart, name: string): CandidateStars {
 }
 
 export function candidateCharts(input: CandidateInput, lang: Lang): CandidateChart[] {
-  return CLOCK_HOURS.map((h) => {
+  return CANDIDATE_CLOCKS.map((h) => {
     const clock = `${String(h).padStart(2, '0')}:00`;
     const built = buildChart({ ...input, birthTime: clock, timeKnown: true }, lang);
     const chart = built.chart;
