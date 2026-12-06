@@ -179,6 +179,8 @@ export default function NewChartPage() {
   // 事件回溯：每类事件选一个年份；结果按钟表时间对齐十二个候选盘。
   const [candidateInput, setCandidateInput] = useState<CandidateSource | null>(null);
   const [eventYears, setEventYears] = useState<Partial<Record<EventKind, number>>>({});
+  // 回溯范围：默认十年，年长用户可放宽到三十年。
+  const [eventSpan, setEventSpan] = useState<5 | 10 | 20 | 30>(10);
   const [eventFacts, setEventFacts] = useState<Record<string, EventYearFact[]> | null>(null);
   const [eventBusy, setEventBusy] = useState(false);
   const [eventError, setEventError] = useState('');
@@ -640,22 +642,24 @@ export default function NewChartPage() {
   // 注意不能用「经度 vs 中央经线」判断——新疆按北京时间（+8）排盘时，经度天然离 120° 很远。
   const tzCityMismatch = cityPicked && pickedCityTz !== '' && timezone !== pickedCityTz;
 
-  // 事件回溯可选年份：过去十年，且不早于出生年。
+  // 事件回溯可选年份：按所选回溯范围（默认十年）往前推，且不早于出生年。
+  // 年长用户的转折点常在二十、三十年前，范围太小就选不到。
   const birthYearForEvents = Number(
     String(mode === 'select' ? selectedProfile?.birthDate ?? '' : birthDate).slice(0, 4),
   );
   const currentYear = new Date().getFullYear();
-  const eventYearOptions = Number.isInteger(birthYearForEvents) && birthYearForEvents >= 1900
-    ? Array.from(
-        { length: currentYear - Math.max(birthYearForEvents, currentYear - 9) + 1 },
-        (_, i) => currentYear - i,
-      )
-    : [];
+  const earliestEventYear = Number.isInteger(birthYearForEvents) && birthYearForEvents >= 1900
+    ? Math.max(birthYearForEvents, currentYear - eventSpan + 1)
+    : currentYear + 1;
+  const eventYearOptions = Array.from(
+    { length: currentYear - earliestEventYear + 1 },
+    (_, i) => currentYear - i,
+  );
   const chosenEvents = useMemo(
     () => EVENT_KINDS
-      .filter((kind) => typeof eventYears[kind] === 'number')
+      .filter((kind) => typeof eventYears[kind] === 'number' && (eventYears[kind] as number) >= earliestEventYear)
       .map((kind) => ({ kind, year: eventYears[kind] as number })),
-    [eventYears],
+    [eventYears, earliestEventYear],
   );
 
   // 逐盘核对 + 事件回溯：按总命中数排序，同分保持时间顺序。
@@ -1158,6 +1162,24 @@ export default function NewChartPage() {
                           <p className="mt-1.5 text-[12px] leading-relaxed text-[rgba(27,23,16,.65)]">
                             {t(lang, 'eventsLead')}
                           </p>
+                          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                            <span className="text-[12px] text-[rgba(27,23,16,.65)]">{t(lang, 'eventsSpan')}</span>
+                            {([5, 10, 20, 30] as const).map((span) => (
+                              <button
+                                key={span}
+                                type="button"
+                                aria-pressed={eventSpan === span}
+                                onClick={() => setEventSpan(span)}
+                                className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
+                                  eventSpan === span
+                                    ? 'border-[#8e3527] bg-[#8e3527] text-[#FBF3E4]'
+                                    : 'border-[rgba(27,23,16,.22)] text-[rgba(27,23,16,.6)] hover:border-[#8e3527]'
+                                }`}
+                              >
+                                {t(lang, 'eventsSpanN').replace('{n}', String(span))}
+                              </button>
+                            ))}
+                          </div>
                           <div className="mt-3 grid gap-2">
                             {EVENT_KINDS.map((kind) => (
                               <label key={kind} className="flex items-center justify-between gap-3">
