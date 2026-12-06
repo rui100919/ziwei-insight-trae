@@ -104,6 +104,25 @@ type TimeFacts = {
   stars: { name: string; branch: number }[];
 };
 
+/** 时辰未定时 /api/chart/candidates 返回的候选盘（每个都按对应钟表时间真实排过）。 */
+type CandidateChart = {
+  clock: string;
+  hour: number;
+  mingBranch: number;
+  shenBranch: number;
+  wuxingJuName: string;
+  mingZhu: string | null;
+  shenZhu: string | null;
+  mingMajorStars: string[];
+  mingBorrowed: boolean;
+};
+
+/** 候选盘时段文案：'00:00' → '00:00–01:59'。 */
+function clockWindow(clock: string): string {
+  const h = Number(clock.slice(0, 2));
+  return `${clock}–${String((h + 1) % 24).padStart(2, '0')}:59`;
+}
+
 export default function NewChartPage() {
   const { lang } = useLang();
   const s = S[lang];
@@ -125,6 +144,8 @@ export default function NewChartPage() {
   const [timeKnown, setTimeKnown] = useState(true);
   // 时辰未定：只展示不随时辰改变的信息，不生成解读、不进入付费。
   const [timeFacts, setTimeFacts] = useState<TimeFacts | null>(null);
+  // 时辰未定：十二个时段的候选盘，供用户并排比对后选定。
+  const [candidates, setCandidates] = useState<CandidateChart[] | null>(null);
   const timeRowRef = useRef<HTMLDivElement>(null);
   const [birthPlace, setBirthPlace] = useState('');
   const [timezone, setTimezone] = useState('Asia/Shanghai');
@@ -255,9 +276,10 @@ export default function NewChartPage() {
     writeChartDraft(draft);
   }
 
-  /** 时辰未定：只查「已经能确定」的年 / 月信息，不生成任何解读。 */
+  /** 时辰未定：只查「已经能确定」的年 / 月信息与候选盘，不生成任何解读。 */
   async function loadTimeFacts() {
     setTimeFacts(null);
+    setCandidates(null);
     try {
       if (mode === 'select' && !selectedId) { setError(s.errChooseProfile); return; }
       const saved = mode === 'select' ? selectedProfile : undefined;
@@ -283,22 +305,58 @@ export default function NewChartPage() {
             longitude: longitude === '' ? null : Number(longitude),
             gender,
           };
-      const res = await fetch('/api/chart/year-facts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...source, lang }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
+      const [factsRes, candRes] = await Promise.all([
+        fetch('/api/chart/year-facts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...source, lang }),
+        }),
+        fetch('/api/chart/candidates', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...source, lang }),
+        }),
+      ]);
+      const data = await factsRes.json();
+      if (!factsRes.ok) {
         setError(data.error === 'RATE_LIMITED' ? t(lang, 'rateLimited') : t(lang, 'errorGeneric'));
         return;
       }
       setTimeFacts(data.facts as TimeFacts);
+      // 候选盘是补充信息：取不到也不影响「已确定信息」的展示。
+      if (candRes.ok) {
+        const candData = await candRes.json();
+        setCandidates(candData.candidates as CandidateChart[]);
+      }
     } catch {
       setError(t(lang, 'errorGeneric'));
     } finally {
       setBusy(false);
     }
+  }
+
+  /** 选定候选盘：把该时段的钟表时间写回表单，回到「按此时间排盘」的路径。 */
+  function pickCandidate(c: CandidateChart) {
+    if (mode === 'select' && selectedProfile) {
+      // 已保存的资料也带回表单：按同一份出生资料换个时辰重排。
+      setLabel(selectedProfile.label);
+      setBirthDate(selectedProfile.birthDate);
+      setBirthPlace(selectedProfile.birthPlace);
+      setTimezone(selectedProfile.timezone);
+      setLongitude(selectedProfile.longitude);
+      setCityPicked(Boolean(selectedProfile.longitude));
+      setPickedCityTz(selectedProfile.timezone);
+      setGender(selectedProfile.gender);
+    }
+    setBirthTime(c.clock);
+    setTimeKnown(true);
+    setMode('new');
+    setTimeFacts(null);
+    setCandidates(null);
+    setError('');
+    window.setTimeout(() => {
+      timeRowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
   }
 
   async function submit() {
@@ -663,7 +721,7 @@ export default function NewChartPage() {
                             const unknown = e.target.checked;
                             setTimeKnown(!unknown);
                             // 切回「时间已知」时清掉旧的确定信息，避免和真实解读混在一起。
-                            if (!unknown) setTimeFacts(null);
+                            if (!unknown) { setTimeFacts(null); setCandidates(null); }
                           }}
                         />
                         {t(lang, 'chartTimeUnknown')}
@@ -884,6 +942,58 @@ export default function NewChartPage() {
                     <p className="mt-2 text-[11px] leading-relaxed text-[rgba(27,23,16,.5)]">
                       {t(lang, 'timeUnknownBranchNote')}
                     </p>
+
+                    {/* 候选盘：十二个时段并排对比，选一个最贴近自己的。 */}
+                    {candidates && candidates.length > 0 && (
+                      <div className="mt-5">
+                        <p className="text-sm font-medium text-[rgba(27,23,16,.9)]">{t(lang, 'candidatesTitle')}</p>
+                        <p className="mt-2 text-[13px] leading-relaxed text-[rgba(27,23,16,.7)]">
+                          {t(lang, 'candidatesLead')}
+                        </p>
+                        <div className="mt-3 overflow-x-auto">
+                          <table className="w-full min-w-[560px] border-collapse text-left text-[12px] leading-relaxed text-[rgba(27,23,16,.85)]">
+                            <thead>
+                              <tr className="text-[11px] text-[rgba(27,23,16,.5)]">
+                                <th className="border-b border-[rgba(27,23,16,.14)] py-2 pr-3 font-normal">{t(lang, 'candidatesColTime')}</th>
+                                <th className="border-b border-[rgba(27,23,16,.14)] py-2 pr-3 font-normal">{t(lang, 'candidatesColMing')}</th>
+                                <th className="border-b border-[rgba(27,23,16,.14)] py-2 pr-3 font-normal">{t(lang, 'candidatesColStars')}</th>
+                                <th className="border-b border-[rgba(27,23,16,.14)] py-2 pr-3 font-normal">{t(lang, 'candidatesColShen')}</th>
+                                <th className="border-b border-[rgba(27,23,16,.14)] py-2 pr-3 font-normal">{t(lang, 'candidatesColJu')}</th>
+                                <th className="border-b border-[rgba(27,23,16,.14)] py-2 font-normal" />
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {candidates.map((c) => (
+                                <tr key={c.clock}>
+                                  <td className="whitespace-nowrap border-b border-[rgba(27,23,16,.08)] py-2 pr-3">{clockWindow(c.clock)}</td>
+                                  <td className="border-b border-[rgba(27,23,16,.08)] py-2 pr-3">{BRANCH[lang][c.mingBranch]}</td>
+                                  <td className="border-b border-[rgba(27,23,16,.08)] py-2 pr-3">
+                                    {c.mingMajorStars.length > 0
+                                      ? `${c.mingMajorStars.join(' · ')}${c.mingBorrowed ? ' *' : ''}`
+                                      : '—'}
+                                  </td>
+                                  <td className="border-b border-[rgba(27,23,16,.08)] py-2 pr-3">{BRANCH[lang][c.shenBranch]}</td>
+                                  <td className="whitespace-nowrap border-b border-[rgba(27,23,16,.08)] py-2 pr-3">{c.wuxingJuName}</td>
+                                  <td className="border-b border-[rgba(27,23,16,.08)] py-2 text-right">
+                                    <button
+                                      type="button"
+                                      className="whitespace-nowrap text-[11px] text-[#8e3527] underline-offset-4 hover:underline"
+                                      onClick={() => pickCandidate(c)}
+                                    >
+                                      {t(lang, 'candidatesPick')}
+                                    </button>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                        <p className="mt-2 text-[11px] leading-relaxed text-[rgba(27,23,16,.5)]">
+                          {t(lang, 'candidatesNote')}
+                        </p>
+                      </div>
+                    )}
+
                     <p className="mt-5 text-sm font-medium text-[rgba(27,23,16,.9)]">{t(lang, 'timeUnknownHow')}</p>
                     <ol className="mt-2 grid list-decimal gap-1.5 pl-5 text-[13px] leading-relaxed text-[rgba(27,23,16,.7)]">
                       <li>{t(lang, 'timeUnknownHow1')}</li>
@@ -895,6 +1005,7 @@ export default function NewChartPage() {
                       className="btn-ghost mt-5"
                       onClick={() => {
                         setTimeFacts(null);
+                        setCandidates(null);
                         setError('');
                         // 已保存的资料也带回表单：补上时辰后按同一份出生资料重排。
                         if (mode === 'select' && selectedProfile) {
