@@ -326,6 +326,106 @@ async function checkGsc() {
   say('');
 }
 
+// —————————————————— 索引状态（GSC URL Inspection API） ——————————————————
+/**
+ * 为什么需要这一段：searchAnalytics 只回报「有曝光」的页面，一个从没被收录的
+ * URL 在里面永远不出现，看不出是「没收录」还是「收录了但没人搜」。URL Inspection
+ * 能对单个 URL 给出明确的覆盖状态与最后一次抓取时间，是判断收录进度的唯一可靠口径。
+ * 配额：每天 2000 次，这里只查固定十几条，远低于上限。
+ */
+const INSPECT_URLS = [
+  '/',
+  '/guides',
+  '/full-preview',
+  '/liunian/2026',
+  '/liunian/2027',
+  '/liunian/2028',
+  '/liunian/2029',
+  '/en',
+  '/en/what-is-zi-wei-dou-shu',
+  '/en/free-zi-wei-chart',
+  '/en/twelve-palaces',
+  '/en/four-transformations',
+  '/en/how-to-read-a-zi-wei-chart',
+  '/en/zi-wei-vs-bazi',
+  '/en/2027-zi-wei-forecast',
+];
+
+/** GSC 的 coverageState 是英文枚举，翻成一句人话，避免每次都要回忆含义。 */
+function coverageLabel(state) {
+  const map = {
+    'Submitted and indexed': '已收录',
+    'Indexed, not submitted in sitemap': '已收录（未在 sitemap 中声明）',
+    'Crawled - currently not indexed': '已抓取，未收录',
+    'Discovered - currently not indexed': '已发现，未抓取',
+    'URL is unknown to Google': 'Google 尚不知道这个 URL',
+    'Excluded by ‘noindex’ tag': '被 noindex 排除',
+    'Page with redirect': '重定向页',
+    'Alternate page with proper canonical tag': '非规范页（canonical 指向别处）',
+  };
+  return map[state] || state || '未知';
+}
+
+async function checkIndexStatus() {
+  say('### 索引状态（GSC URL Inspection）');
+  say('');
+  const adc = readAdc();
+  let token;
+  let quotaProject = '';
+  if (GSC_SA_FILE || env.GSC_SERVICE_ACCOUNT_JSON) {
+    token = await gscToken();
+  } else if (adc) {
+    token = await adcToken(adc);
+    quotaProject = adc.quotaProject;
+  } else {
+    flag('WARN', '未配置 GSC 凭据，索引状态本节跳过');
+    say('_未配置 GSC 凭据，跳过。_');
+    say('');
+    return;
+  }
+
+  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+  if (quotaProject) headers['x-goog-user-project'] = quotaProject;
+
+  say('| URL | 覆盖状态 | 最后抓取 |');
+  say('| --- | --- | --- |');
+  let indexed = 0;
+  let pending = 0;
+  let failed = 0;
+
+  for (const path of INSPECT_URLS) {
+    const inspectionUrl = `${SITE_ORIGIN}${path}`;
+    try {
+      const res = await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ inspectionUrl, siteUrl: GSC_SITE, languageCode: 'zh-CN' }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const r = json.inspectionResult?.indexStatusResult || {};
+      const verdict = r.verdict || '';
+      const state = r.coverageState || '';
+      const crawled = r.lastCrawlTime ? r.lastCrawlTime.slice(0, 10) : '—';
+      if (verdict === 'PASS' || String(state).startsWith('Submitted and indexed') || String(state).startsWith('Indexed')) {
+        indexed += 1;
+      } else if (String(state).includes('Crawled') || String(state).includes('Discovered')) {
+        pending += 1;
+      }
+      say(`| \`${path}\` | ${coverageLabel(state)} | ${crawled} |`);
+    } catch (err) {
+      failed += 1;
+      say(`| \`${path}\` | 查询失败 ${String(err).slice(0, 40)} | — |`);
+    }
+  }
+  say('');
+  say(`汇总：已收录 ${indexed} 条，已抓取/已发现待收录 ${pending} 条，查询失败 ${failed} 条。`);
+  say('');
+  if (failed > 0) flag('WARN', `${failed} 条 URL 的索引状态查询失败（配额或权限问题）`);
+  if (indexed === 0) flag('ALERT', 'GSC 显示没有任何页面被收录：先查 sitemap 与手动提交');
+  else if (indexed < 5) flag('INFO', `目前仅 ${indexed} 条被收录，新页仍在新站考察期`);
+}
+
 // —————————————————— 注册与转化（Supabase，只读） ——————————————————
 /**
  * 为什么单独拉一次：注册、报告、订单三个数在 Plausible / GSC 里都看不到，
@@ -412,6 +512,11 @@ async function main() {
     await checkGsc();
   } catch (error) {
     flag('ALERT', `GSC 拉数失败：${error.message}`);
+  }
+  try {
+    await checkIndexStatus();
+  } catch (error) {
+    flag('ALERT', `索引状态查询失败：${error.message}`);
   }
   try {
     await checkAccounts();
