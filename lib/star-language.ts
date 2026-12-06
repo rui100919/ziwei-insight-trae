@@ -27,6 +27,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "assuré, leader naturel", traits: "Vous aimez décider seul et prendre les choses en main. Quand les autres hésitent, c’est souvent à vous qu’ils s’adressent en premier.", talent: "Coordonner, trancher et fédérer les gens." },
     de: { label: "eigenständig, geborene Führungspersönlichkeit", traits: "Du entscheidest gern selbst und übernimmst gern Verantwortung. Wenn andere unsicher sind, fragen sie oft zuerst dich.", talent: "Koordinieren, entscheiden und Menschen zusammenbringen." },
     ja: { label: "自分の意思を持ち、先頭に立ちたい", traits: "物事は自分で決めたいタイプで、進んで人をまとめようとします。周りが迷ったとき、真っ先にあなたに相談することが多いでしょう。", talent: "全体を取りまとめ、決断し、人を一つにすること。" },
+    ko: { label: "주관이 뚜렷하고 앞장서길 원함", traits: "일은 스스로 결정하는 걸 좋아하고 나서서 사람들을 이끄는 편이에요. 주변이 갈피를 못 잡을 때면 먼저 당신에게 물어보곤 해요.", talent: "전체를 아우르고 결정을 내리고 사람들을 하나로 모으는 일." },
   },
   天机: {
     zh: { label: "脑子快、爱琢磨", traits: "你反应灵敏，一件事会在脑子里转好几遍，点子也比别人多。代价是有时想太多，容易累。", talent: "分析、出主意、临场应变。" },
@@ -35,6 +36,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "vif, curieux", traits: "Vous saisissez vite et remuez un problème plusieurs fois dans votre tête. Vous avez plus d’idées que la plupart ; en contrepartie, vous réfléchissez parfois trop et vous épuisez.", talent: "Analyser, trouver des idées et s’adapter sur le terrain." },
     de: { label: "schnell denkend, neugierig", traits: "Du erfasst Dinge schnell und drehst ein Problem mehrmals im Kopf herum. Du hast mehr Ideen als die meisten – der Preis ist, dass du manchmal zu viel nachdenkst und erschöpfst.", talent: "Analysieren, Ideen entwickeln und spontan reagieren." },
     ja: { label: "頭の回転が速く、思索を楽しむ", traits: "反応が素早く、物事を何度も頭の中で反芻し、人より多くのアイデアを思いつきます。その分、考えすぎて疲れやすい面もあります。", talent: "分析し、アイデアを出し、その場で臨機応変に対応すること。" },
+    ko: { label: "머리 회전이 빠르고 생각이 많음", traits: "반응이 빠르고 한 가지 일을 머릿속에서 여러 번 되짚어요. 아이디어도 남들보다 많은 편이에요. 대신 생각이 너무 많아 지치기 쉬워요.", talent: "분석하고 아이디어를 내고 그 자리에서 임기응변하는 일." },
   },
   太阳: {
     zh: { label: "热心、爱照顾人", traits: "你外放、有能量，愿意为别人忙前忙后，也在意别人怎么看你。被需要的时候你最有干劲。", talent: "表达、服务他人、站在台前。" },
@@ -43,6 +45,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "chaleureux, généreux", traits: "Vous êtes ouvert et énergique, prêt à vous dépasser pour les autres, et vous tenez à ce qu’on pense de vous. Quand on a besoin de vous, vous donnez le meilleur de vous-même.", talent: "Vous exprimer, aider les autres et être visible." },
     de: { label: "herzlich, großzügig", traits: "Du bist offen und energiegeladen, machst dich gerne für andere stark und dir ist wichtig, wie andere dich sehen. Wenn man dich braucht, zeigst du deine beste Seite.", talent: "Kommunizieren, anderen helfen und im Mittelpunkt stehen." },
     ja: { label: "情熱的で人の面倒を見る", traits: "外交的でエネルギーに満ち、人のために尽くすのを厭わず、周りからどう見られるかも気にします。必要とされるときに一番力を発揮します。", talent: "表現し、人に尽くし、表に立つこと。" },
+    ko: { label: "열정적이고 남을 잘 챙김", traits: "밝고 에너지가 넘치며 남을 위해 발 벗고 나서요. 남들이 자신을 어떻게 보는지도 신경 쓰는 편이에요. 누군가에게 필요할 때 가장 힘이 나요.", talent: "표현하고 남을 돕고 앞에 서는 일." },
   },
   武曲: {
     zh: { label: "务实、说一不二", traits: "你重实际、讲原则，决定的事就往下做，不太爱把感情挂在嘴上。别人可能觉得你有点冷，其实你只是不爱空谈。", talent: "管钱、执行、做艰难的决定。" },
@@ -51,6 +54,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "pratique, ferme", traits: "Vous êtes terre-à-terre et de principe : une fois décidé, vous allez au bout. Vous n’exhibez pas vos sentiments ; certains peuvent le lire comme de la froideur, mais c’est surtout un refus des discours creux.", talent: "Gérer l’argent, exécuter et prendre des décisions difficiles." },
     de: { label: "praktisch, konsequent", traits: "Du bist bodenständig und prinzipientreu – einmal entschieden, ziehst du es durch. Du trägst dein Herz nicht auf der Zunge; andere halten dich vielleicht für kühl, aber eigentlich hasst du nur leere Worte.", talent: "Geld verwalten, umsetzen und schwierige Entscheidungen treffen." },
     ja: { label: "現実的で、言ったことは曲げない", traits: "実際的で筋を通し、決めたことはやり遂げます。感情を口にするのは得意でなく、冷たく見えることもありますが、単に空論を嫌うだけです。", talent: "お金を管理し、実行し、難しい決断をすること。" },
+    ko: { label: "현실적이고 결정한 건 밀고 나감", traits: "실제를 중시하고 원칙을 지켜요. 한번 정하면 끝까지 밀고 나가고, 감정을 입 밖에 내는 일은 드물어요. 차갑게 보일 수 있지만 사실은 빈말을 싫어할 뿐이에요.", talent: "돈을 관리하고 실행하고 어려운 결정을 내리는 일." },
   },
   天同: {
     zh: { label: "随和、心软", traits: "你好相处、不爱计较，懂得享受生活，也见不得别人受苦。缺点是有时太迁就，该争取的没争取。", talent: "调和气氛、包容别人、把日子过得舒服。" },
@@ -59,6 +63,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "facile à vivre, au cœur tendre", traits: "Vous êtes facile à vivre, vous ne vous offusquez pas vite et vous savez jouir de la vie. Vous ne supportez pas de voir les autres souffrir. Le revers : vous vous accommodez parfois trop et ne revendiquez pas ce qui vous revient.", talent: "Apaiser les tensions, être tolérant et rendre la vie agréable." },
     de: { label: "locker, weichherzig", traits: "Du bist leicht im Umgang, beleidigst dich nicht schnell und weißt das Leben zu genießen. Du kannst es nicht ertragen, wenn andere leiden. Der Nachteil: Du bist manchmal zu entgegenkommend und holst dir nicht, was dir zusteht.", talent: "Spannungen glätten, anderen entgegenkommen und es sich gemütlich machen." },
     ja: { label: "気さくで心が柔らかい", traits: "人付き合いが良く、細かいことを気にせず、人生を楽しむのが上手です。他人が苦しむのを見るのは辛い。欠点は、時に妥協しすぎて、当然の権利を主張しないことです。", talent: "場の空気を和らげ、人を受け入れ、心地よく暮らすこと。" },
+    ko: { label: "온순하고 마음이 여림", traits: "함께 있기 편한 사람이고 사소한 일에 따지지 않으며 삶을 즐길 줄 알아요. 남이 힘들어하는 모습은 보기 힘들어해요. 다만 때로 너무 맞춰주느라 챙겨야 할 몫을 놓치기도 해요.", talent: "분위기를 부드럽게 하고 남을 포용하고 편안하게 사는 일." },
   },
   廉贞: {
     zh: { label: "感情浓、有个性", traits: "你对人在乎得很深，做事有自己的一套，既讲规矩又带点叛逆。情绪来得快，但保鲜期不一定长。", talent: "经营关系、审美、拿捏分寸。" },
@@ -67,6 +72,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "intense, original", traits: "Vous tenez beaucoup aux gens et faites les choses à votre façon : vous suivez les règles, mais avec une touche rebelle. Les émotions sont fortes, sans toujours durer.", talent: "Cultiver des relations, l’esthétique et lire la situation." },
     de: { label: "intensiv, eigenwillig", traits: "Dir liegen die Menschen sehr am Herzen und du machst die Dinge auf deine Art – regelbewusst, aber mit einer rebellischen Ader. Gefühle kommen stark, halten aber nicht immer lange.", talent: "Beziehungen aufbauen, Ästhetik und Situationen richtig einschätzen." },
     ja: { label: "情が深く、個性がある", traits: "人を大切に思い、物事には自分の流儀があり、規則を守りつつも反骨精神があります。感情は強く湧き上がりますが、長続きしないこともあります。", talent: "人間関係を築き、審美眼を持ち、場の空気を読むこと。" },
+    ko: { label: "감정이 깊고 개성이 뚜렷함", traits: "사람에게 정을 깊게 쏟고 일은 자기 방식대로 해요. 규칙을 따르면서도 반항기가 있어요. 감정이 빨리 올라오지만 오래가지는 않는 편이에요.", talent: "관계를 가꾸고 안목을 발휘하고 정도를 맞추는 일." },
   },
   天府: {
     zh: { label: "稳重、会过日子", traits: "你给人踏实的感觉，能包容、会储存、懂规划，不喜欢大起大落。风险来的时候，你是那个稳住阵脚的人。", talent: "管理、理财、统筹资源。" },
@@ -75,6 +81,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "stable, fiable", traits: "Vous inspirez confiance et solidité : vous savez épargner, planifier et garder les choses stables. Quand le problème éclate, c’est vous qui gardez la tête froide.", talent: "Gérer, budgéter et organiser les ressources." },
     de: { label: "ruhig, verlässlich", traits: "Du wirkst solide und verlässlich – gut im Sparen, Planen und Stabilhalten. Wenn Schwierigkeiten auftauchen, bist du derjenige, der einen kühlen Kopf behält.", talent: "Verwalten, budgetieren und Ressourcen organisieren." },
     ja: { label: "穏やかで、生活上手", traits: "周囲に安心感を与え、人を受け入れ、蓄え、計画を立てるのが得意で、波乱万丈なのは苦手です。危機が来たとき、場を落ち着かせるのはあなたです。", talent: "管理し、資金をやりくりし、資源を配分すること。" },
+    ko: { label: "든든하고 살림을 잘함", traits: "주변에 안정감을 주고 포용력이 있어요. 모으고 계획하는 데 능하며 크게 오르내리는 걸 좋아하지 않아요. 일이 터졌을 때 중심을 잡는 사람이 바로 당신이에요.", talent: "관리하고 재정을 다루고 자원을 배분하는 일." },
   },
   太阴: {
     zh: { label: "细腻、敏感", traits: "你心思细，能察觉别人没说出口的情绪，眼光和审美也好。情绪容易受环境影响，需要能安心独处的空间。", talent: "观察细节、感受氛围、审美判断。" },
@@ -83,6 +90,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "sensible, perceptif", traits: "Vous remarquez ce que les autres ne disent pas et avez un bon œil pour la beauté. Votre moral dépend fortement de votre environnement, donc vous avez besoin d’espace pour vous ressourcer seul.", talent: "Noter les détails, sentir l’atmosphère et juger de l’esthétique." },
     de: { label: "feinfühlig, wahrnehmend", traits: "Du bemerkst, was andere nicht aussprechen, und hast ein gutes Auge für Schönheit. Deine Stimmung hängt stark von deiner Umgebung ab, deshalb brauchst du Raum, um allein neue Kraft zu schöpfen.", talent: "Details bemerken, Atmosphäre erspüren und ästhetisch urteilen." },
     ja: { label: "繊細で感受性が豊か", traits: "人が口にしない感情に気づき、美しいものを見る目も持っています。気分は環境に左右されやすく、一人で安心して過ごせる空間を必要とします。", talent: "細部に気づき、雰囲気を感じ取り、美しさを見極めること。" },
+    ko: { label: "섬세하고 감수성이 예민함", traits: "마음이 세심해서 남이 말하지 않은 감정도 알아차리고, 보는 눈과 안목도 좋아요. 기분이 주변 환경에 좌우되기 쉬워서 혼자 편히 쉴 공간이 필요해요.", talent: "디테일을 살피고 분위기를 느끼고 미적인 판단을 하는 일." },
   },
   贪狼: {
     zh: { label: "兴趣广、会来事", traits: "你对新鲜东西好奇，样样都想试，跟谁都聊得来，也很会享受生活。缺点是劲头来得快、去得也快。", talent: "交际、才艺、把冷场盘活。" },
@@ -91,6 +99,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "curieux, sociable", traits: "Vous êtes curieux de tout, prêt à tout essayer, vous parlez à tout le monde et savez profiter de la vie. Le revers : votre enthousiasme peut disparaître aussi vite qu’il est venu.", talent: "Socialiser, avoir des loisirs créatifs et égayer les rencontres." },
     de: { label: "neugierig, gesellig", traits: "Du bist neugierig auf alles, probierst gerne alles aus, redest mit jedem und weißt das Leben zu genießen. Der Haken: Deine Begeisterung kann schnell wieder abklingen.", talent: "Kontakte knüpfen, kreative Hobbys und Stimmung machen." },
     ja: { label: "好奇心が旺盛で、世渡りが上手", traits: "新しいものに興味があり、何でも試したくなり、誰とでも話せて、人生を楽しむのが上手です。欠点は、熱しやすく冷めやすいことです。", talent: "人付き合いし、芸術的な才能を持ち、場を盛り上げること。" },
+    ko: { label: "관심사가 넓고 처세에 능함", traits: "새로운 것에 호기심이 많아 뭐든 한번쯤 시도해 보고, 누구와도 말이 통해요. 삶을 즐기는 데도 능해요. 아쉬운 점은 열기가 빨리 오르고 빨리 식는다는 거예요.", talent: "인간관계를 맺고 재주를 펼치고 어색한 분위기를 살리는 일." },
   },
   巨门: {
     zh: { label: "爱追问、嘴利", traits: "你脑子爱较真，碰到事情习惯问到底，话说得清也说得透。这份本事让你看得比别人深，但也容易多疑、把人聊怼。", talent: "表达、分析、把道理讲明白。" },
@@ -99,6 +108,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "investigateur, éloquent", traits: "Vous approfondissez les choses et ne vous contentez pas des apparences. Vous expliquez clairement et voyez plus loin que la plupart ; mais cette même acuité peut vous rendre soupçonneux ou trop direct.", talent: "Vous exprimer, analyser et expliquer les choses clairement." },
     de: { label: "nachfragend, redegewandt", traits: "Du gehst Dingen auf den Grund und nimmst nichts für bare Münze. Du kannst klar erklären und siehst tiefer als die meisten – aber diese Schärfe kann dich auch misstrauisch oder zu direkt machen.", talent: "Kommunizieren, analysieren und Dinge klar erklären." },
     ja: { label: "根掘り葉掘り聞き、言葉が鋭い", traits: "物事の本質を追究し、表面的な受け取り方をしません。物事を筋道立てて説明し、人より深く見通せますが、その鋭さから疑り深くなったり、人を言い負かしたりすることもあります。", talent: "表現し、分析し、理屈を分かりやすく説くこと。" },
+    ko: { label: "끝까지 캐묻고 말이 날카로움", traits: "원리를 따지는 걸 좋아해 일이 생기면 끝까지 물어봐요. 설명도 논리도 또렷해요. 그 덕에 남보다 깊이 보지만, 같은 날카로움 때문에 의심이 많아지거나 말로 부딪히기도 해요.", talent: "표현하고 분석하고 이치를 알기 쉽게 풀어내는 일." },
   },
   天相: {
     zh: { label: "厚道、讲体面", traits: "你待人厚道、重形象，做事讲规矩，愿意帮人把场面圆起来。有时太顾及别人感受，自己反而拿不定主意。", talent: "协调、辅助、维护信誉。" },
@@ -107,6 +117,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "correct, diplomate", traits: "Vous traitez les gens avec égards, soignez votre image et suivez les règles. Vous aimez arranger les situations pour les autres – parfois au point de perdre de vue vos propres préférences.", talent: "Coordonner, soutenir et préserver la confiance." },
     de: { label: "anständig, diplomatisch", traits: "Du behandelst andere gut, achtest auf dein Auftreten und hältst dich an Regeln. Du glättest gerne Situationen für andere – manchmal so sehr, dass du deine eigenen Wünsche aus den Augen verlierst.", talent: "Koordinieren, unterstützen und Vertrauen wahren." },
     ja: { label: "誠実で、体面を重んじる", traits: "人に誠実に接し、自分のイメージを大切にし、規則を守ります。人のために場を取り持つのが好きですが、時に相手の気持ちを優先しすぎて、自分の意思が定まらなくなることもあります。", talent: "調整し、補佐し、信頼を守ること。" },
+    ko: { label: "도탑고 체면을 중시함", traits: "사람을 잘 대하고 이미지를 챙기며 규칙대로 움직여요. 남의 일을 원만하게 마무리해 주기를 좋아해요. 다만 남의 기분을 너무 살피다 보면 정작 자기 뜻을 정하지 못할 때가 있어요.", talent: "조율하고 보좌하고 신뢰를 지키는 일." },
   },
   天梁: {
     zh: { label: "爱操心、讲道理", traits: "你有正义感，见不得不公平，遇到事爱帮人拿主意、讲道理，像身边的老大哥大姐。代价是操心多，偶尔爱说教。", talent: "给人建议、帮扶他人、守住原则。" },
@@ -115,6 +126,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "intègre, protecteur", traits: "Vous avez un grand sens de l’équité et ne supportez pas l’injustice. Vous aimez conseiller et veiller sur les autres, comme un frère ou une sœur aîné(e) avisé. Le coût : beaucoup d’inquiétude et, parfois, une leçon de morale.", talent: "Conseiller, aider les autres et défendre ses principes." },
     de: { label: "prinzipientreu, beschützend", traits: "Du hast einen starken Gerechtigkeitssinn und kannst Ungerechtigkeit nicht ertragen. Du berätst und behütest andere gern, wie ein weiser älterer Bruder oder eine ältere Schwester. Der Preis ist viel Sorge und ab und zu eine Predigt.", talent: "Ratschläge geben, anderen helfen und an Prinzipien festhalten." },
     ja: { label: "心配性で、理屈を重んじる", traits: "正義感が強く、不公平には黙っていられません。困った人に助言し、理屈を説いて導く、頼れる兄貴分・姉貴分のような存在です。その分心配事が多く、時に説教じみることもあります。", talent: "人に助言し、人を支え、筋を守ること。" },
+    ko: { label: "걱정이 많고 도리를 따짐", traits: "정의감이 강해 불공평한 일을 못 견뎌요. 일이 생기면 조언을 건네고 도리를 설명하며, 든든한 형이나 누나 같은 역할을 해요. 대신 신경 쓸 일이 많고 가끔 설교처럼 들리기도 해요.", talent: "조언하고 남을 돕고 원칙을 지키는 일." },
   },
   七杀: {
     zh: { label: "果断、能扛事", traits: "你独立、抗压，认准了就冲，不喜欢被人管。越是有难度的事你越来劲，但脾气急、耐性有限。", talent: "攻坚、决断、独自把难题啃下来。" },
@@ -123,6 +135,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "audacieux, résistant", traits: "Vous êtes indépendant et tolérez bien la pression : une fois décidé, vous foncez. Plus le défi est dur, plus vous êtes motivé, mais vous vous emportez vite et votre patience a des limites.", talent: "S’attaquer à des problèmes difficiles, décider vite et travailler seul." },
     de: { label: "entschlossen, belastbar", traits: "Du bist unabhängig und hältst Druck gut aus – einmal im Kopf, gehst du vor. Je härter die Herausforderung, desto mehr Feuer fängst du, obwohl du schnell reagierst und deine Geduld Grenzen hat.", talent: "Schwierige Probleme anpacken, schnell entscheiden und alleine durchbeißen." },
     ja: { label: "決断力があり、困難に耐える", traits: "自立しており、プレッシャーに強く、一度決めたら突き進みます。人に指図されるのは好きではなく、難しい課題ほど燃えますが、短気で忍耐強くない面もあります。", talent: "難関に挑み、即断即決し、一人で難問をやり遂げること。" },
+    ko: { label: "과감하고 일을 감당함", traits: "독립적이고 압박에 강해서 마음먹으면 곧바로 나아가요. 간섭받는 걸 싫어하고 어려운 일일수록 의욕이 올라요. 다만 성급하고 인내심은 길지 않아요.", talent: "난관을 뚫고 결단하고 혼자 어려운 문제를 해결하는 일." },
   },
   破军: {
     zh: { label: "敢变、不守旧", traits: "你不喜欢一成不变，敢推倒重来，看到不顺眼的总想改一改。冲劲是你的长处，也是你容易翻车的地方。", talent: "开创、改革、打破旧局。" },
@@ -131,6 +144,7 @@ const STARS: Record<string, StarPlain> = {
     fr: { label: "audacieux, friand de changement", traits: "Vous détestez la routine et n’avez pas peur de tout casser pour repartir. Si quelque chose ne va pas, vous voulez le changer. Cet élan est votre force… et l’endroit où vous pouvez trébucher.", talent: "Innover, réformer et briser les schémas figés." },
     de: { label: "mutig, veränderungslustig", traits: "Du hasst Routine und scheust dich nicht, Dinge niederzureißen und neu anzufangen. Wenn etwas nicht passt, willst du es ändern. Dieser Antrieb ist deine Stärke – und da, wo du stolpern kannst.", talent: "Neues erschließen, reformieren und alte Muster brechen." },
     ja: { label: "変化を恐れず、古いものに縛られない", traits: "同じことの繰り返しは嫌いで、思い切ってゼロからやり直す勇気があり、気に入らないものは改めたくなります。その突進力は長所であると同時に、失敗しやすい部分でもあります。", talent: "新しい道を切り開き、改革し、古い枠を打ち破ること。" },
+    ko: { label: "과감하게 바꾸고 관습에 얽매이지 않음", traits: "한결같은 상태를 싫어하고 과감하게 허물고 다시 시작해요. 마음에 안 드는 게 보이면 고치고 싶어 해요. 그 추진력이 장점이자 휘청이기 쉬운 지점이기도 해요.", talent: "새 길을 열고 개혁하고 낡은 틀을 깨는 일." },
   },
 };
 
@@ -143,6 +157,7 @@ const SIHUA: Record<string, Record<Lang, string>> = {
     fr: "dans ce domaine, les récompenses et les opportunités ont tendance à vous venir",
     de: "in diesem Bereich kommen dir Belohnungen und Gelegenheiten eher zu",
     ja: "この分野では、報酬や機会に恵まれやすいです",
+    ko: "이 분야에서는 보상과 기회가 비교적 잘 따라오는 편이에요",
   },
   权: {
     zh: "这件事上，你更有话语权，也握得住主动",
@@ -151,6 +166,7 @@ const SIHUA: Record<string, Record<Lang, string>> = {
     fr: "dans ce domaine, vous avez plus de poids et gardez l’initiative",
     de: "in diesem Bereich hast du mehr Mitspracherecht und behältst die Initiative",
     ja: "この分野では、発言力が強く、主導権を握りやすいです",
+    ko: "이 분야에서는 발언권이 크고 주도권을 쥐기 쉬워요",
   },
   科: {
     zh: "这件事上，你的用心容易被看见、被认可",
@@ -159,6 +175,7 @@ const SIHUA: Record<string, Record<Lang, string>> = {
     fr: "dans ce domaine, vos efforts ont tendance à être remarqués et reconnus",
     de: "in diesem Bereich werden deine Bemühungen eher gesehen und anerkannt",
     ja: "この分野では、あなたの努力が目に留まり、認められやすいです",
+    ko: "이 분야에서는 정성이 눈에 띄고 인정받기 쉬워요",
   },
   忌: {
     zh: "这件事上，你容易较真、纠结，放不下",
@@ -167,6 +184,7 @@ const SIHUA: Record<string, Record<Lang, string>> = {
     fr: "dans ce domaine, vous avez tendance à trop réfléchir et à avoir du mal à lâcher prise",
     de: "in diesem Bereich neigst du dazu, zu viel nachzudenken und schwer loszulassen",
     ja: "この分野では、こだわりすぎて思い悩み、執着しやすいです",
+    ko: "이 분야에서는 유난히 따지고 고민하며 놓지 못하는 편이에요",
   },
 };
 
@@ -229,6 +247,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "bien entouré, serviable", traits: "Il y a souvent quelqu’un prêt à vous donner un coup de main, et vous rendez volontiers la pareille. Vous aimez rarement agir seul et préférez en parler avec les autres.", talent: "Obtenir du soutien et rassembler les personnes et les ressources." },
     de: { label: "unterstützt und hilfsbereit", traits: "Meist findet sich jemand, der dir hilft, und du hilfst genauso bereitwillig zurück. Du willst selten alles allein machen und besprichst Dinge gern mit anderen.", talent: "Unterstützung holen und Menschen sowie Ressourcen zusammenbringen." },
     ja: { label: "支えられ、支える", traits: "周りに手を貸してくれる人が多く、あなたも同じように返します。一人で抱え込むより、人と相談しながら進めるタイプです。", talent: "人に助けを求め、人と資源をつなぐこと。" },
+    ko: { label: "도움을 받고 또 도움을 줌", traits: "주변에 한몫 거들어 주는 사람이 늘 있고, 당신도 기꺼이 되돌려 줘요. 혼자 밀어붙이기보다 사람들과 상의하며 진행하는 편이에요.", talent: "힘을 빌리고 사람과 자원을 한데 모으는 일." },
   },
   右弼: {
     zh: { label: "配合顺手、不抢风头", traits: "你做事愿意配合别人，擅长在团队里补位，不一定非要当那个发号施令的人。", talent: "协作补位、把团队的缝隙填平。" },
@@ -237,6 +256,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "coéquipier naturel", traits: "Vous travaillez bien avec les autres et savez combler les vides dans une équipe, sans avoir besoin de donner les ordres.", talent: "Collaborer et couvrir ce que l’équipe laisse de côté." },
     de: { label: "geborener Teamplayer", traits: "Du arbeitest gut mit anderen und füllst die Lücken im Team – du musst nicht derjenige sein, der Anweisungen gibt.", talent: "Zusammenarbeiten und das abdecken, was im Team offen bleibt." },
     ja: { label: "息の合う協働役", traits: "人と組んで動くのが得意で、チームの隙間を埋める役回りに向いています。自分が指示を出すことにこだわりません。", talent: "協力し、チームに足りない部分を補うこと。" },
+    ko: { label: "호흡이 좋고 앞에 나서지 않음", traits: "남과 맞춰 일하는 걸 좋아하고 팀에서 빈자리를 메우는 데 능해요. 꼭 지시하는 사람이 되어야 하는 건 아니에요.", talent: "협업하고 팀의 빈틈을 메우는 일." },
   },
   天魁: {
     zh: { label: "关键时有人提携", traits: "到了要紧关头，常会遇到愿意拉你一把的长辈或前辈。你也容易得到正式场合的引荐。", talent: "接住机会、把贵人的助力用起来。" },
@@ -245,6 +265,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "parrainé aux moments clés", traits: "Aux moments importants, un aîné ou un supérieur intervient souvent pour vous aider. On vous présente aussi volontiers dans des cadres officiels.", talent: "Saisir les occasions et tirer parti du coup de pouce d’un mentor." },
     de: { label: "Förderer in Schlüsselmomenten", traits: "In wichtigen Momenten taucht meist eine ältere oder ranghöhere Person auf, die dir hilft. Auch in offiziellen Kreisen wirst du oft empfohlen.", talent: "Gelegenheiten ergreifen und die Unterstützung eines Mentors nutzen." },
     ja: { label: "要所で引き立てられる", traits: "大事な場面で、目上の人や先輩が手を差し伸べてくれやすいです。公式の場で紹介される機会にも恵まれます。", talent: "好機をつかみ、後ろ盾の力を活かすこと。" },
+    ko: { label: "결정적인 순간에 끌어주는 사람이 있음", traits: "중요한 고비마다 손을 내밀어 주는 어른이나 선배를 만나기 쉬워요. 공식적인 자리에서 소개를 받을 기회도 많아요.", talent: "기회를 붙잡고 후원자의 힘을 활용하는 일." },
   },
   天钺: {
     zh: { label: "暗处有人帮", traits: "帮你的力量往往不声张，可能是背后的一句话、一个顺水人情。机会常在你没刻意争取时出现。", talent: "感知暗中的善意、把巧劲用在关键处。" },
@@ -253,6 +274,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "aide discrète", traits: "L’aide arrive souvent sans bruit : un mot glissé au bon endroit, un service rendu en douce. Les occasions se présentent quand vous ne forcez pas.", talent: "Repérer la bienveillance discrète et doser votre effort." },
     de: { label: "leise Hilfe im Hintergrund", traits: "Hilfe kommt oft ohne Worte – ein Wort zur richtigen Zeit, ein stiller Gefallen. Gelegenheiten tauchen auf, wenn du nicht darauf drängst.", talent: "Stille Zuwendung wahrnehmen und Kraft gezielt einsetzen." },
     ja: { label: "陰で支えられる", traits: "助けはたいてい表に出ず、陰からの一言やさりげない好意として届きます。無理に求めていないときに機会が訪れます。", talent: "表に出ない善意に気づき、力を要所で使うこと。" },
+    ko: { label: "뒤에서 조용히 도와주는 사람이 있음", traits: "도움은 대개 티 내지 않고 들어와요. 뒤에서 건네는 한마디나 자연스러운 호의 같은 거예요. 애써 챙기지 않을 때 기회가 찾아오곤 해요.", talent: "숨은 호의를 알아채고 결정적인 곳에 힘을 쓰는 일." },
   },
   文昌: {
     zh: { label: "条理清楚、学得快", traits: "你吸收信息快，表达有条理，写出来的东西比说出来的更清楚。做事习惯先理出框架。", talent: "学习、写作、把复杂的事说明白。" },
@@ -261,6 +283,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "méthodique et vif", traits: "Vous absorbez vite l’information et vous exprimez avec ordre ; à l’écrit, vous êtes souvent plus clair qu’à l’oral. Vous aimez poser un cadre avant d’agir.", talent: "Apprendre, écrire et expliquer clairement des choses complexes." },
     de: { label: "strukturiert und lernfreudig", traits: "Du nimmst Informationen schnell auf und drückst dich geordnet aus; schriftlich bist du oft klarer als mündlich. Du baust gern erst ein Gerüst, bevor du handelst.", talent: "Lernen, schreiben und Kompliziertes verständlich erklären." },
     ja: { label: "筋道を立て、覚えが早い", traits: "情報の飲み込みが早く、筋道立てて表現します。話すより書くほうが伝わりやすいタイプです。行動する前にまず枠組みを作ります。", talent: "学び、書き、複雑なことをわかりやすく説明すること。" },
+    ko: { label: "조리가 분명하고 배움이 빠름", traits: "정보를 빨리 흡수하고 차곡차곡 표현해요. 말보다 글로 쓸 때 더 또렷한 편이에요. 일을 시작하기 전에 틀부터 잡는 습관이 있어요.", talent: "배우고 쓰고 복잡한 일을 명확히 설명하는 일." },
   },
   文曲: {
     zh: { label: "有感觉、说话有灵气", traits: "你对美感、语气和氛围敏感，表达里带点个人味道。比起硬邦邦的道理，你更相信感觉。", talent: "审美、口头表达、把气氛调对。" },
@@ -269,6 +292,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "sensible et inspiré", traits: "Vous êtes sensible à la beauté, au ton et à l’atmosphère, et votre expression a une saveur personnelle. Vous faites davantage confiance au ressenti qu’à la logique sèche.", talent: "L’esthétique, l’expression orale et l’art de poser une ambiance." },
     de: { label: "feinfühlig und ausdrucksstark", traits: "Du bist empfänglich für Schönheit, Ton und Atmosphäre, und deine Art zu sprechen hat eine persönliche Note. Du vertraust dem Gefühl mehr als trockener Logik.", talent: "Ästhetik, mündlicher Ausdruck und die richtige Stimmung." },
     ja: { label: "感性豊かで表現に趣がある", traits: "美しさや語調、場の雰囲気に敏感で、表現に自分らしい味わいがあります。理屈よりも感覚を信じるタイプです。", talent: "審美眼、話し方、場の空気を整えること。" },
+    ko: { label: "감각이 있고 말에 운치가 있음", traits: "아름다움과 말투, 분위기에 민감하고 표현에 자기만의 결이 묻어나요. 딱딱한 논리보다 느낌을 더 믿는 편이에요.", talent: "심미안과 말솜씨로 분위기를 맞추는 일." },
   },
   禄存: {
     zh: { label: "对资源有数、会攒", traits: "你对钱和资源心里有本账，习惯留余地、存底子，不太爱冒险把家底押出去。", talent: "积累、保管、把资源用在刀刃上。" },
@@ -277,6 +301,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "prévoyant et économe", traits: "Vous tenez les comptes de l’argent et des ressources, aimez garder une réserve et répugnez à tout miser sur un coup de risque.", talent: "Accumuler, préserver et employer les ressources à bon escient." },
     de: { label: "ressourcenbewusst und sparsam", traits: "Du hast Geld und Ressourcen im Blick, hältst gern einen Puffer und setzt nicht alles auf eine riskante Karte.", talent: "Ansammeln, sichern und Ressourcen gezielt einsetzen." },
     ja: { label: "資源に明るく、蓄え上手", traits: "お金や資源の勘定が頭に入っており、余裕を残すのが習慣です。全部をリスクに賭けるようなことは好みません。", talent: "蓄え、守り、資源を肝心なところで使うこと。" },
+    ko: { label: "자원을 꿰고 모을 줄 앎", traits: "돈과 자원을 머릿속에 셈해 두고, 여유를 남기고 저축하는 습관이 있어요. 가진 것을 전부 걸고 모험하는 건 좋아하지 않아요.", talent: "모으고 지키고 자원을 요긴한 곳에 쓰는 일." },
   },
   天马: {
     zh: { label: "停不下来、适合流动", traits: "你不太受得了原地不动，换环境、跑动、出差这类节奏反而让你有精神。", talent: "适应变化、在路上办事、把资源带着走。" },
@@ -285,6 +310,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "agité, fait pour bouger", traits: "Vous supportez mal l’immobilité ; changer de cadre, voyager et être en mouvement vous donnent de l’élan.", talent: "S’adapter au changement, agir en déplacement et emporter les ressources avec vous." },
     de: { label: "ruhelos, auf Bewegung gebaut", traits: "Du hältst es schlecht an einem Ort aus; Ortswechsel, Reisen und Unterwegssein geben dir Energie.", talent: "Sich an Veränderungen anpassen, unterwegs erledigen und Ressourcen mitnehmen." },
     ja: { label: "じっとしていられない", traits: "同じ場所に留まるのが苦手で、環境を変えたり出張したり、動き続けるほうが元気が出ます。", talent: "変化に適応し、移動しながら物事を進め、資源を携えること。" },
+    ko: { label: "가만히 있지 못하고 움직임에 맞음", traits: "한자리에 머무는 걸 견디기 어려워해요. 환경을 바꾸거나 돌아다니고 출장을 다니는 리듬에서 오히려 기운이 나요.", talent: "변화에 적응하고 이동하며 일을 처리하는 일." },
   },
   红鸾: {
     zh: { label: "感情线显眼", traits: "你在感情和缘分上的存在感比较强，容易被人注意到你的喜好与在意。", talent: "经营亲密感、把关系里的仪式感做出来。" },
@@ -293,6 +319,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "veine romantique visible", traits: "Les sentiments et le romantisme marquent la façon dont on vous perçoit ; on voit aisément ce qui vous plaît et à qui vous tenez.", talent: "Créer de l’intimité et donner du relief aux relations." },
     de: { label: "sichtbare romantische Ader", traits: "Gefühle und Romantik fallen an dir auf; man erkennt leicht, was du magst und an wem dir liegt.", talent: "Nähe aufbauen und Beziehungen einen feierlichen Rahmen geben." },
     ja: { label: "恋愛の気配が目立つ", traits: "感情や縁が人から見えやすく、好きなものや大切にしている人が伝わりやすいです。", talent: "親密さを育て、関係に節目や趣を添えること。" },
+    ko: { label: "감정선이 눈에 띔", traits: "감정과 인연에서 존재감이 커서 좋아하는 것과 마음을 쓰는 대상이 남들에게 잘 보여요.", talent: "친밀감을 가꾸고 관계에 의식을 더하는 일." },
   },
   天喜: {
     zh: { label: "开朗、有喜气", traits: "你自带一点喜气，爱笑、会捧场，也重视人情往来和值得庆祝的时刻。", talent: "活跃气氛、经营人情、把好事分享出去。" },
@@ -301,6 +328,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "enjoué et festif", traits: "Vous portez une énergie de fête : sourire facile, goût d’encourager les autres, et attachement aux gestes d’amitié comme aux occasions à célébrer.", talent: "Animer un groupe, entretenir la bonne entente et partager les bonnes nouvelles." },
     de: { label: "fröhlich und feierfreudig", traits: "Du bringst eine festliche Energie mit – lächelst schnell, munterst andere auf und legst Wert auf gute Gesten und Momente, die man feiern sollte.", talent: "Stimmung heben, gute Beziehungen pflegen und Gutes teilen." },
     ja: { label: "明るくお祝い好き", traits: "どこかお祭り気分を持っていて、よく笑い、人を盛り立てます。お付き合いや祝うべき節目も大切にします。", talent: "場を明るくし、人付き合いを育て、良い知らせを分かち合うこと。" },
+    ko: { label: "밝고 기쁜 기운이 있음", traits: "기분 좋은 기운을 조금 타고났어요. 잘 웃고 남을 잘 띄워 주며, 인정과 기념할 만한 순간을 소중히 여겨요.", talent: "분위기를 띄우고 인정을 가꾸고 좋은 소식을 나누는 일." },
   },
   华盖: {
     zh: { label: "爱独处、内里丰富", traits: "你需要自己的精神角落，独处时反而最能想清楚事。对玄学、艺术、哲思这类东西容易有兴趣。", talent: "独立思考、钻研偏门、把感受变成作品。" },
@@ -309,6 +337,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "solitaire, intérieurement riche", traits: "Vous avez besoin de votre coin à vous ; c’est souvent dans la solitude que vous pensez le plus clairement. L’ésotérique, l’artistique ou le philosophique vous attirent.", talent: "Penser par vous-même, creuser des sujets de niche et transformer le ressenti en œuvre." },
     de: { label: "eigenbrötlerisch, innerlich reich", traits: "Du brauchst deine eigene geistige Ecke; allein denkst du oft am klarsten. Esoterik, Kunst oder Philosophie ziehen dich an.", talent: "Eigenständig denken, Nischenthemen vertiefen und Gefühl in Arbeit verwandeln." },
     ja: { label: "孤独を好み、内面が豊か", traits: "自分の精神的な居場所が必要で、一人のときにこそ物事が整理できます。神秘的なもの、芸術、哲学に惹かれやすいです。", talent: "自分で考え、ニッチな分野を掘り下げ、感覚を作品にすること。" },
+    ko: { label: "혼자를 좋아하고 내면이 풍요로움", traits: "자기만의 정신적 공간이 필요하고 혼자일 때 오히려 생각이 잘 정리돼요. 신비한 것, 예술, 철학 같은 주제에 끌리기 쉬워요.", talent: "혼자 생각하고 마이너한 주제를 파고들어 감각을 작품으로 만드는 일." },
   },
   擎羊: {
     zh: { label: "有冲劲、锋芒外露", traits: "你做事肯往前顶，遇到阻力也不轻易退。代价是容易急、说话直，和人硬碰硬。", talent: "攻坚、打开局面、在压力下推进。" },
@@ -317,6 +346,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "entreprenant, avec du tranchant", traits: "Vous avancez et reculez rarement devant la résistance. Le prix : de l’impatience, une certaine brusquerie et quelques affrontements directs.", talent: "Ouvrir une brèche, débloquer les situations et avancer sous pression." },
     de: { label: "antreibend, mit Kante", traits: "Du gehst voran und weichst bei Widerstand nicht sofort zurück. Der Preis: Ungeduld, Direktheit und gelegentliche frontale Zusammenstöße.", talent: "Durchbrechen, Wege öffnen und unter Druck vorankommen." },
     ja: { label: "突き進み、角が立つ", traits: "抵抗があっても簡単には引きません。その代わり、せっかちで物言いが直線的になり、正面衝突しやすい面があります。", talent: "難所を突破し、道を開き、プレッシャーの中で進めること。" },
+    ko: { label: "추진력이 세고 날이 서 있음", traits: "밀고 나가는 힘이 있어 저항을 만나도 쉽게 물러서지 않아요. 대신 급하고 말이 직설적이라 정면으로 부딪히기 쉬워요.", talent: "난관을 뚫고 판을 열고 압박 속에서 밀고 나가는 일." },
   },
   陀罗: {
     zh: { label: "慢工出细活、爱绕圈", traits: "你做事细，愿意一遍遍磨，但容易卡在细节里反复想，进度被自己拖慢。", talent: "打磨、查漏补缺、处理需要耐心的细活。" },
@@ -325,6 +355,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "minutieux, enclin à tourner en rond", traits: "Vous êtes minutieux et prêt à peaufiner sans cesse, mais vous pouvez vous enliser dans les détails et vous ralentir vous-même.", talent: "Affiner, repérer les oublis et gérer le travail de patience." },
     de: { label: "gründlich, zum Kreisen neigend", traits: "Du bist sorgfältig und bereit, Dinge immer wieder zu schleifen, kannst dich aber in Details verheddern und dich selbst ausbremsen.", talent: "Verfeinern, Lücken finden und geduldige Feinarbeit leisten." },
     ja: { label: "丁寧だが堂々巡りしやすい", traits: "細部まで丁寧に仕上げる一方、こだわりすぎて同じところを回り、自分で進行を遅らせることがあります。", talent: "磨き上げ、抜けを拾い、根気のいる細かい作業をこなすこと。" },
+    ko: { label: "느리지만 꼼꼼하고 맴돌기 쉬움", traits: "일을 세심하게 하고 몇 번이고 다듬는 편이에요. 다만 디테일에 매달려 같은 생각을 되풀이하다 진도가 느려지곤 해요.", talent: "다듬고 빠진 곳을 찾고 인내가 필요한 세밀한 일을 처리하는 일." },
   },
   火星: {
     zh: { label: "来得快、热度猛", traits: "你反应快、行动也快，情绪一上来就立刻有动作。好处是利落，坏处是容易三分钟热度。", talent: "快速启动、临场爆发、在紧急时顶上。" },
@@ -333,6 +364,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "s’enflamme vite", traits: "Vous réagissez et agissez vite ; dès que l’émotion monte, vous passez à l’acte. L’avantage : la décision ; le revers : peu de patience et un enthousiasme de courte durée.", talent: "Démarrer vite, répondre dans l’instant et assurer l’urgence." },
     de: { label: "schnell entflammt", traits: "Du reagierst und handelst schnell; steigt die Emotion, folgt sofort die Tat. Der Vorteil ist Entschlossenheit, der Nachteil eine kurze Zündschnur und kurzer Atem.", talent: "Schnell starten, im Moment reagieren und im Notfall einspringen." },
     ja: { label: "火がつくのが早い", traits: "反応も行動も速く、感情が高ぶるとすぐ動きます。決断の速さが長所ですが、短気で熱が冷めるのも早い面があります。", talent: "素早く始め、その場で対応し、緊急時に前に出ること。" },
+    ko: { label: "빨리 달아오르고 열기가 셈", traits: "반응도 행동도 빨라서 감정이 올라오면 곧바로 움직여요. 장점은 시원시원함, 아쉬운 점은 금세 식는 열기예요.", talent: "빠르게 시작하고 그 자리에서 힘을 내고 급할 때 앞장서는 일." },
   },
   铃星: {
     zh: { label: "闷着发力、爆发猛", traits: "你不太把情绪摆在脸上，习惯憋着劲儿做事；一旦压不住，反应会比别人想的更激烈。", talent: "忍耐、暗中推进、在沉默里积累力量。" },
@@ -341,6 +373,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "accumule en silence, explose soudainement", traits: "Vous n’exposez pas vos émotions et travaillez avec une énergie retenue ; si elle finit par sortir, c’est plus fort qu’on ne l’imagine.", talent: "Endurer, avancer discrètement et accumuler de la force en silence." },
     de: { label: "staut sich auf, bricht plötzlich hervor", traits: "Du zeigst Gefühle nicht offen und arbeitest mit zurückgehaltener Energie; bricht sie hervor, ist sie heftiger als erwartet.", talent: "Aushalten, leise vorankommen und in der Stille Kraft sammeln." },
     ja: { label: "静かに溜めて一気に爆発", traits: "感情を表に出さず、力をためて取り組みます。抑えきれなくなると、周りが思う以上に激しく出ることがあります。", talent: "耐え、静かに進め、黙って力を蓄えること。" },
+    ko: { label: "속으로 삭이다 크게 터짐", traits: "감정을 얼굴에 잘 드러내지 않고 힘을 모아 일을 해요. 끝내 눌러 두지 못하면 남들이 생각한 것보다 거세게 나와요.", talent: "견디고 조용히 밀고 나가며 침묵 속에 힘을 쌓는 일." },
   },
   地空: {
     zh: { label: "想法飘、不爱被框", traits: "你的思路不受常规约束，常冒出别人想不到的角度。落地时容易飘，需要有人帮你收口。", talent: "出奇想、跳出框架、给僵局提供新视角。" },
@@ -349,6 +382,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "idées en liberté", traits: "Votre pensée ne se limite pas aux conventions et vous trouvez souvent des angles que les autres manquent. À l’exécution, vous pouvez vous disperser : un point d’ancrage vous aide.", talent: "Imaginer l’inattendu, casser les cadres et offrir un regard neuf." },
     de: { label: "frei schwebende Ideen", traits: "Dein Denken hält sich nicht an Konventionen und du findest oft Blickwinkel, die andere übersehen. Beim Umsetzen schweifst du ab – jemand, der dich erdet, hilft.", talent: "Ungewöhnliches ersinnen, Rahmen sprengen und frischen Blick bieten." },
     ja: { label: "発想が自由", traits: "考えが既成概念に縛られず、人が見落とす角度を思いつきます。実行段階では漂いやすいので、着地を助けてくれる人がいると楽です。", talent: "奇想を生み、枠を破り、行き詰まりに新しい視点を与えること。" },
+    ko: { label: "생각이 떠 있고 틀에 갇히기 싫어함", traits: "사고가 관습에 매이지 않아 남들이 못 떠올린 각도를 자주 내놓아요. 실행 단계에서는 붕 뜨기 쉬워서 마무리를 잡아 줄 사람이 있으면 좋아요.", talent: "엉뚱한 착상을 내고 틀을 벗어나 막힌 판에 새 시각을 주는 일." },
   },
   地劫: {
     zh: { label: "看得开、起伏大", traits: "你对得失看得比多数人淡，敢打破现状，但节奏容易大起大落，不太按常理出牌。", talent: "止损、重新开始、在剧变里找到新路。" },
@@ -357,6 +391,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "détaché, avec de fortes variations", traits: "Vous prenez les gains et les pertes avec plus de distance que la plupart et osez briser l’ordre établi, mais votre rythme oscille fort et suit rarement le chemin attendu.", talent: "Couper les pertes, repartir de zéro et trouver une issue dans le bouleversement." },
     de: { label: "gelassen, mit starken Schwankungen", traits: "Du nimmst Gewinn und Verlust leichter als die meisten und traust dich, den Status quo zu brechen – dein Rhythmus schwankt aber stark und folgt selten dem Erwarteten.", talent: "Verluste begrenzen, neu anfangen und im Umbruch einen Weg finden." },
     ja: { label: "執着が薄く、浮き沈みが大きい", traits: "損得を多くの人より軽く受け止め、現状を破ることを恐れません。ただリズムの振れ幅が大きく、常識的な道をたどりにくい面があります。", talent: "損切りし、やり直し、激変の中で道を見つけること。" },
+    ko: { label: "툭 털어내고 오르내림이 큼", traits: "득실을 남들보다 담담하게 보고 현실을 깨는 데 거리낌이 없어요. 다만 흐름이 크게 출렁이고 상식대로 움직이지 않는 편이에요.", talent: "손절하고 새로 시작하며 격변 속에서 새 길을 찾는 일." },
   },
   天刑: {
     zh: { label: "原则性强、要求高", traits: "你心里有把尺，对规矩和自己的要求都不低，看不过去的事很难装作没看见。", talent: "守标准、做判断、在需要原则时站稳。" },
@@ -365,6 +400,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "de principe et exigeant", traits: "Vous avez une règle intérieure nette et vous êtes exigeant envers les règles comme envers vous-même ; il vous est difficile de fermer les yeux sur ce qui cloche.", talent: "Tenir un standard, juger et rester ferme quand les principes comptent." },
     de: { label: "prinzipientreu und anspruchsvoll", traits: "Du hast ein klares inneres Maß und legst an Regeln wie an dich selbst hohe Maßstäbe; bei etwas Falschem kannst du nur schwer wegsehen.", talent: "Standards halten, urteilen und bei Prinzipien standhaft bleiben." },
     ja: { label: "信念が強く、要求が高い", traits: "自分の中に明確な物差しがあり、ルールにも自分にも高い水準を求めます。おかしいことを見て見ぬふりするのは苦手です。", talent: "基準を守り、判断し、原則が問われる場面で踏ん張ること。" },
+    ko: { label: "원칙이 강하고 기준이 높음", traits: "마음속에 자가 있어 규칙과 자기 기준이 높은 편이에요. 못마땅한 일을 못 본 척하기 어려워요.", talent: "기준을 지키고 판단하고 원칙이 필요한 순간에 버티는 일." },
   },
   孤辰: {
     zh: { label: "独立、习惯一个人", traits: "你习惯自己消化事情，独立性强，不太依赖别人；但情绪低落时也容易觉得没人真正懂你。", talent: "独处、自己扛事、在没人帮忙时也能推进。" },
@@ -373,6 +409,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "indépendant, habitué à la solitude", traits: "Vous avez l’habitude de digérer les choses seul et ne vous appuyez pas beaucoup sur les autres ; pourtant, dans les moments bas, il est facile de sentir que personne ne vous comprend vraiment.", talent: "Rester seul, porter les choses et avancer sans aide." },
     de: { label: "unabhängig, Einsamkeit gewohnt", traits: "Du verarbeitest Dinge gewöhnlich allein und lehnst dich wenig an andere; in Tiefphasen fühlt es sich aber leicht so an, als würde dich niemand wirklich verstehen.", talent: "Allein sein, Dinge selbst tragen und ohne Hilfe vorankommen." },
     ja: { label: "自立し、一人に慣れている", traits: "物事を一人で消化するのに慣れ、人にあまり頼りません。ただ落ち込んでいるときは、誰にも本当にわかってもらえないと感じやすいです。", talent: "一人でいること、自分で抱えること、助けなしで進めること。" },
+    ko: { label: "독립적이고 혼자 있는 데 익숙함", traits: "일을 혼자 삭이는 데 익숙하고 독립심이 강해 남에게 잘 기대지 않아요. 다만 마음이 가라앉을 때는 아무도 진짜 이해하지 못한다고 느끼기 쉬워요.", talent: "혼자 지내고 일을 스스로 감당하며 도움 없이도 밀고 나가는 일." },
   },
   寡宿: {
     zh: { label: "不爱热闹、感情内敛", traits: "你对人多的场合兴趣不大，情绪也不太外露，别人常常要相处久了才知道你在想什么。", talent: "安静做事、保守秘密、在喧闹里保持距离。" },
@@ -381,6 +418,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "réservé, peu porté sur les foules", traits: "Les foules vous attirent peu et vous gardez vos sentiments pour vous ; il faut souvent du temps aux autres pour savoir ce que vous pensez.", talent: "Travailler en silence, garder les confidences et prendre de la distance dans le bruit." },
     de: { label: "zurückhaltend, kein Freund von Menschenmengen", traits: "Menschenmengen sagen dir wenig zu und du hältst Gefühle bedeckt; andere brauchen oft Zeit, bis sie wissen, was in dir vorgeht.", talent: "Leise arbeiten, Vertrauliches bewahren und Abstand im Trubel halten." },
     ja: { label: "賑やかさを好まず、感情は内に", traits: "人が多い場にはあまり惹かれず、感情も表に出しません。周りがあなたの考えを知るには、たいてい時間がかかります。", talent: "静かに仕事をし、秘密を守り、騒がしさの中で距離を保つこと。" },
+    ko: { label: "번잡함을 싫어하고 감정을 안으로 삭임", traits: "사람 많은 자리에 흥미가 크지 않고 감정도 잘 드러내지 않아요. 그래서 오래 지내 봐야 무슨 생각을 하는지 알게 되는 편이에요.", talent: "조용히 일하고 비밀을 지키며 소란 속에서 거리를 두는 일." },
   },
   天姚: {
     zh: { label: "有魅力、懂风情", traits: "你自带一点吸引力，懂得在互动里留余地、给台阶，和人相处有分寸感。", talent: "营造暧昧得体的氛围、处理人际里的微妙分寸。" },
@@ -389,6 +427,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "charmant, à l’aise socialement", traits: "Vous avez un attrait naturel et savez laisser de l’espace et offrir une sortie élégante ; vous gérez bien les nuances sociales.", talent: "Créer une ambiance chaleureuse et gérer les rapports délicats." },
     de: { label: "charmant, sozial gewandt", traits: "Du hast eine natürliche Ausstrahlung und weißt, Raum zu lassen und anderen einen eleganten Ausweg zu bieten; soziale Feinheiten liegen dir.", talent: "Eine warme, gewandte Stimmung schaffen und heikle Kontakte meistern." },
     ja: { label: "魅力があり、間合いを知る", traits: "自然な吸引力があり、相手に余地を残し、逃げ道を用意するのが上手です。人付き合いの微妙な間合いを心得ています。", talent: "温かく品のある雰囲気を作り、人付き合いの微妙な駆け引きを扱うこと。" },
+    ko: { label: "매력이 있고 분위기를 앎", traits: "은근한 끌림이 있고, 주고받는 자리에서 여유와 명분을 남길 줄 알아요. 사람을 대하는 데 정도가 있어요.", talent: "은근하고 품위 있는 분위기를 만들고 미묘한 인간관계의 선을 다루는 일." },
   },
   咸池: {
     zh: { label: "有吸引力、感情随缘", traits: "你对人有吸引力，感情上偏随缘，容易被氛围和眼缘带着走，不太按清单挑人。", talent: "感知吸引力、经营气氛、让关系保持新鲜。" },
@@ -397,6 +436,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "attirant, guidé par le ressenti", traits: "Vous attirez et vivez le romantisme au gré des rencontres, en suivant l’ambiance et l’alchimie plutôt qu’une liste de critères.", talent: "Sentir l’attirance, façonner l’ambiance et garder les relations vivantes." },
     de: { label: "attraktiv, vom Gefühl geleitet", traits: "Du ziehst Menschen an und lässt Romantik auf dich zukommen – eher nach Atmosphäre und Chemie als nach einer Liste.", talent: "Anziehung wahrnehmen, Stimmung gestalten und Beziehungen lebendig halten." },
     ja: { label: "人を惹きつけ、感覚で恋をする", traits: "人を引きつける力があり、恋愛は流れに任せがちです。条件表より、場の雰囲気や相性で選びます。", talent: "引力を察し、雰囲気をつくり、関係を新鮮に保つこと。" },
+    ko: { label: "끌림이 있고 인연은 흘러가는 대로", traits: "사람을 끄는 힘이 있고 감정은 인연을 따라가는 편이에요. 분위기와 첫인상에 이끌리기 쉬워 조건표대로 사람을 고르지 않아요.", talent: "끌림을 감지하고 분위기를 만들고 관계를 신선하게 유지하는 일." },
   },
   破碎: {
     zh: { label: "计划常被打断", traits: "你办事容易遇到半路插进来的事，节奏被打断是常态，所以更需要留缓冲。", talent: "应对突发、临时改道、把碎掉的事重新拼起来。" },
@@ -405,6 +445,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "des plans souvent interrompus", traits: "Quelque chose vient souvent couper en cours de route ; un rythme interrompu vous est normal, d’où l’utilité de garder une marge.", talent: "Gérer l’imprévu, changer d’itinéraire et recomposer ce qui se défait." },
     de: { label: "Pläne werden oft unterbrochen", traits: "Meist kommt etwas dazwischen, ein unterbrochener Rhythmus ist bei dir normal – deshalb ist ein Puffer besonders sinnvoll.", talent: "Überraschungen meistern, spontan umplanen und Zerbrochenes wieder zusammenfügen." },
     ja: { label: "計画が途中で途切れやすい", traits: "物事の途中で割り込みが入りやすく、リズムが途切れるのはあなたにとって日常です。だからこそ余白を残すと楽になります。", talent: "不意の出来事に対応し、その場で進路を変え、砕けたものを組み直すこと。" },
+    ko: { label: "계획이 자주 끊김", traits: "일을 하다 보면 중간에 끼어드는 일이 생기기 쉬워요. 흐름이 끊기는 게 일상이라 여유를 두는 편이 좋아요.", talent: "돌발 상황에 대응하고 임시로 방향을 바꾸고 흩어진 일을 다시 맞추는 일." },
   },
   大耗: {
     zh: { label: "花得大方、开销意外", traits: "你在投入上不太计较，用得着就花，容易一次投出不少；对意外开销也见怪不怪。", talent: "敢投入、会用资源换机会、不被小钱绊住。" },
@@ -413,6 +454,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "dépensier généreux", traits: "Vous ne chipotez pas quand il faut dépenser et pouvez lâcher beaucoup d’un coup ; les dépenses imprévues ne vous étonnent pas.", talent: "Oser investir, échanger des ressources contre des occasions et ne pas se bloquer sur de petites sommes." },
     de: { label: "großzügiger Ausgeber", traits: "Du bist beim Ausgeben nicht kleinlich, wenn es nötig ist, und kannst auf einmal viel einsetzen; unerwartete Ausgaben erschüttern dich nicht.", talent: "Mutig investieren, Ressourcen gegen Chancen tauschen und nicht an Kleingeld hängen bleiben." },
     ja: { label: "気前よく使う", traits: "必要なら出し惜しみせず、一度に大きく投入することもあります。思わぬ出費にも動じにくいです。", talent: "思い切って投資し、資源を機会に変え、小銭で足を止めないこと。" },
+    ko: { label: "크게 쓰고 예상 밖 지출도 있음", traits: "투자나 지출에 크게 따지지 않아 필요하면 쓰고, 한 번에 큰돈이 나가기도 해요. 예상 밖 지출도 크게 놀라지 않아요.", talent: "과감하게 투자하고 자원으로 기회를 바꾸며 작은돈에 얽매이지 않는 일." },
   },
 
   // ── 杂曜补充（2026-11-24，第一批 30 条）──────────────────────────
@@ -428,6 +470,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "très empathique, vite attristé", traits: "Vous captez vite les émotions des autres et une mauvaise nouvelle peut vous faire baisser le moral. Cette empathie vous rend attentif, même si vous portez parfois l’humeur des autres.", talent: "Percevoir les émotions, accompagner dans les moments difficiles et mettre des mots sur la tristesse." },
     de: { label: "sehr empathisch, leicht betrübt", traits: "Du nimmst schnell wahr, was andere fühlen, und schlechte Nachrichten können dich selbst runterziehen. Diese Empathie macht dich fürsorglich, auch wenn du manchmal die Stimmung anderer mitträgst.", talent: "Gefühle wahrnehmen, in schweren Momenten beistehen und Traurigkeit in Worte fassen." },
     ja: { label: "共感が強く、感傷的になりやすい", traits: "人の気持ちをすぐに察し、悲しい出来事があると自分まで気分が沈みがちです。その共感力は優しさになりますが、他人の感情を背負い込むこともあります。", talent: "感情を察し、落ち込む人に寄り添い、悲しみを言葉にすること。" },
+    ko: { label: "공감이 깊고 쉽게 슬퍼짐", traits: "남의 감정에 민감해서 슬픈 일을 보면 함께 가라앉기 쉬워요. 그 공감 덕에 다정하지만 남의 감정까지 짊어지기 쉬워요.", talent: "감정을 알아채고 힘든 시기를 곁에서 함께하며 대신 슬픔을 말로 꺼내 주는 일." },
   },
   天虚: {
     zh: { label: "心里易空、需实感", traits: "你偶尔会有说不清的空落感，做事需要看得见摸得着的东西才安心。给目标配上具体步骤，你会踏实很多。", talent: "把抽象想法拆成可执行步骤，用实际成果安自己的心。" },
@@ -436,6 +479,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "un vide intérieur diffus", traits: "Vous ressentez parfois un vide difficile à nommer et avez besoin de concret pour vous sentir rassuré. Quand un objectif s’accompagne d’étapes réelles, vous vous posez bien plus facilement.", talent: "Découper des idées abstraites en étapes concrètes et vous rassurer par des résultats réels." },
     de: { label: "eine leise innere Leere", traits: "Manchmal spürst du eine unbestimmte Leere und brauchst etwas Greifbares, um dich sicher zu fühlen. Wenn ein Ziel konkrete Schritte hat, kommst du viel leichter zur Ruhe.", talent: "Abstrakte Ideen in konkrete Schritte zerlegen und dich mit echten Ergebnissen erden." },
     ja: { label: "心に空白を感じやすい", traits: "何とも言えない空虚さを覚えることがあり、確かな手ごたえがないと落ち着きません。目標に具体的な手順があると、ぐっと安心できます。", talent: "抽象的な考えを実行できる手順に分け、実際の成果で自分を落ち着かせること。" },
+    ko: { label: "마음이 허하고 실감이 필요함", traits: "설명하기 어려운 허전함을 느낄 때가 있어요. 눈에 보이고 손에 잡히는 게 있어야 안심하는 편이에요. 목표에 구체적인 단계를 붙이면 훨씬 든든해져요.", talent: "추상적인 생각을 실행 단계로 쪼개고 실제 성과로 마음을 다스리는 일." },
   },
   龙池: {
     zh: { label: "爱整洁、好收藏", traits: "你讲究干净和细节，东西要归位、用品要称手。遇到好东西你倾向收着、留着，不轻易用掉。", talent: "整理收纳、挑品质物件、把日子过得有条理。" },
@@ -444,6 +488,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "soigné et collectionneur", traits: "Le propre et le détail comptent pour vous : chaque chose à sa place, chaque outil agréable à utiliser. Quand vous trouvez quelque chose de bien, vous le gardez plutôt que de l’user.", talent: "Ranger, choisir des objets de qualité et tenir le quotidien en ordre." },
     de: { label: "ordentlich und sammelfreudig", traits: "Sauberkeit und Details sind dir wichtig – alles an seinem Platz, Werkzeug, das sich richtig anfühlt. Wenn du etwas Gutes findest, hebst du es eher auf, als es zu verbrauchen.", talent: "Ordnen, hochwertige Dinge auswählen und den Alltag übersichtlich halten." },
     ja: { label: "清潔好きで、集めるのが好き", traits: "清潔さと細部にこだわり、物は定位置に、道具は手に合うものを選びます。良いものを見つけると使い切るより取っておくタイプです。", talent: "整理整頓し、質の良いものを選び、暮らしを整えること。" },
+    ko: { label: "정돈을 좋아하고 모으는 취미가 있음", traits: "깔끔함과 디테일을 따져 물건은 제자리에, 도구는 손에 맞아야 해요. 좋은 물건은 쉽게 쓰지 않고 간직하는 편이에요.", talent: "정리수납하고 좋은 물건을 고르고 일상을 잘 꾸리는 일." },
   },
   凤阁: {
     zh: { label: "重仪表、有品味", traits: "你在意自己呈现出来的样子，穿什么、怎么摆都讲究一点。对美的东西你一眼就能分辨，也愿意为此花心思。", talent: "打理形象、搭配布置、把场面弄得好看。" },
@@ -452,6 +497,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "soigné et de bon goût", traits: "Vous tenez à l’image que vous renvoyez : ce que vous portez et la façon dont les choses sont disposées comptent. Vous repérez vite la beauté et acceptez d’y consacrer des efforts.", talent: "Soigner son image, composer et aménager, faire en sorte que tout soit beau." },
     de: { label: "gepflegt und geschmackvoll", traits: "Dir ist wichtig, wie du wirkst – was du trägst und wie Dinge angeordnet sind, bekommt Beachtung. Du erkennst Schönheit sofort und investierst gern Mühe darin.", talent: "Image pflegen, zusammenstellen und einrichten, für ein gutes Erscheinungsbild sorgen." },
     ja: { label: "身だしなみとセンスを重んじる", traits: "自分がどう見えるかを気にし、服装や物の配置にも気を配ります。美しいものをすぐに見分け、そこに手間をかけるのも厭いません。", talent: "身だしなみを整え、組み合わせや配置を考え、場を美しく見せること。" },
+    ko: { label: "차림을 중시하고 안목이 있음", traits: "자신이 보여지는 모습을 신경 써서 뭘 입고 어떻게 배치할지 따져요. 아름다운 건 한눈에 알아보고 그쪽에 정성을 들여요.", talent: "이미지를 관리하고 배치와 조합을 하고 자리를 보기 좋게 만드는 일." },
   },
   三台: {
     zh: { label: "常被推到台前", traits: "你容易被大家推到前面，别人指望你出面时你也不太推辞。你愿意帮人把场面撑住，不介意当那个站在明处的人。", talent: "出面应对、撑住场面、让事情看起来体面。" },
@@ -460,6 +506,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "souvent mis en avant", traits: "On a tendance à vous pousser devant et vous refusez rarement quand on attend que vous preniez la parole. Vous aimez tenir la scène et cela ne vous dérange pas d’être en pleine lumière.", talent: "Prendre la parole en public, tenir une situation et lui donner une belle façade." },
     de: { label: "oft in den Vordergrund gestellt", traits: "Man schiebt dich oft nach vorn, und du lehnst selten ab, wenn man erwartet, dass du dich zeigst. Du hältst gern die Stellung und hast nichts dagegen, im Licht zu stehen.", talent: "Öffentlich auftreten, eine Situation zusammenhalten und ihr einen guten Anschein geben." },
     ja: { label: "前に出されやすい", traits: "周りから前に押し出されることが多く、期待されれば断りにくいタイプです。場を支えるのが好きで、表に立つことも気にしません。", talent: "表に出て対応し、場を支え、見栄えを整えること。" },
+    ko: { label: "자주 앞으로 밀려남", traits: "사람들이 당신을 앞으로 밀어내고, 나서 달라는 부탁을 잘 거절하지 못해요. 분위기를 지탱하는 역할을 맡아도 개의치 않아요.", talent: "나서서 대응하고 판을 지탱하고 일이 체면 있게 보이도록 만드는 일." },
   },
   八座: {
     zh: { label: "坐得住、讲秩序", traits: "你在自己的位置上待得住，做事有次序，不喜欢乱糟糟的场面。体面和规矩对你来说不是虚的，而是让人安心的东西。", talent: "守位尽责、建立秩序、把场合办得体面。" },
@@ -468,6 +515,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "stable à sa place, ordonné", traits: "Vous vous installez à votre place et y restez, en faisant les choses dans l’ordre et sans aimer le désordre. Les convenances et les règles ne sont pas vaines pour vous : elles rassurent.", talent: "Tenir un rôle, instaurer l’ordre et donner de la tenue à une occasion." },
     de: { label: "fest an seinem Platz, ordentlich", traits: "Du findest deinen Platz und bleibst dort, erledigst Dinge der Reihe nach und magst kein Durcheinander. Form und Regeln sind für dich nicht leer – sie geben Sicherheit.", talent: "Eine Rolle ausfüllen, Ordnung schaffen und einem Anlass würdigen Rahmen geben." },
     ja: { label: "自分の位置を守り、秩序を重んじる", traits: "自分の持ち場に落ち着き、物事を順序立てて進め、乱れた場面が苦手です。格式や決まりは形だけではなく、安心につながるものだと感じます。", talent: "役割を守り、秩序を整え、場にふさわしい体裁を整えること。" },
+    ko: { label: "자리를 지키고 질서를 중시함", traits: "맡은 자리에 잘 머물고 일에 순서가 있어요. 어수선한 판을 싫어하고, 체면과 규칙은 허식이 아니라 안심을 주는 것이라고 여겨요.", talent: "자리를 지키고 질서를 세우고 자리를 품위 있게 꾸리는 일." },
   },
   恩光: {
     zh: { label: "付出容易被看见", traits: "你做过的事不容易被埋掉，往往会被该看见的人注意到，还被记住。这让你更愿意把事做好、做在明处。", talent: "把事情做出成果、让人记住你的贡献。" },
@@ -476,6 +524,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "des efforts remarqués", traits: "Ce que vous faites reste rarement enfoui : les bonnes personnes le remarquent et s’en souviennent. Cela vous encourage à bien faire, et à le faire au grand jour.", talent: "Transformer le travail en résultats visibles et faire retenir votre contribution." },
     de: { label: "Einsatz wird bemerkt", traits: "Was du tust, bleibt selten verborgen – die richtigen Leute bemerken es und erinnern sich. Das macht dich eher bereit, Dinge gut und sichtbar zu erledigen.", talent: "Arbeit in sichtbare Ergebnisse verwandeln und deinen Beitrag erinnerbar machen." },
     ja: { label: "したことが見られやすい", traits: "やったことは埋もれにくく、見るべき人が気づいて覚えていてくれます。だからこそ、物事をきちんと表立ってやろうと思えます。", talent: "仕事を目に見える成果に変え、自分の貢献を覚えてもらうこと。" },
+    ko: { label: "한 일이 잘 드러남", traits: "한 일이 묻히지 않고 봐야 할 사람에게 눈에 띄고 기억되는 편이에요. 그래서 일을 더 잘, 드러나게 하려는 마음이 생겨요.", talent: "일을 성과로 만들고 당신의 기여를 기억하게 하는 일." },
   },
   天贵: {
     zh: { label: "关键处有人递机会", traits: "到了要紧的时候，常有人替你把机会递过来，或把你带上一条路。你不太需要四处求人，人脉往往自己找上来。", talent: "接住机会、把别人的引荐变成实际的下一步。" },
@@ -484,6 +533,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "des occasions qui viennent par les autres", traits: "Au moment décisif, quelqu’un vous tend souvent une occasion ou vous ouvre une voie. Vous n’avez pas à chercher des contacts partout : les liens viennent plutôt à vous.", talent: "Saisir les occasions et transformer une recommandation en étape concrète." },
     de: { label: "Gelegenheiten kommen über Menschen", traits: "Im entscheidenden Moment reicht dir oft jemand eine Gelegenheit oder öffnet dir einen Weg. Du musst nicht überall Kontakte suchen – Verbindungen kommen eher zu dir.", talent: "Gelegenheiten ergreifen und eine Empfehlung in einen echten nächsten Schritt verwandeln." },
     ja: { label: "要所で機会を渡される", traits: "肝心な場面で、誰かが機会を差し出したり道を開いてくれたりします。あちこちで人脈を探す必要はなく、縁のほうから近づいてきます。", talent: "機会を受け止め、紹介を現実の次の一歩に変えること。" },
+    ko: { label: "요긴한 곳에서 기회를 건네받음", traits: "중요한 순간에 누군가 기회를 건네거나 길로 이끌어 주곤 해요. 여기저기 부탁하지 않아도 인연이 먼저 찾아오는 편이에요.", talent: "기회를 받아 잡고 남의 소개를 실제 다음 단계로 잇는 일." },
   },
   天官: {
     zh: { label: "重名分、讲规矩", traits: "你在意自己的位置和名分，做事讲章程，不喜欢含糊其辞。别人觉得是形式的东西，你往往认真对待。", talent: "按规矩办事、界定职责、把事情办得名正言顺。" },
@@ -492,6 +542,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "attaché au rang et aux règles", traits: "Votre place et votre reconnaissance comptent, vous agissez selon les règles et n’aimez pas l’ambiguïté. Ce que d’autres prennent pour de la pure forme, vous le prenez souvent au sérieux.", talent: "Agir selon les règles, délimiter les responsabilités et donner un cadre formel aux choses." },
     de: { label: "Rang und Regeln sind wichtig", traits: "Deine Position und dein Ansehen sind dir wichtig, du handelst nach Vorschrift und magst keine Unklarheit. Was andere für bloße Formsache halten, nimmst du meist ernst.", talent: "Nach Regeln arbeiten, Zuständigkeiten klären und Dinge formal sauber machen." },
     ja: { label: "役職と決まりを重んじる", traits: "自分の立場や名分を気にし、物事を規則どおりに進め、曖昧なままを嫌います。人が形だけと見ることも、あなたは案外真剣に受け止めます。", talent: "規則に沿って進め、役割をはっきりさせ、筋の通った形にすること。" },
+    ko: { label: "명분을 중시하고 규칙을 따름", traits: "자기 자리와 명분을 신경 쓰고 일은 규정대로 해요. 애매하게 넘기는 걸 싫어하고, 남들이 형식이라고 여기는 것을 진지하게 챙겨요.", talent: "규칙대로 일하고 역할을 나누고 일이 명분에 맞게 처리되도록 하는 일." },
   },
   天福: {
     zh: { label: "有人兜底、懂得享福", traits: "你遇到麻烦时，常常会有人或某种巧合替你兜住，不容易真正掉到底。你也不太会苦着自己，知道怎样把日子过得舒服。", talent: "在逆境里等到转机，也把自己照顾舒服。" },
@@ -500,6 +551,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "un filet de sécurité, et l’art de vivre", traits: "Quand un problème arrive, quelqu’un ou une coïncidence vous rattrape souvent et vous touchez rarement le fond. Vous ne vous malmenez pas non plus : vous savez garder la vie confortable.", talent: "Laisser passer un mauvais moment jusqu’au retournement et veiller à votre confort." },
     de: { label: "ein Sicherheitsnetz und Lebensfreude", traits: "Wenn Schwierigkeiten kommen, fängt dich meist jemand oder ein Zufall auf, und du fällst selten ganz durch. Du machst es dir auch nicht schwer und weißt, das Leben angenehm zu halten.", talent: "Eine schwierige Phase aussitzen, bis sie kippt, und gut für dein Wohlbefinden sorgen." },
     ja: { label: "支えがあり、暮らしを楽しむ", traits: "困りごとが起きても、誰かや偶然が受け止めてくれて、どん底まで落ちることは少ないです。自分を追い詰めず、心地よく暮らす術も知っています。", talent: "悪い時期を転機まで耐え、自分の快適さを整えること。" },
+    ko: { label: "받쳐 주는 사람이 있고 복을 즐길 줄 앎", traits: "일이 꼬일 때 누군가 또는 어떤 우연이 받쳐 줘서 바닥까지 떨어지기 어려워요. 자신을 괴롭히지 않고 편안하게 사는 법도 알아요.", talent: "역경 속에서 전환점을 기다리고 자신을 편안히 돌보는 일." },
   },
   天空: {
     zh: { label: "想法飘、看得开", traits: "你的念头容易飘远，常常一下子想到很大的地方，对得失也看得开；这和地空那种「空」不是一回事。你更多是想法轻、落地慢，事情有人催才容易落到实处。", talent: "跳出现有框架想问题、给人换个角度看事。" },
@@ -508,6 +560,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "idées flottantes et détachement", traits: "Vos pensées s’envolent loin et vous sautez souvent vers le tableau d’ensemble, en gardant une certaine distance face aux gains et aux pertes ; ce n’est pas le même « vide » que Di Kong. Chez vous, l’esprit est léger et la concrétisation lente : un coup de pouce aide à atterrir.", talent: "Penser hors du cadre habituel et offrir un autre angle de vue." },
     de: { label: "schwebende Ideen, gelassen", traits: "Deine Gedanken schweifen weit und du springst oft zum großen Ganzen, bleibst bei Gewinn und Verlust ziemlich gelassen; das ist nicht die gleiche „Leere“ wie bei Di Kong. Bei dir ist der Geist leicht und die Umsetzung langsam – ein Anstoß hilft beim Landen.", talent: "Außerhalb des gewohnten Rahmens denken und anderen eine andere Sicht geben." },
     ja: { label: "発想が浮かび、達観している", traits: "考えがあちこちに飛び、すぐ大きな話に飛びやすい一方、損得にはわりと淡泊です。これは地空の「空」とは別物で、あなたの場合は発想が軽く、実行が遅めなだけ。後押しがあると地に足がつきます。", talent: "今の枠を外して考え、人に別の角度を示すこと。" },
+    ko: { label: "생각이 떠 있고 담담함", traits: "생각이 멀리 날아가 크게 보는 편이고 득실에도 담담해요. 같은 비어 있음이라도 지공과는 결이 달라서, 여기는 생각이 가볍고 실행이 늦는 쪽이에요. 누가 밀어 주어야 자리에 놓이곤 해요.", talent: "기존 틀을 벗어나 생각하고 남에게 다른 각도를 보여 주는 일." },
   },
   解神: {
     zh: { label: "想得开、会化解", traits: "事情卡住时，你比较容易绕过去、想开一点，不会一直拧着。身边的人起了结，你也常能把话说到能解开的地方。", talent: "解开僵局、把话说到点上、帮人放下。" },
@@ -516,6 +569,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "lâche prise et démêle", traits: "Quand quelque chose se bloque, vous trouvez plus facilement un contournement et vous lâchez prise au lieu de rester noué. Quand votre entourage s’oppose, vous trouvez souvent les mots qui desserrent.", talent: "Dénouer les blocages, dire la phrase juste et aider à lâcher prise." },
     de: { label: "lässt los und entwirrt", traits: "Wenn etwas feststeckt, findest du leichter einen Weg daran vorbei und lässt los, statt verkrampft zu bleiben. Wenn es im Umfeld knirscht, findest du oft die Worte, die es lockern.", talent: "Blockaden lösen, das richtige Wort treffen und anderen beim Loslassen helfen." },
     ja: { label: "割り切りがよく、ほぐすのが得意", traits: "物事が行き詰まっても、こじらせずに回り道をして手放しやすいです。周りでもめごとが起きたとき、ほどける言葉を選ぶのが上手です。", talent: "行き詰まりをほぐし、的確な一言を選び、手放すのを助けること。" },
+    ko: { label: "잘 털어내고 풀어냄", traits: "일이 막히면 우회해서 넘기고 마음을 털어내는 편이에요. 계속 붙잡고 늘어지지 않아요. 주변에 풀리지 않는 게 생기면 말을 풀어내는 쪽으로 잘 이끌어요.", talent: "막힌 판을 풀고 핵심을 짚어 말하며 남이 내려놓도록 돕는 일." },
   },
   阴煞: {
     zh: { label: "对暗处敏感、易多想", traits: "你对没说出口的话、背后的动静特别敏感，常能先察觉到气氛不对。代价是容易越想越多，把不确定的事放大。", talent: "察觉隐情、提前发现苗头、读懂话外之意。" },
@@ -524,6 +578,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "attentif à ce qui est caché", traits: "Vous êtes particulièrement sensible aux non-dits et à ce qui bouge en coulisses, et vous sentez souvent un changement d’ambiance avant les autres. Le revers : vous pouvez broder et grossir l’incertain.", talent: "Repérer les non-dits, anticiper les signaux et lire entre les lignes." },
     de: { label: "wach für Verborgenes", traits: "Du bist besonders hellhörig für Ungesagtes und für das, was sich im Hintergrund bewegt, und spürst oft früh, dass sich etwas verändert. Der Preis: Du kannst dich hineinsteigern und Unsicheres vergrößern.", talent: "Ungesagtes bemerken, frühe Zeichen erkennen und zwischen den Zeilen lesen." },
     ja: { label: "隠れたことに敏感", traits: "口に出されない言葉や背後で動く気配にとても敏感で、雰囲気の変化を早く察します。その分、考えすぎて不確かなことを大きくしやすい面もあります。", talent: "隠れた意図に気づき、兆しを早めに見つけ、行間を読むこと。" },
+    ko: { label: "숨은 낌새에 민감하고 생각이 많음", traits: "말하지 않은 것, 뒤에서 도는 움직임에 유난히 민감해서 분위기가 이상하다는 걸 먼저 알아차려요. 대신 생각이 꼬리를 물고 불확실한 일을 키우기 쉬워요.", talent: "숨은 사정을 알아채고 조짐을 미리 발견하고 말 속뜻을 읽는 일." },
   },
   蜚廉: {
     zh: { label: "消息灵、嘴快", traits: "你消息来得快，也藏不住话，听到什么容易顺着说出去。这和博士十二神里的「飞廉」不是同一位：你更像是话题的传递者，也因此容易卷进口舌。", talent: "打听消息、传递讯息、把话题带热。" },
@@ -532,6 +587,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "bien informé, langue rapide", traits: "Les nouvelles vous parviennent vite et vous ne gardez pas les mots : ce que vous entendez circule volontiers. Ce n’est pas le même Fei Lian que parmi les douze esprits Docteur : vous êtes plutôt un passeur de sujets, d’où votre tendance à être mêlé aux ragots.", talent: "S’informer, transmettre l’information et lancer les conversations." },
     de: { label: "gut informiert, schnell mit Worten", traits: "Neuigkeiten erreichen dich schnell, und du hältst Worte nicht zurück – was du hörst, wandert weiter. Das ist nicht der Fei Lian der zwölf Gelehrten-Geister: Du gibst Themen eher weiter und gerätst dadurch in Gerede.", talent: "Dinge herausfinden, Informationen weitergeben und Gespräche anstoßen." },
     ja: { label: "情報が早く、口が軽い", traits: "情報が早く入り、口も軽いので、聞いた話がそのまま広がりやすいです。博士十二神の「飛廉」とは別の星で、あなたは話題の伝え役。そのぶん噂話に巻き込まれやすい面があります。", talent: "情報を集め、伝え、話題を温めること。" },
+    ko: { label: "소식이 빠르고 말이 앞섬", traits: "소식이 빨리 들어오고 말을 잘 참지 못해서 들은 걸 그대로 흘리기 쉬워요. 박사 십이신의 비렴과는 다른 표시로, 여기서는 말이 오가는 통로 역할을 해요.", talent: "소식을 캐고 전하고 이야기를 뜨겁게 만드는 일." },
   },
   台辅: {
     zh: { label: "辅助位、托得住人", traits: "你在辅助的位置上最自在，能把主角背后的杂事稳稳接住。你不抢镜，但少你那一角，场面就容易散。", talent: "做后盾、处理细务、让人放心把背交给你。" },
@@ -540,6 +596,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "un soutien fiable", traits: "Vous êtes plus à l’aise dans un rôle de soutien, tenant discrètement les détails derrière le premier rôle. Vous ne cherchez pas les projecteurs, mais sans votre coin, la scène se défait.", talent: "Servir d’appui, gérer les détails et inspirer confiance." },
     de: { label: "eine verlässliche Stütze", traits: "Am wohlsten ist dir eine unterstützende Rolle, in der du still die Details hinter dem Hauptdarsteller hältst. Du suchst keine Bühne, doch ohne deinen Part fällt das Ganze auseinander.", talent: "Rückhalt geben, Details erledigen und jemand sein, auf den man sich verlassen kann." },
     ja: { label: "支える立場で頼れる", traits: "支える立場が一番落ち着き、主役の後ろで細かなことをしっかり引き受けます。目立とうとはしませんが、あなたの持ち場がないと場が崩れます。", talent: "後ろ盾になり、細事を整え、背中を預けられる存在でいること。" },
+    ko: { label: "보조 자리에서 든든하게 받쳐 줌", traits: "보조하는 자리에서 가장 편하고 주인공 뒤의 잔일을 안정적으로 처리해요. 앞에 나서지 않지만 그 자리가 비면 판이 흐트러져요.", talent: "뒤에서 받치고 세세한 일을 처리하고 등을 맡겨도 될 만큼 신뢰를 주는 일." },
   },
   封诰: {
     zh: { label: "在意名分与认可", traits: "你在意头衔、证书、正式承认这类东西，觉得有名有分才踏实。做事也倾向走正规渠道，把该盖的章盖齐。", talent: "争取正式认可、办手续、让成果有名有分。" },
@@ -548,6 +605,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "attaché aux titres et à la reconnaissance", traits: "Les titres, les diplômes et la reconnaissance officielle comptent pour vous : une chose n’est solide que lorsqu’elle est bien nommée. Vous passez volontiers par les canaux officiels et veillez à ce que tout soit en règle.", talent: "Obtenir une reconnaissance formelle, gérer les démarches et donner un statut officiel aux résultats." },
     de: { label: "Titel und Anerkennung sind wichtig", traits: "Titel, Nachweise und offizielle Anerkennung bedeuten dir etwas – erst wenn etwas richtig benannt ist, fühlt es sich solide an. Du gehst eher über offizielle Wege und sorgst dafür, dass alle Stempel da sind.", talent: "Formale Anerkennung sichern, Formalitäten erledigen und Ergebnisse offiziell verankern." },
     ja: { label: "肩書きと評価を気にする", traits: "肩書きや資格、正式な承認を重んじ、名分がはっきりして初めて安心できます。物事も正規のルートで進め、必要な手続きをきちんと整えがちです。", talent: "正式な評価を得て、手続きを進め、成果に名分を与えること。" },
+    ko: { label: "명분과 인정을 중시함", traits: "직함, 자격증, 공식 인정 같은 것을 챙겨야 안심해요. 일도 정식 절차를 밟아 도장 찍을 것을 다 찍는 쪽이에요.", talent: "공식 인정을 받아 내고 절차를 처리하고 성과에 명분을 붙이는 일." },
   },
   天巫: {
     zh: { label: "亲近玄学与老传统", traits: "你对玄学、医药、老传统这类东西天然有兴趣，愿意花时间去琢磨。别人觉得玄的东西，你更愿意当成一门手艺去研究。", talent: "钻研老学问、整理冷门知识、把经验传下来。" },
@@ -556,6 +614,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "attiré par l’ésotérique et l’ancien", traits: "La métaphysique, la médecine et les vieilles traditions vous intéressent naturellement, et vous y consacrez du temps. Ce que d’autres trouvent mystérieux, vous préférez l’étudier comme un métier.", talent: "Approfondir les savoirs anciens, organiser des connaissances rares et transmettre l’expérience." },
     de: { label: "offen für Esoterik und altes Wissen", traits: "Metaphysik, Medizin und alte Traditionen interessieren dich von Natur aus, und du nimmst dir Zeit dafür. Was andere geheimnisvoll finden, untersuchst du lieber wie ein Handwerk.", talent: "Altes Wissen ergründen, seltene Kenntnisse ordnen und Erfahrung weitergeben." },
     ja: { label: "占いや古い伝統に親しむ", traits: "占いや医学、古い伝統に自然と惹かれ、時間をかけて調べます。人から不思議がられることも、あなたは一つの技として研究するほうです。", talent: "古い学問を掘り下げ、珍しい知識を整理し、経験を伝えること。" },
+    ko: { label: "현학과 옛 전통에 가까움", traits: "현학, 의약, 옛 전통 같은 것에 자연스럽게 끌려 시간을 들여 파고들어요. 남들이 신비하다고 여기는 것을 기술처럼 연구하는 편이에요.", talent: "옛 학문을 파고들고 마이너 지식을 정리하고 경험을 전수하는 일." },
   },
   天月: {
     zh: { label: "对环境变化敏感", traits: "你对季节、光线、环境的细微变化很敏感，也能很快察觉自己状态的高低起伏。换个环境或调整节奏，你的感受会明显不同。", talent: "调整环境、挑对时机、把氛围调到舒服。" },
@@ -564,6 +623,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "sensible à l’environnement", traits: "Vous percevez finement les petits changements de saison, de lumière et d’ambiance, et vous remarquez vite quand votre énergie monte ou baisse. Changer de cadre ou de rythme fait une nette différence sur votre ressenti.", talent: "Ajuster le cadre, choisir le bon moment et régler l’ambiance." },
     de: { label: "feinfühlig für die Umgebung", traits: "Du nimmst kleine Veränderungen von Jahreszeit, Licht und Umgebung genau wahr und merkst schnell, wenn deine Energie steigt oder sinkt. Ein Wechsel von Ort oder Tempo macht einen deutlichen Unterschied für dein Empfinden.", talent: "Die Umgebung anpassen, den richtigen Zeitpunkt wählen und die Stimmung abstimmen." },
     ja: { label: "環境の変化に敏感", traits: "季節や光、環境のわずかな変化を細やかに感じ取り、自分の調子の上下にもすぐ気づきます。場所やリズムを変えると、感じ方がはっきり変わります。", talent: "環境を整え、頃合いを見計らい、雰囲気を心地よくすること。" },
+    ko: { label: "환경 변화에 민감함", traits: "계절, 빛, 환경의 미세한 변화에 민감하고 컨디션의 기복도 빨리 알아차려요. 환경을 바꾸거나 리듬을 조정하면 느낌이 확 달라져요.", talent: "환경을 조정하고 때를 잘 고르고 분위기를 편안하게 맞추는 일." },
   },
   天才: {
     zh: { label: "学得快、有灵气", traits: "你上手新东西的速度比别人快，某个领域常常一点就通。学得轻松，但要练到深，还得靠耐心。", talent: "快速上手、举一反三、把新技能摸出门道。" },
@@ -572,6 +632,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "apprend vite, avec du don", traits: "Vous assimilez plus vite que la plupart et, dans un domaine, tout vous paraît évident au premier contact. Apprendre vous est facile, même si aller au fond demande de la patience.", talent: "Monter vite en compétence, faire des déductions et trouver le tour de main d’un nouveau savoir-faire." },
     de: { label: "lernt schnell, mit Begabung", traits: "Du lernst Neues schneller als die meisten und hast in einem Bereich oft sofort den Dreh raus. Lernen fällt dir leicht, auch wenn Tiefe Geduld braucht.", talent: "Schnell auf Stand kommen, Schlüsse ziehen und den Kniff einer neuen Fertigkeit finden." },
     ja: { label: "覚えが早く、才気がある", traits: "新しいことを人より早く身につけ、ある分野では一度でこつをつかみます。覚えるのは楽ですが、深めるには忍耐が要ります。", talent: "素早く習得し、応用を利かせ、新しい技能の勘所をつかむこと。" },
+    ko: { label: "배움이 빠르고 감각이 있음", traits: "새로운 것을 남보다 빨리 익히고 어떤 분야는 한 번에 요령을 잡아요. 배우기는 쉽지만 깊이 파려면 인내가 필요해요.", talent: "빨리 익히고 하나를 듣고 열을 알며 새 기술의 요령을 잡는 일." },
   },
   天寿: {
     zh: { label: "节奏稳、耐性好", traits: "你做事不急，按自己的节奏来，一件事能慢慢磨下去。你不喜欢被赶、被推着变来变去，更愿意把局面稳住。", talent: "长期坚持、稳住节奏、把难事一点点做完。" },
@@ -580,6 +641,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "rythme régulier, patient", traits: "Vous ne vous pressez pas : vous avancez à votre rythme et pouvez travailler lentement la même chose. Vous n’aimez pas être bousculé ni poussé à changer, et préférez garder les choses stables.", talent: "Tenir sur la durée, garder un rythme régulier et terminer les choses difficiles pas à pas." },
     de: { label: "gleichmäßig, geduldig", traits: "Du hetzt nicht, gehst in deinem Tempo und kannst dich langsam an einer Sache abarbeiten. Du magst es nicht, gehetzt oder zu Änderungen gedrängt zu werden, und hältst lieber alles stabil.", talent: "Langfristig dranbleiben, ein ruhiges Tempo halten und Schwieriges Stück für Stück erledigen." },
     ja: { label: "マイペースで忍耐強い", traits: "急がず自分のペースで進み、一つのことをゆっくり磨き続けられます。せかされたり、次々に変えるよう押されたりするのが苦手で、状況を落ち着かせておくほうを好みます。", talent: "長く続け、一定のリズムを保ち、難しいことも少しずつ仕上げること。" },
+    ko: { label: "속도가 안정적이고 인내심이 있음", traits: "서두르지 않고 자기 리듬대로 일을 오래 끌고 가요. 재촉받거나 이리저리 바뀌는 걸 싫어하고 판을 안정시키는 쪽을 택해요.", talent: "길게 이어 가고 속도를 유지하고 어려운 일을 조금씩 마무리하는 일." },
   },
   截空: {
     zh: { label: "半路被截断", traits: "你的事常在做到一半时被截住，或原来的路忽然走不通。所以你和计划之间，最好始终留一条备用的路。", talent: "预判中断、提前安排退路、被打断后重新接上。" },
@@ -588,6 +650,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "coupé en cours de route", traits: "Vos élans sont souvent stoppés à mi-chemin, ou la voie prévue se ferme soudain. Mieux vaut donc toujours garder une solution de repli entre vous et vos projets.", talent: "Anticiper les interruptions, prévoir une porte de sortie et reprendre après une coupure." },
     de: { label: "mittendrin abgeschnitten", traits: "Deine Vorhaben werden oft auf halbem Weg gestoppt, oder der geplante Weg schließt sich plötzlich. Deshalb ist es klug, zwischen dir und jedem Plan immer einen Ausweichweg offen zu halten.", talent: "Unterbrechungen voraussehen, früh einen Rückweg einplanen und nach einem Bruch wieder anknüpfen." },
     ja: { label: "途中で断たれやすい", traits: "物事が半ばで止められたり、元の道が急に閉ざされたりしがちです。だからこそ、計画には常に別ルートを用意しておくのが賢明です。", talent: "中断を見越し、早めに逃げ道を用意し、途切れたあとに再接続すること。" },
+    ko: { label: "중간에 끊김", traits: "일이 반쯤 진행됐을 때 막히거나 가던 길이 갑자기 막히곤 해요. 그래서 계획에는 늘 예비 경로를 남겨 두는 게 좋아요.", talent: "중단을 예상하고 미리 물러설 길을 마련하고 끊긴 뒤 다시 잇는 일." },
   },
   副截: {
     zh: { label: "收尾时拐弯", traits: "和截空成对，你这边更容易在快结束的时候改道，方向说变就变。不是做不成，而是结局常和开头设想的不一样。", talent: "临门改向、收尾时调整、把变化接成新结果。" },
@@ -596,6 +659,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "bifurque à l’arrivée", traits: "En binôme avec Jie Kong, votre tendance est plutôt de changer de cap juste avant la fin : la direction peut basculer d’un coup. Ce n’est pas un échec ; la fin correspond rarement au plan de départ.", talent: "Virer au dernier moment, ajuster la conclusion et transformer le changement en résultat." },
     de: { label: "biegt kurz vor dem Ziel ab", traits: "Als Gegenstück zu Jie Kong wechselst du eher kurz vor dem Ende die Richtung – sie kann plötzlich kippen. Das ist kein Scheitern; das Ende passt nur selten zum ursprünglichen Plan.", talent: "Kurz vor Schluss umlenken, den Abschluss anpassen und Veränderung in ein neues Ergebnis bringen." },
     ja: { label: "終盤で向きが変わる", traits: "截空と対になる星で、あなたの場合は終わり際に進路が変わりやすいです。方向が急に転じることもありますが、失敗ではなく、結末が最初の想定と違うだけです。", talent: "土壇場で向きを変え、締めくくりを調整し、変化を新しい成果につなげること。" },
+    ko: { label: "마무리 무렵에 방향을 틂", traits: "절공과 짝을 이루어 끝나 갈 무렵에 길을 바꾸기 쉬워요. 방향이 갑자기 달라져요. 못 하는 게 아니라 결말이 처음 그림과 달라지는 쪽이에요.", talent: "막바지에 방향을 바꾸고 마무리를 조정해 변화를 새 결과로 잇는 일." },
   },
   旬空: {
     zh: { label: "忙一场、未落实", traits: "你常有这种体验：忙了很久，回头一看却觉得没留下什么实在的东西。这不等于白做，只是成果的落点比预期晚、也更隐蔽。", talent: "复盘过程、找出真正有效的部分、为下一轮留经验。" },
@@ -604,6 +668,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "beaucoup d’effort, peu de prise", traits: "Vous connaissez souvent ce sentiment : après un long effort, vous regardez en arrière et trouvez peu de concret. Ce n’est pas n’avoir rien fait ; les résultats arrivent simplement plus tard et moins visiblement.", talent: "Revoir un processus, repérer ce qui a vraiment marché et en tirer une leçon pour la suite." },
     de: { label: "viel Mühe, wenig Greifbares", traits: "Du kennst das oft: Nach einer langen Anstrengung blickst du zurück und findest wenig Handfestes. Das ist nicht dasselbe wie nichts getan – die Ergebnisse kommen nur später und weniger sichtbar.", talent: "Einen Prozess nachvollziehen, erkennen, was wirklich gewirkt hat, und die Lehre mitnehmen." },
     ja: { label: "忙しくても実りが薄い", traits: "長く頑張ったのに、振り返ると確かなものが残っていないと感じることがよくあります。何もしなかったのとは違い、成果の現れ方が遅く、目立ちにくいだけです。", talent: "過程を振り返り、本当に効いた部分を見つけ、次の回に活かすこと。" },
+    ko: { label: "바쁘게 보냈지만 남은 게 없음", traits: "오래 바빴는데 돌아보면 실속이 없어 보이는 경험을 자주 해요. 헛된 일은 아니고 성과가 남는 시점이 늦고 눈에 덜 띄는 것뿐이에요.", talent: "과정을 돌아보고 실제로 효과가 있었던 부분을 찾아 다음 판에 남기는 일." },
   },
   副旬: {
     zh: { label: "白忙一阵", traits: "和旬空成对，你更容易遇到「忙了半天、像在原地打转」的阶段。与其硬推，不如趁机歇一歇、重新看方向。", talent: "及时止损、承认空转、把力气换到对的地方。" },
@@ -612,6 +677,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "une période d’efforts vains", traits: "En binôme avec Xun Kong, vous risquez davantage des phases de « occupé toute la journée, mais à tourner en rond ». Plutôt que de forcer, il vaut mieux faire une pause et revoir la direction.", talent: "Couper les pertes à temps, reconnaître le surplace et déplacer votre énergie là où elle compte." },
     de: { label: "eine Phase des Leerlaufs", traits: "Als Gegenstück zu Xun Kong gerätst du eher in Phasen, in denen du „den ganzen Tag beschäftigt bist und doch im Kreis läufst“. Statt zu erzwingen, lohnt es sich, innezuhalten und die Richtung zu prüfen.", talent: "Rechtzeitig die Notbremse ziehen, Leerlauf zugeben und deine Kraft dorthin lenken, wo sie wirkt." },
     ja: { label: "空回りする時期", traits: "旬空と対になる星で、「一日中忙しいのに、なぜか堂々巡り」という時期に入りやすいです。無理に押すより、いったん止まって方向を見直すほうが得策です。", talent: "早めに損切りし、空回りを認め、力を効く場所へ移すこと。" },
+    ko: { label: "공연히 바쁜 한때", traits: "순공과 짝을 이루어 한참 바빴는데 제자리걸음인 시기를 만나기 쉬워요. 억지로 밀기보다 잠시 쉬며 방향을 다시 보는 편이 나아요.", talent: "빨리 손절하고 헛도는 상태를 인정하고 힘을 제자리로 옮기는 일." },
   },
   月德: {
     zh: { label: "心宽、少结怨", traits: "你不太记仇，别人有对不住的地方也容易过去，所以身边少有人跟你结死梁子。这份宽和常换成关键时刻有人搭把手。", talent: "化解恩怨、缓和关系、让人愿意帮你。" },
@@ -620,6 +686,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "indulgent, peu d’ennemis", traits: "Vous ne gardez pas rancune et passez assez facilement sur les torts des autres, si bien que peu de gens se braquent contre vous. Cette douceur se transforme souvent en coup de main au bon moment.", talent: "Dissoudre les rancunes, apaiser les relations et donner envie d’aider." },
     de: { label: "nachsichtig, selten Feinde", traits: "Du trägst keinen Groll und kommst über Kränkungen ziemlich leicht hinweg, deshalb stellen sich nur wenige gegen dich. Diese Milde wird oft zu einem helfenden Händedruck im richtigen Moment.", talent: "Groll auflösen, Beziehungen entspannen und andere zum Helfen bringen." },
     ja: { label: "心が広く、恨みを買いにくい", traits: "恨みを引きずらず、人の失礼もわりとすぐ流せるので、あなたと本気で敵対する人は少ないです。その穏やかさが、肝心なときの助け手に変わります。", talent: "わだかまりを溶かし、関係を和らげ、人に助けてあげたいと思わせること。" },
+    ko: { label: "마음이 넓어 원한을 덜 쌓음", traits: "앙금을 오래 담아 두지 않아 남이 잘못한 일도 쉽게 넘어가요. 그래서 크게 원한을 맺는 사람이 드물어요. 그 너그러움이 요긴한 순간의 도움으로 돌아와요.", talent: "원한을 풀고 관계를 누그러뜨려 남이 돕고 싶게 만드는 일." },
   },
   天德: {
     zh: { label: "留余地、被体谅", traits: "你说话做事习惯给别人留一步，不把人逼到墙角。也正因为这样，你自己出错时，旁人也更愿意往好处想你。", talent: "照顾各方感受、收住话说、把冲突化小。" },
@@ -628,6 +695,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "laisse de la place, est compris", traits: "Dans vos paroles et vos actes, vous laissez souvent une marge aux autres sans les acculer. C’est pourquoi, quand vous commettez une erreur, on incline à penser du bien de vous.", talent: "Ménager les sensibilités, retenir une phrase et désamorcer un conflit." },
     de: { label: "lässt Raum, wird geschont", traits: "In Wort und Tat lässt du anderen meist einen Schritt Raum und drängst sie nicht in die Ecke. Genau deshalb neigen Leute bei deinen Fehlern eher zum Guten.", talent: "Auf alle Gefühle achten, eine Bemerkung zurückhalten und einen Konflikt verkleinern." },
     ja: { label: "余地を残し、理解されやすい", traits: "言葉でも行動でも、相手に一歩の余地を残し、追い詰めません。だからこそ、あなたが失敗したときも、周りは好意的に解釈してくれます。", talent: "それぞれの気持ちに配慮し、言葉を飲み、衝突を小さくすること。" },
+    ko: { label: "여유를 두고 이해받음", traits: "말과 행동에 남을 한 발 물러서게 하는 여유가 있어요. 벽으로 몰지 않아요. 덕분에 당신이 실수할 때도 주변은 좋은 쪽으로 해석해 줘요.", talent: "여러 사람의 기분을 살피고 말을 아끼고 갈등을 작게 만드는 일." },
   },
   天伤: {
     zh: { label: "为别人耗神、操心多", traits: "你对朋友、同事、下属的事上心，容易替他们操心到把自己搭进去。帮人是你的本能，但你的精力也需要有边界。", talent: "替人分忧、照看团队、把别人的难题接过来。" },
@@ -636,6 +704,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "s’épuise pour les autres", traits: "Vous prenez à cœur les soucis de vos amis, collègues et collaborateurs, au point de vous épuiser pour eux. Aider est chez vous un réflexe, mais votre énergie a besoin de limites.", talent: "Porter les soucis d’autrui, veiller sur une équipe et assumer les problèmes des autres." },
     de: { label: "verausgabt sich für andere", traits: "Die Sorgen von Freunden, Kollegen und Mitarbeitern nimmst du dir zu Herzen und kannst dich für sie aufreiben. Helfen ist bei dir instinktiv, doch deine Energie braucht Grenzen.", talent: "Sorgen anderer mittragen, ein Team im Blick behalten und fremde Probleme übernehmen." },
     ja: { label: "人のために気を耗やす", traits: "友人や同僚、部下のことを気にかけ、彼らのために心配しすぎて自分まで疲れてしまいがちです。助けるのは本能ですが、自分の体力には境界線が必要です。", talent: "人の悩みを引き受け、チームを気遣い、他人の難題を代わりに抱えること。" },
+    ko: { label: "남을 위해 마음을 쓰고 걱정이 많음", traits: "친구, 동료, 후배 일에 마음을 쏟다 자기까지 챙기지 못하기 쉬워요. 돕는 게 본능이지만 에너지에도 경계가 필요해요.", talent: "남의 걱정을 나눠 갖고 팀을 돌보고 어려운 문제를 대신 떠맡는 일." },
   },
   天使: {
     zh: { label: "跑腿传话、闲不住", traits: "你常被叫去跑腿、传话、张罗杂事，自己也闲不下来。你在这些来回里消耗精力，却也是把人和事串起来的那根线。", talent: "来回奔走、传话对接、把零散的事串起来。" },
@@ -644,6 +713,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "court partout, ne tient pas en place", traits: "On vous demande souvent des courses, des messages ou mille petites choses, et vous ne tenez pas en place de toute façon. Ces allers-retours vous épuisent, mais vous êtes le fil qui relie les gens et les tâches.", talent: "Faire la navette, servir d’intermédiaire et relier des éléments épars." },
     de: { label: "ständig unterwegs, unruhig", traits: "Man bittet dich oft um Besorgungen, Botschaften oder allerlei Kleinkram, und ohnehin sitzt du nicht still. Das Hin und Her zehrt an dir, doch du bist der Faden zwischen Menschen und Aufgaben.", talent: "Wege laufen, Botschaften weitergeben und Verstreutes verbinden." },
     ja: { label: "走り回り、じっとしていない", traits: "用事や伝言、細々したことを頼まれることが多く、自分でもじっとしていられません。行き来するうちに体力は削られますが、人と用事をつなぐ糸になっています。", talent: "あちこち走り回り、伝言をつなぎ、ばらばらのことを結びつけること。" },
+    ko: { label: "심부름과 전달을 맡고 쉬지 못함", traits: "자주 심부름과 전달, 잔일을 맡게 되고 스스로도 쉬지 못해요. 그 왕래에 힘을 쓰지만 사람과 일을 잇는 연결선이기도 해요.", talent: "오가며 전하고 연결하고 흩어진 일을 하나로 잇는 일." },
   },
   天厨: {
     zh: { label: "讲究吃、有口福", traits: "你对吃的讲究，愿意为一顿好饭花时间，也常能吃上不错的。生活上的品质你在意，但更像是享受，而不是攀比。", talent: "挑食材、安排饭局、把一顿饭吃得舒服。" },
@@ -652,6 +722,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "exigeant sur la table, mange bien", traits: "La nourriture compte pour vous : vous prenez le temps d’un bon repas et finissez souvent par bien manger. La qualité de vie vous importe, par plaisir plutôt que par comparaison.", talent: "Choisir les ingrédients, organiser les repas et rendre une table agréable." },
     de: { label: "anspruchsvoll beim Essen", traits: "Essen ist dir wichtig, für eine gute Mahlzeit nimmst du dir Zeit, und meist isst du auch gut. Lebensqualität zählt für dich – eher als Genuss denn als Vergleich.", talent: "Zutaten auswählen, Essen organisieren und eine Tafel stimmig machen." },
     ja: { label: "食にこだわり、食べるのに恵まれる", traits: "食べることにこだわり、良い食事のためなら時間も惜しみません。実際に良いものを食べる機会も多いです。暮らしの質は気にしますが、見栄より楽しみとして捉えます。", talent: "食材を選び、食事の段取りを組み、食卓を心地よく整えること。" },
+    ko: { label: "먹는 데 정성이 있고 즐길 줄 앎", traits: "먹는 것에 정성이 있어 좋은 한 끼를 위해 시간을 들이고 잘 먹는 편이에요. 생활의 질을 중시하지만 자랑보다는 즐기는 쪽이에요.", talent: "재료를 고르고 상을 차리고 한 끼를 편안하게 즐기는 일." },
   },
   年解: {
     zh: { label: "遇事常有转圜", traits: "你碰到卡点，往往还能找到回旋的余地，不至于一次走死。这条更偏流年意味：它说的是「有转机」，不是保证每次都顺。", talent: "找台阶、留缓冲、把死局谈成活局。" },
@@ -660,6 +731,7 @@ const AUX: Record<string, StarPlain> = {
     fr: { label: "il y a souvent une issue", traits: "Quand vous butez sur un obstacle, il reste souvent une marge de manœuvre plutôt qu’un cul-de-sac. Cette étoile penche vers le cycle annuel : elle indique un tournant, sans garantir que tout roule.", talent: "Trouver une porte de sortie, garder une marge et transformer un blocage en accord possible." },
     de: { label: "meist gibt es einen Ausweg", traits: "Wenn du an eine Blockade stößt, bleibt oft noch Spielraum statt einer Sackgasse. Diese Konstellation neigt zum Jahreszyklus: Sie deutet auf einen Wendepunkt, nicht auf eine Garantie, dass alles glattläuft.", talent: "Einen Ausweg finden, einen Puffer lassen und aus einer Sackgasse eine machbare Lösung machen." },
     ja: { label: "たいてい逃げ道がある", traits: "行き詰まっても、行き止まりにならずに動かせる余地が残ることが多いです。これは年運寄りの星で、「転機がある」を示すもので、毎回うまくいく保証ではありません。", talent: "逃げ道を見つけ、余白を残し、袋小路を話し合いで活路に変えること。" },
+    ko: { label: "일이 생겨도 돌아갈 여지가 있음", traits: "막히는 지점에서도 돌아갈 여지를 찾아 한 번에 끝까지 몰리지 않아요. 이 항목은 세운 쪽 결이라 전환점이 있다는 뜻이지 매번 잘 풀린다는 보장은 아니에요.", talent: "발판을 찾고 여유를 남기고 막힌 판을 풀어내는 일." },
   },
 };
 
@@ -688,6 +760,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "démarrer et grandir", traits: "Vous êtes dans une phase de démarrage : vous posez les bases et gardez l’envie d’apprendre et d’essayer.", talent: "Ouvrir de nouveaux chemins, poser des bases et faire mûrir un projet long." },
     de: { label: "im Aufbruch, im Wachstum", traits: "Du bist in einer Startphase: Du legst Grundlagen und hast noch Lust zu lernen und Neues auszuprobieren.", talent: "Neues öffnen, Grundlagen legen und Langfristiges in Ruhe aufbauen." },
     ja: { label: "始まり、土台づくり、成長", traits: "始まりと土台づくりの段階で、学ぶ意欲や新しいことを試す勢いがまだあります。", talent: "新しい局面を開き、土台を築き、長期の物事をゆっくり進めること。" },
+    ko: { label: "시작, 토대, 성장", traits: "출발해 토대를 쌓는 단계라 배우려는 마음과 새로운 것을 시도하려는 기운이 아직 남아 있어요.", talent: "새 판을 열고 기초를 다지고 긴 일을 천천히 펼치는 일." },
   },
   沐浴: {
     zh: { label: "未定型、爱新鲜", traits: "你还处在没定型的阶段，容易被新鲜事吸引，想法和状态都变得快。", talent: "尝新、转换视角、在变化里找感觉。" },
@@ -696,6 +769,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "pas encore fixé, attiré par la nouveauté", traits: "Vous n’êtes pas encore tout à fait formé, la nouveauté vous attire et vos idées comme votre humeur bougent vite.", talent: "Expérimenter, changer d’angle et trouver le bon tempo dans le changement." },
     de: { label: "noch ungefestigt, neugierig", traits: "Du bist noch nicht ganz gefestigt, fühlst dich von Neuem angezogen, und Ideen wie Stimmung wechseln schnell.", talent: "Neues ausprobieren, Blickwinkel wechseln und im Wandel ein Gefühl finden." },
     ja: { label: "まだ定まらず、新鮮さに惹かれる", traits: "まだ形が定まっておらず、目新しいものに惹かれやすく、考えや気分も移ろいやすいです。", talent: "新しいことを試し、視点を変え、変化の中で感覚をつかむこと。" },
+    ko: { label: "아직 정해지지 않고 새로움에 끌림", traits: "형태가 아직 잡히지 않아 새로운 것에 끌리기 쉽고 생각과 상태가 빨리 바뀌어요.", talent: "새것을 맛보고 시각을 바꾸고 변화 속에서 감각을 찾는 일." },
   },
   冠带: {
     zh: { label: "重体面、按部就班", traits: "你开始在意体面和规矩，愿意把该做的步骤走完整，不太喜欢跳步。", talent: "立规矩、做流程、把台面上的事办得体面。" },
@@ -704,6 +778,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "soigné et méthodique", traits: "Vous commencez à tenir à l’apparence et aux règles, et préférez suivre chaque étape sans sauter.", talent: "Poser des règles, structurer les processus et soigner la présentation." },
     de: { label: "auftrittsbewusst und geordnet", traits: "Du legst nun Wert auf Auftreten und Regeln und gehst lieber Schritt für Schritt, statt etwas zu überspringen.", talent: "Regeln setzen, Abläufe ordnen und Dinge ordentlich zu Ende bringen." },
     ja: { label: "体面と段取りを重んじる", traits: "見栄えや作法を気にし始め、手順を飛ばさずに一つずつ進めたいタイプです。", talent: "ルールを決め、流れを整え、表向きの物事をきちんと仕上げること。" },
+    ko: { label: "체면을 중시하고 순서대로", traits: "체면과 규칙을 신경 쓰기 시작해 해야 할 절차를 끝까지 밟고, 건너뛰는 걸 좋아하지 않아요.", talent: "규칙을 세우고 절차를 만들고 겉으로 보이는 일을 품위 있게 처리하는 일." },
   },
   临官: {
     zh: { label: "独当一面、愿意接事", traits: "你开始独立承担事情，责任心被激活，遇到任务不太会往后躲。", talent: "接手、负责、把事情从「有人带」变成「自己扛」。" },
@@ -712,6 +787,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "prend ses responsabilités", traits: "Vous commencez à porter les choses seul ; la responsabilité s’active et vous reculez moins devant les tâches.", talent: "Reprendre, assumer les résultats et passer d’être guidé à être responsable." },
     de: { label: "übernimmt Verantwortung", traits: "Du fängst an, Dinge selbst zu tragen; Verantwortung wird aktiv und du weichst Aufgaben weniger aus.", talent: "Übernehmen, für Ergebnisse einstehen und vom Angeleitet-Werden zum Selbsttragen kommen." },
     ja: { label: "独り立ちし、進んで引き受ける", traits: "自分で物事を担い始め、責任感が働いて、仕事から逃げにくくなります。", talent: "引き受け、結果に責任を持ち、教わる側から担う側へ移ること。" },
+    ko: { label: "혼자 맡고 일을 받아들임", traits: "일을 독립적으로 맡기 시작해 책임감이 살아나고, 맡은 일에서 뒤로 빠지지 않아요.", talent: "일을 넘겨받고 책임지고 누가 이끌어 주던 일을 스스로 감당하는 일로 바꾸는 일." },
   },
   帝旺: {
     zh: { label: "势头足、想主导", traits: "你正处在劲头最足的阶段，自信、外放，容易想拿主意；用力过猛时要留意。", talent: "冲高、带头、在关键场面把气势撑起来。" },
@@ -720,6 +796,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "plein élan, envie de mener", traits: "Vous êtes au maximum de votre énergie : confiant, extraverti et désireux de trancher ; attention simplement à forcer.", talent: "Pousser vers le haut, mener devant et tenir l’énergie dans les moments clés." },
     de: { label: "volle Dynamik, will führen", traits: "Du hast gerade am meisten Energie: selbstbewusst, extrovertiert und entscheidungsfreudig – achte nur darauf, es nicht zu übertreiben.", talent: "Nach oben drücken, vorangehen und in Schlüsselmomenten Energie halten." },
     ja: { label: "勢いが強く、主導したい", traits: "最も勢いのある段階で、自信に満ち外向的、自分で決めたがります。力みすぎには注意が必要です。", talent: "上を目指して押し上げ、先頭に立ち、大事な場面で気勢を保つこと。" },
+    ko: { label: "기세가 오르고 주도하려 함", traits: "기운이 가장 오른 단계라 자신감이 있고 밖으로 드러나며 결정을 내리고 싶어 해요. 너무 세게 밀어붙이지 않도록 살펴야 해요.", talent: "치고 올라가고 앞장서고 중요한 자리에서 기세를 세우는 일." },
   },
   衰: {
     zh: { label: "放慢、守成、少冒险", traits: "你的节奏开始放慢，更愿意守住已有的东西，对冒险的兴致下降。", talent: "守成、收口、把已有资源维持住。" },
@@ -728,6 +805,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "ralentit, consolide", traits: "Votre rythme baisse ; vous préférez garder ce que vous avez plutôt que risquer, et l’appétit de risque diminue.", talent: "Consolider, clôturer et maintenir les ressources existantes." },
     de: { label: "langsamer, bewahrend", traits: "Dein Tempo nimmt ab; du hältst lieber, was du hast, statt zu riskieren, und die Lust am Risiko sinkt.", talent: "Bewahren, abschließen und vorhandene Ressourcen halten." },
     ja: { label: "ペースを落とし、守りに入る", traits: "動きのテンポが落ち、新しい冒険より今あるものを守りたくなります。", talent: "現状を守り、区切りをつけ、持っている資源を維持すること。" },
+    ko: { label: "속도를 늦추고 지키며 모험을 줄임", traits: "속도가 느려지기 시작해 가진 것을 지키는 쪽으로 마음이 기울고 모험에 대한 흥미가 줄어요.", talent: "지키고 매듭짓고 가진 자원을 유지하는 일." },
   },
   病: {
     zh: { label: "气力偏弱、依赖节奏", traits: "你处在一段气力偏弱的阶段，做事更依赖自己的节奏和休整，硬撑反而不划算。", talent: "细水长流、按节奏推进、把消耗降到最低。" },
@@ -736,6 +814,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "énergie basse, besoin de rythme", traits: "Vous traversez une période de moindre énergie et fonctionnez mieux à votre rythme, avec du repos ; forcer ne paye guère.", talent: "Doser l’effort, avancer régulièrement et réduire la dépense." },
     de: { label: "wenig Energie, braucht Rhythmus", traits: "Du bist in einer Phase mit weniger Energie und arbeitest besser im eigenen Rhythmus mit Erholung; Erzwingen lohnt sich meist nicht.", talent: "Kräfte einteilen, gleichmäßig vorangehen und den Verbrauch niedrig halten." },
     ja: { label: "力が弱まり、リズムが要る", traits: "気力がやや弱まる時期で、自分のペースと休息があるほうが進めやすく、無理に押すのは得策ではありません。", talent: "力を配分し、一定のペースで進み、消耗を抑えること。" },
+    ko: { label: "기운이 약해 리듬에 의존함", traits: "기운이 약한 시기라 자기 리듬과 휴식에 더 의존하게 돼요. 무리해서 버티는 건 오히려 손해예요.", talent: "길게 천천히 가고 리듬대로 밀고 나가며 소모를 줄이는 일." },
   },
   死: {
     zh: { label: "收尾、沉静、内省", traits: "你处在一段收尾和沉淀的阶段，话变少，更愿意向内整理，而不是向外扩张。", talent: "复盘、收尾、把经验沉淀成自己的东西。" },
@@ -744,6 +823,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "clôture, calme, intérieur", traits: "Vous êtes dans une phase de clôture et de décantation : vous parlez moins et préférez ranger à l’intérieur plutôt que vous étendre.", talent: "Faire le bilan, boucler les cycles et transformer l’expérience en acquis." },
     de: { label: "Abschluss, ruhig, nach innen", traits: "Du bist in einer Abschluss- und Klärungsphase: Du sprichst weniger und ordnest lieber nach innen, statt dich auszudehnen.", talent: "Bilanzieren, abschließen und Erfahrung in Eigenes verwandeln." },
     ja: { label: "収束、静けさ、内省", traits: "物事を収めて沈める段階で、口数が減り、外へ広げるより内側を整理したくなります。", talent: "振り返り、区切りをつけ、経験を自分のものとして蓄えること。" },
+    ko: { label: "마무리, 고요함, 내면 정리", traits: "마무리하고 가라앉는 단계라 말수가 줄고 밖으로 넓히기보다 안으로 정리하는 쪽이 편해요.", talent: "돌아보고 마무리하고 경험을 자기 것으로 만드는 일." },
   },
   墓: {
     zh: { label: "积累、保管、偏保守", traits: "你开始把东西往库里收，重视积累和保管，行事比之前保守。", talent: "整理、存档、把资源分类收好。" },
@@ -752,6 +832,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "accumule, conserve, prudent", traits: "Vous rangez les choses, tenez à l’accumulation et à la conservation, et agissez plus prudemment qu’avant.", talent: "Organiser, archiver et classer les ressources à leur place." },
     de: { label: "sammelt, bewahrt, vorsichtig", traits: "Du räumst Dinge ins Lager, legst Wert auf Ansammeln und Aufbewahren und handelst vorsichtiger als zuvor.", talent: "Ordnen, archivieren und Ressourcen an ihren Platz bringen." },
     ja: { label: "蓄え、保管し、慎重に", traits: "物を蔵に収めるように、蓄えることと保管を重んじ、これまでより慎重に動きます。", talent: "整理し、保管し、資源を分類して収めること。" },
+    ko: { label: "모으고 보관하며 보수적임", traits: "가진 것을 창고로 들이기 시작해 축적과 보관을 중시하고 이전보다 신중하게 움직여요.", talent: "정리하고 보관하고 자원을 분류해 두는 일." },
   },
   绝: {
     zh: { label: "换轨、推倒重来", traits: "你走到旧路的尽头，需要换一条轨；这阶段容易放下旧东西，也更容易从头开始。", talent: "断舍离、重启、在空地上重新搭结构。" },
@@ -760,6 +841,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "change de voie, repart de zéro", traits: "Vous arrivez au bout d’un ancien chemin et avez besoin d’une nouvelle voie ; lâcher prise est plus facile, comme repartir de zéro.", talent: "Lâcher, redémarrer et bâtir une nouvelle structure sur terrain libre." },
     de: { label: "Spurwechsel, Neuanfang", traits: "Du bist am Ende eines alten Weges und brauchst eine neue Spur; Loslassen fällt leichter, ebenso ein Neustart bei null.", talent: "Loslassen, neu starten und auf freiem Grund eine neue Struktur bauen." },
     ja: { label: "路線を変え、立て直す", traits: "古い道の終わりに来て、新しい路線が必要な段階です。手放すのも、ゼロから始めるのも以前より楽になります。", talent: "手放し、再出発し、更地に新しい仕組みを組むこと。" },
+    ko: { label: "선로를 바꾸고 다시 시작함", traits: "가던 길의 끝에 서서 다른 길로 갈아타야 하는 시기예요. 옛것을 내려놓기 쉽고 처음부터 시작하기도 쉬워요.", talent: "비우고 버리고 다시 시작하며 빈터에 새 구조를 세우는 일." },
   },
   胎: {
     zh: { label: "未成形、可能性多", traits: "你像刚受孕的想法，可能性很多但还没定形，适合多试几种方向而不是急着定型。", talent: "孕育新想法、保留选项、把雏形养出来。" },
@@ -768,6 +850,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "pas encore formé, plein de possibles", traits: "Vous êtes comme une idée à peine conçue : beaucoup de possibles, pas encore de forme fixe ; mieux vaut essayer des directions que vous figer trop tôt.", talent: "Couver des idées, garder des options et faire grandir une ébauche." },
     de: { label: "noch ungeformt, viele Möglichkeiten", traits: "Du bist wie eine frisch empfangene Idee: viele Möglichkeiten, noch keine feste Form – besser Richtungen ausprobieren, als sich zu früh festzulegen.", talent: "Ideen ausbrüten, Optionen offen halten und einen Entwurf hegen." },
     ja: { label: "まだ形にならず、可能性が多い", traits: "生まれたばかりのアイデアのように、可能性は多いものの形はまだ定まっていません。早く決めるより、いくつか試すのが向いています。", talent: "新しい考えを育て、選択肢を残し、原型を養うこと。" },
+    ko: { label: "아직 형태가 없고 가능성이 많음", traits: "막 잉태된 생각처럼 가능성은 많지만 아직 형태가 없어요. 서둘러 정하기보다 여러 방향을 시험해 보기 좋아요.", talent: "새 생각을 품고 선택지를 남기고 초안을 키우는 일." },
   },
   养: {
     zh: { label: "蓄力、重环境与照顾", traits: "你处在一段被养着的阶段，环境和照顾对你很重要，适合慢慢蓄力而不是急着出场。", talent: "养精蓄锐、经营环境、为下一步做准备。" },
@@ -776,6 +859,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "se ressource, soigne son cadre", traits: "Vous êtes dans une phase où l’on prend soin de vous : le cadre et l’attention comptent ; mieux vaut accumuler lentement que vous précipiter.", talent: "Recharger, façonner son environnement et préparer la suite." },
     de: { label: "Kraft sammeln, Umfeld pflegen", traits: "Du bist in einer behüteten Phase: Umgebung und Zuwendung sind wichtig; besser langsam Kraft sammeln als vorschnell auftreten.", talent: "Kraft tanken, das Umfeld gestalten und den nächsten Schritt vorbereiten." },
     ja: { label: "力を蓄え、環境と気遣いを重んじる", traits: "養われる段階にあり、環境と気遣いが大切です。急に表へ出るより、ゆっくり力を蓄えるのが向いています。", talent: "英気を養い、環境を整え、次の一歩に備えること。" },
+    ko: { label: "힘을 기르고 환경과 돌봄을 중시함", traits: "돌봄을 받는 단계라 환경과 보살핌이 중요해요. 급히 나서기보다 천천히 힘을 기르는 쪽이 맞아요.", talent: "기운을 아끼고 환경을 가꾸고 다음 단계를 준비하는 일." },
   },
 
   // ── 博士十二神（生年禄存起）──
@@ -786,6 +870,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "studieux, veut comprendre", traits: "Ce marqueur penche vers le savoir, les documents et les idées : il préfère comprendre avant d’agir.", talent: "Chercher, expliquer clairement et transformer le savoir en méthode." },
     de: { label: "wissbegierig, will verstehen", traits: "Diese Markierung neigt zu Wissen, Schriftstücken und Ideen: Sie will erst verstehen, dann handeln.", talent: "Recherchieren, klar erklären und Wissen in Methode verwandeln." },
     ja: { label: "学び好きで、まず理解したい", traits: "学識・文書・アイデア寄りの印で、まず理解してから動こうとします。", talent: "調べ、わかりやすく説明し、知識を方法に変えること。" },
+    ko: { label: "파고들기를 좋아하고 먼저 이해함", traits: "학식과 문서, 아이디어 쪽으로 기우는 표시라 일이 생기면 먼저 이해하고 나서 움직여요.", talent: "자료를 찾고 설명하고 지식을 방법으로 바꾸는 일." },
   },
   力士: {
     zh: { label: "肯出力、亲自动手", traits: "这一标记偏向体力与执行，肯出力，习惯亲自动手。", talent: "执行、动手、把力气用在实处。" },
@@ -794,6 +879,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "travailleur, manuel", traits: "Ce marqueur penche vers la force et l’exécution : il est prêt à l’effort et préfère le travail manuel.", talent: "Exécuter, travailler de ses mains et mettre l’effort là où il compte." },
     de: { label: "kräftig, packt an", traits: "Diese Markierung neigt zu Kraft und Umsetzung: Sie ist einsatzbereit und arbeitet gern praktisch.", talent: "Umsetzen, selbst Hand anlegen und Kraft sinnvoll einsetzen." },
     ja: { label: "力を惜しまず、自分で動く", traits: "体力と実行寄りの印で、力を惜しまず、自分で手を動かすのを好みます。", talent: "実行し、手を動かし、力を実のあるところに使うこと。" },
+    ko: { label: "힘을 내고 직접 손을 씀", traits: "체력과 실행 쪽으로 기우는 표시라 힘을 아끼지 않고 직접 손으로 하는 편이에요.", talent: "실행하고 손을 움직이고 힘을 실제로 쓰는 일." },
   },
   青龙: {
     zh: { label: "带喜气、会暖场", traits: "这一标记偏向喜事与顺畅气氛，待人有热度，容易把场面带活。", talent: "活跃气氛、待人热络、把好事说出来。" },
@@ -802,6 +888,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "joyeux, met l’ambiance", traits: "Ce marqueur penche vers une ambiance festive et fluide : il est chaleureux et sait animer.", talent: "Animer l’ambiance, être chaleureux et annoncer les bonnes nouvelles." },
     de: { label: "fröhlich, belebt die Runde", traits: "Diese Markierung neigt zu festlicher, flüssiger Stimmung: Sie ist warmherzig und belebt eine Runde.", talent: "Stimmung beleben, warmherzig sein und Gutes aussprechen." },
     ja: { label: "明るく、場を和ませる", traits: "祝い事や和やかな空気寄りの印で、人に熱意を向け、場を活気づけるのが得意です。", talent: "場を明るくし、人に温かく接し、良いことを言葉にすること。" },
+    ko: { label: "기쁜 기운으로 분위기를 데움", traits: "경사와 매끄러운 분위기 쪽으로 기우는 표시라 사람을 대할 때 열기가 있고 판을 살려요.", talent: "분위기를 살리고 따뜻하게 대하고 좋은 일을 나누는 일." },
   },
   小耗: {
     zh: { label: "小处易耗", traits: "这一标记偏向小额消耗，钱或精力容易从细处慢慢流走。", talent: "看清零碎开销、把小事收口。" },
@@ -810,6 +897,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "petites fuites", traits: "Ce marqueur indique de petites pertes : l’argent ou l’énergie s’échappent par petits bouts.", talent: "Repérer les petites pertes et boucher les menus trous." },
     de: { label: "kleine Abflüsse", traits: "Diese Markierung deutet auf kleine Verluste: Geld oder Energie sickern in kleinen Beträgen weg.", talent: "Kleine Verluste erkennen und die kleinen Lücken schließen." },
     ja: { label: "小さな漏れ", traits: "小さな消耗寄りの印で、お金や気力が細かいところから少しずつ減りやすいです。", talent: "細かい消耗に気づき、小さな穴をふさぐこと。" },
+    ko: { label: "작은 곳에서 새기 쉬움", traits: "소액의 소모 쪽으로 기우는 표시라 돈이나 기운이 자잘한 곳에서 조금씩 빠져나가요.", talent: "자잘한 지출을 파악하고 작은 일을 매듭짓는 일." },
   },
   将军: {
     zh: { label: "气场强、想拍板", traits: "这一标记偏向威势与主导，遇事想拿主意，气场偏强。", talent: "压场、决断、在关键处站出来。" },
@@ -818,6 +906,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "autoritaire, décidé", traits: "Ce marqueur penche vers l’autorité et l’initiative : il veut décider et impose une présence forte.", talent: "Tenir la salle, trancher et avancer au moment clé." },
     de: { label: "dominant, entscheidungsfreudig", traits: "Diese Markierung neigt zu Autorität und Eigeninitiative: Sie will entscheiden und hat eine starke Präsenz.", talent: "Den Raum halten, entscheiden und im entscheidenden Moment vortreten." },
     ja: { label: "威があり、決めたがる", traits: "威勢と主導寄りの印で、進んで采配を振り、存在感が強めです。", talent: "場を押さえ、決断し、肝心なところで前に出ること。" },
+    ko: { label: "기세가 강하고 결정하고 싶어함", traits: "위엄과 주도 쪽으로 기우는 표시라 일이 생기면 결정을 내리고 싶어 하고 기세가 강한 편이에요.", talent: "판을 누르고 결단하고 요긴한 곳에 나서는 일." },
   },
   奏书: {
     zh: { label: "会传达、善整理", traits: "这一标记偏向文书与传达，擅长整理信息、把话说明白。", talent: "写材料、传话、把复杂事说明白。" },
@@ -826,6 +915,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "à l’aise avec les écrits", traits: "Ce marqueur penche vers les documents et la communication : il organise l’information et clarifie les choses.", talent: "Rédiger, transmettre et rendre clair ce qui est complexe." },
     de: { label: "schriftgewandt", traits: "Diese Markierung neigt zu Schriftstücken und Vermittlung: Sie ordnet Informationen und schafft Klarheit.", talent: "Schreiben, weitergeben und Komplexes verständlich machen." },
     ja: { label: "文書と伝達が得意", traits: "文書と伝達寄りの印で、情報を整理し、わかりやすく伝えるのが得意です。", talent: "書くこと、伝えること、複雑なことをわかりやすく説明すること。" },
+    ko: { label: "전달을 잘하고 정리에 능함", traits: "문서와 전달 쪽으로 기우는 표시라 정보를 정리하고 말을 분명히 하는 데 능해요.", talent: "자료를 쓰고 말을 전하고 복잡한 일을 분명히 설명하는 일." },
   },
   飞廉: {
     zh: { label: "反应快、话直", traits: "这一标记偏向外务与口舌，反应快、说话直，容易着急。", talent: "外联、快答、把话挑明（注意别急）。" },
@@ -834,6 +924,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "rapide, direct", traits: "Ce marqueur penche vers les affaires extérieures et les mots tranchants : réaction rapide, franchise et précipitation.", talent: "Aller vers les autres, répondre vite et dire les choses clairement (sans se précipiter)." },
     de: { label: "schnell, direkt", traits: "Diese Markierung neigt zu Außenkontakten und scharfen Worten: schnell reagierend, direkt, leicht getrieben.", talent: "Kontakte knüpfen, schnell antworten und Klartext reden (ohne Hetze)." },
     ja: { label: "反応が速く、物言いが直い", traits: "外向きの用事と言葉寄りの印で、反応が速く、物言いが直線的で、急ぎやすいです。", talent: "外とつなぎ、素早く答え、はっきり言うこと（急ぎすぎに注意）。" },
+    ko: { label: "반응이 빠르고 말이 직설적임", traits: "대외 활동과 말 쪽으로 기우는 표시라 반응이 빠르고 말이 곧으며 쉽게 조급해져요.", talent: "밖으로 연결하고 빠르게 답하고 말을 분명히 하는 일." },
   },
   喜神: {
     zh: { label: "爱笑、亲和", traits: "这一标记偏向喜气与亲和，人前爱笑，容易带动气氛。", talent: "拉近距离、制造轻松、把气氛抬起来。" },
@@ -842,6 +933,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "souriant, accessible", traits: "Ce marqueur penche vers la joie et la chaleur : il sourit facilement et met de bonne humeur.", talent: "Rapprocher, détendre et remonter l’ambiance." },
     de: { label: "lächelnd, nahbar", traits: "Diese Markierung neigt zu Freude und Nähe: Sie lächelt leicht und hebt die Stimmung.", talent: "Nähe schaffen, entspannen und die Stimmung heben." },
     ja: { label: "よく笑い、親しみやすい", traits: "喜びと親しみ寄りの印で、人前でよく笑い、場の空気を明るくします。", talent: "距離を縮め、場をゆるめ、空気を明るくすること。" },
+    ko: { label: "잘 웃고 붙임성이 있음", traits: "기쁨과 친화 쪽으로 기우는 표시라 사람들 앞에서 잘 웃고 분위기를 끌어올려요.", talent: "거리를 좁히고 편안함을 만들고 분위기를 띄우는 일." },
   },
   病符: {
     zh: { label: "状态偏慢、易拖沓", traits: "这一标记偏向拖沓与提不起劲，状态不好时节奏容易慢下来。", talent: "慢下来时按节奏走、把休整排进日程。" },
@@ -850,6 +942,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "rythme lent, vite bloqué", traits: "Ce marqueur penche vers la langueur : quand l’énergie baisse, le rythme ralentit.", talent: "Garder votre rythme quand l’énergie baisse et prévoir du repos." },
     de: { label: "langsamer, leicht stockend", traits: "Diese Markierung neigt zu Trägheit: Bei wenig Energie wird das Tempo leicht langsamer.", talent: "Im eigenen Tempo bleiben, wenn die Energie sinkt, und Ruhe einplanen." },
     ja: { label: "ペースが鈍り、だれやすい", traits: "だるさ寄りの印で、調子が落ちると、どうしてもペースが鈍ります。", talent: "気力が落ちるときは自分のペースを守り、休息を予定に入れること。" },
+    ko: { label: "상태가 느리고 늘어지기 쉬움", traits: "늘어짐과 의욕 부족 쪽으로 기우는 표시라 상태가 좋지 않을 때는 속도가 느려지기 쉬워요.", talent: "느려질 때는 리듬대로 가고 휴식을 일정에 넣는 일." },
   },
   大耗: {
     zh: { label: "投入大、花得猛", traits: "这一标记偏向大额消耗，投起来不惜力，也容易一次花掉不少。", talent: "看住大额支出、把投入分出阶段。" },
@@ -858,6 +951,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "grosses sorties", traits: "Ce marqueur indique de grosses sorties : il investit sans compter et peut dépenser beaucoup d’un coup.", talent: "Surveiller les grosses dépenses et étaler les investissements." },
     de: { label: "große Abflüsse", traits: "Diese Markierung deutet auf große Abflüsse: Sie setzt ohne Zögern ein und gibt leicht viel auf einmal aus.", talent: "Große Ausgaben im Blick behalten und Investitionen aufteilen." },
     ja: { label: "大きく使う", traits: "大きな消耗寄りの印で、惜しまず投入し、一度に多く使うこともあります。", talent: "大きな出費を見張り、投入を段階に分けること。" },
+    ko: { label: "투입이 크고 지출이 거셈", traits: "큰 규모의 소모 쪽으로 기우는 표시라 아끼지 않고 밀어붙이며 한 번에 큰돈이 나가기도 해요.", talent: "큰 지출을 지켜보고 투자를 단계로 나누는 일." },
   },
   伏兵: {
     zh: { label: "少声张、先观察", traits: "这一标记偏向暗中蓄势，不爱声张，习惯先观察再动。", talent: "蓄势、观察、在暗处做准备。" },
@@ -866,6 +960,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "discret, observateur", traits: "Ce marqueur penche vers une montée en puissance discrète : il reste discret et observe avant d’agir.", talent: "Accumuler en silence, observer et préparer sans bruit." },
     de: { label: "still, beobachtend", traits: "Diese Markierung neigt zu verborgenem Sammeln: Sie hält sich zurück und beobachtet erst, bevor es losgeht.", talent: "Im Verborgenen sammeln, beobachten und vorbereiten." },
     ja: { label: "声高にせず、まず観察", traits: "陰で力を蓄える寄りの印で、声高にせず、まず観察してから動きます。", talent: "静かに力を蓄え、観察し、陰で準備すること。" },
+    ko: { label: "드러내지 않고 먼저 지켜봄", traits: "조용히 힘을 모으는 쪽으로 기우는 표시라 티 내지 않고 먼저 지켜본 뒤 움직여요.", talent: "힘을 모으고 관찰하고 남몰래 준비하는 일." },
   },
   官符: {
     zh: { label: "重规矩、讲名分", traits: "这一标记偏向规矩与名分，重程序，也容易在条文上较真。", talent: "立流程、对条文、把该走的程序走全。" },
@@ -874,6 +969,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "procédurier, attentif au statut", traits: "Ce marqueur penche vers les règles et le statut : il tient à la procédure et peut se crisper sur la lettre.", talent: "Poser des procédures, vérifier la lettre et suivre les étapes requises." },
     de: { label: "regelbewusst, statusorientiert", traits: "Diese Markierung neigt zu Regeln und Ansehen: Sie legt Wert auf Verfahren und hängt sich gern an Formalien.", talent: "Verfahren setzen, den Wortlaut prüfen und nötige Schritte abschließen." },
     ja: { label: "規則と名分を重んじる", traits: "規則と名分寄りの印で、手続きを重んじ、条文にこだわりやすいです。", talent: "手順を決め、条文を確認し、必要な段取りを全部踏むこと。" },
+    ko: { label: "규칙과 명분을 중시함", traits: "규칙과 명분 쪽으로 기우는 표시라 절차를 중시하고 조문에 따져 묻기 쉬워요.", talent: "절차를 세우고 조문을 대조하고 밟아야 할 과정을 다 밟는 일." },
   },
 
   // ── 将前十二神（三合帝旺位起）──
@@ -884,6 +980,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "mène et organise", traits: "Ce marqueur penche vers la direction : il se place devant et organise.", talent: "Prendre la tête, répartir les tâches et rassembler ce qui est dispersé." },
     de: { label: "führt, ordnet", traits: "Diese Markierung neigt zu Führung: Sie tritt nach vorn und ordnet Dinge.", talent: "Vorangehen, Aufgaben verteilen und Verstreutes bündeln." },
     ja: { label: "主導し、段取りする", traits: "主導と統率寄りの印で、進んで前に立ち、物事を段取りします。", talent: "先頭に立ち、役割を分け、ばらばらなものをまとめること。" },
+    ko: { label: "주도하고 배치하려 함", traits: "주도와 통솔 쪽으로 기우는 표시라 앞에 나서 일을 배치하는 걸 좋아해요.", talent: "앞장서고 역할을 나누고 흩어진 판을 모으는 일." },
   },
   攀鞍: {
     zh: { label: "会借力、往上走", traits: "这一标记偏向进取与借力，懂得找台阶、跟着更强的人往上走。", talent: "找台阶、跟对人、借势往上。" },
@@ -892,6 +989,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "sait s’appuyer", traits: "Ce marqueur penche vers l’ascension et l’appui : il sait trouver un marchepied et monter avec plus fort que soi.", talent: "Trouver un marchepied, bien s’entourer et monter avec l’élan." },
     de: { label: "nutzt Unterstützung", traits: "Diese Markierung neigt zu Aufstieg und Unterstützung: Sie findet eine Stufe und steigt mit Stärkeren auf.", talent: "Eine Stufe finden, sich gut umgeben und mit dem Schwung aufsteigen." },
     ja: { label: "力を借りて上を目指す", traits: "上昇と援用寄りの印で、足がかりを見つけ、強い人と一緒に上を目指します。", talent: "足がかりを見つけ、良い仲間を選び、勢いで上ること。" },
+    ko: { label: "힘을 빌려 올라감", traits: "진취와 발판 쪽으로 기우는 표시라 계단을 찾아 더 강한 사람을 따라 올라가는 데 능해요.", talent: "발판을 찾고 사람을 잘 따라가고 기세를 빌려 올라가는 일." },
   },
   岁驿: {
     zh: { label: "待不住、常在路上", traits: "这一标记偏向走动与奔波，待不住，常在换环境或赶路。", talent: "跑动、换环境、把行程安排顺。" },
@@ -900,6 +998,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "agité, toujours en route", traits: "Ce marqueur penche vers le mouvement : il ne tient pas en place et change souvent de cadre ou voyage.", talent: "Voyager, changer de cadre et organiser les trajets." },
     de: { label: "unruhig, ständig unterwegs", traits: "Diese Markierung neigt zu Bewegung: Sie hält es nicht an einem Ort aus und wechselt oft Umgebung oder ist unterwegs.", talent: "Reisen, Umgebung wechseln und Wege gut planen." },
     ja: { label: "じっとせず、移動が多い", traits: "移動と奔走寄りの印で、じっとしておれず、環境を変えたり移動したりします。", talent: "動き回り、環境を変え、行程を整えること。" },
+    ko: { label: "가만히 있지 못하고 늘 이동함", traits: "이동과 분주함 쪽으로 기우는 표시라 한곳에 머물지 못하고 환경을 바꾸거나 길을 오가요.", talent: "돌아다니고 환경을 바꾸고 일정을 매끄럽게 짜는 일." },
   },
   息神: {
     zh: { label: "话少、按自己节奏", traits: "这一标记偏向收束与安静，话不多，喜欢按自己的节奏来。", talent: "静下来、收束、给自己留独处时间。" },
@@ -908,6 +1007,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "discret, à son rythme", traits: "Ce marqueur penche vers le calme et le repli : il parle peu et suit son propre rythme.", talent: "Se poser, se replier et garder du temps seul." },
     de: { label: "wortkarg, eigenes Tempo", traits: "Diese Markierung neigt zu Ruhe und Rückzug: Sie sagt wenig und folgt dem eigenen Tempo.", talent: "Zur Ruhe kommen, sich sammeln und Zeit allein einplanen." },
     ja: { label: "口数が少なく、自分のペース", traits: "収束と静けさ寄りの印で、口数が少なく、自分のペースを守ります。", talent: "静まり、内に収め、一人の時間を確保すること。" },
+    ko: { label: "말수가 적고 자기 리듬대로", traits: "수렴과 고요 쪽으로 기우는 표시라 말이 많지 않고 자기 리듬대로 하는 걸 좋아해요.", talent: "가라앉고 정돈하고 혼자만의 시간을 남겨 두는 일." },
   },
   华盖: {
     zh: { label: "爱独处、有才艺", traits: "这一标记偏向独处与才艺，有自己的精神角落，不太爱凑热闹。", talent: "钻研手艺、独立创作、守住自己的角落。" },
@@ -916,6 +1016,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "solitaire, artisan", traits: "Ce marqueur penche vers la solitude et le métier : il garde un coin intérieur et n’aime guère les foules.", talent: "Approfondir un métier, créer seul et protéger son coin." },
     de: { label: "eigenbrötlerisch, künstlerisch", traits: "Diese Markierung neigt zu Einsamkeit und Können: Sie hat eine eigene innere Ecke und mag keine Menschenmengen.", talent: "Ein Handwerk vertiefen, allein schaffen und die eigene Ecke hüten." },
     ja: { label: "独処を好み、才芸がある", traits: "孤独と才芸寄りの印で、自分の精神的な一角を持ち、賑やかさを好みません。", talent: "技を深め、一人で作り、自分の一角を守ること。" },
+    ko: { label: "혼자 있기를 좋아하고 재주가 있음", traits: "혼자 있기와 재주 쪽으로 기우는 표시라 자기만의 정신적 공간이 있고 번잡한 자리를 좋아하지 않아요.", talent: "기술을 파고들고 혼자 창작하고 자기 자리를 지키는 일." },
   },
   劫煞: {
     zh: { label: "变化多、计划易改", traits: "这一标记偏向突发与变数，常被推着改变原计划。", talent: "应变、改方案、在变数里找新路。" },
@@ -924,6 +1025,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "virages soudains", traits: "Ce marqueur penche vers les tours soudains : il est souvent poussé à changer de plan.", talent: "S’adapter, réviser les plans et trouver une autre voie dans le changement." },
     de: { label: "plötzliche Wendungen", traits: "Diese Markierung neigt zu plötzlichen Wendungen: Sie wird oft gedrängt, Pläne zu ändern.", talent: "Sich anpassen, Pläne ändern und im Wandel einen neuen Weg finden." },
     ja: { label: "変化が多く、予定が変わりやすい", traits: "急変と波乱寄りの印で、予定を変えざるを得ないことが多いです。", talent: "臨機応変に対応し、案を練り直し、変化の中に新しい道を探すこと。" },
+    ko: { label: "변화가 많고 계획이 바뀌기 쉬움", traits: "돌발과 변수 쪽으로 기우는 표시라 원래 계획을 바꾸도록 밀려나기 쉬워요.", talent: "임기응변하고 방안을 바꾸고 변수 속에서 새 길을 찾는 일." },
   },
   灾煞: {
     zh: { label: "冲劲足、过程有反复", traits: "这一标记偏向波折与冲劲，做事猛，但过程容易有反复。", talent: "硬推一段、也懂得在反复里调整。" },
@@ -932,6 +1034,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "élan et répétitions", traits: "Ce marqueur penche vers les revers et l’élan : il agit avec force, mais le processus a tendance à se répéter.", talent: "Pousser fort un moment et ajuster quand cela se répète." },
     de: { label: "energisch, mit Wiederholungen", traits: "Diese Markierung neigt zu Rückschlägen und Antrieb: Sie handelt energisch, aber der Ablauf wiederholt sich leicht.", talent: "Eine Zeit lang hart vorangehen und bei Wiederholungen nachjustieren." },
     ja: { label: "勢いはあるが、過程が繰り返す", traits: "波乱と突進寄りの印で、勢いはありますが、過程が繰り返しになりやすいです。", talent: "一気に押し進め、繰り返しの中でも調整すること。" },
+    ko: { label: "추진력은 세지만 과정이 되풀이됨", traits: "우여곡절과 추진력 쪽으로 기우는 표시라 일을 세게 밀지만 과정에 되풀이가 생기기 쉬워요.", talent: "한 고비를 세게 밀고 되풀이 속에서 조정하는 일." },
   },
   天煞: {
     zh: { label: "孤高、原则硬", traits: "这一标记偏向孤高与刚硬，原则性强，不太肯低头。", talent: "守原则、扛压力、不轻易妥协。" },
@@ -940,6 +1043,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "hautain, de principes", traits: "Ce marqueur penche vers la hauteur et la rigidité : principes forts, peu enclin à plier.", talent: "Tenir ses principes, supporter la pression et ne pas plier facilement." },
     de: { label: "distanziert, prinzipienstark", traits: "Diese Markierung neigt zu Distanz und Härte: starke Prinzipien, wenig bereit, sich zu beugen.", talent: "Prinzipien halten, Druck aushalten und nicht leicht nachgeben." },
     ja: { label: "孤高で、信念が硬い", traits: "孤高と硬さ寄りの印で、信念が強く、簡単には頭を下げません。", talent: "原則を守り、圧力に耐え、簡単に妥協しないこと。" },
+    ko: { label: "고고하고 원칙이 단단함", traits: "고고함과 강직함 쪽으로 기우는 표시라 원칙이 강해 쉽게 고개 숙이지 않아요.", talent: "원칙을 지키고 압박을 견디고 쉽게 타협하지 않는 일." },
   },
   指背: {
     zh: { label: "在意议论、易惹口舌", traits: "这一标记偏向背后议论，容易在意别人怎么说，也要留意口舌。", talent: "留意言辞、把话说到位、少留话柄。" },
@@ -948,6 +1052,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "sensible aux rumeurs", traits: "Ce marqueur penche vers les rumeurs : sensible à ce que disent les autres, et mieux vaut surveiller ses mots.", talent: "Surveiller ses mots, bien formuler et laisser moins de prise." },
     de: { label: "empfindlich für Gerede", traits: "Diese Markierung neigt zu Gerede: Sie ist empfindlich dafür, was andere sagen – und besser auf die eigenen Worte achten.", talent: "Worte bedenken, klar sagen und weniger Angriffsfläche lassen." },
     ja: { label: "陰口を気にしやすい", traits: "陰口寄りの印で、人がどう言うかを気にしやすく、言葉にも注意が必要です。", talent: "言葉に気を配り、きちんと伝え、揚げ足を取られる隙を減らすこと。" },
+    ko: { label: "남의 말을 신경 쓰고 구설에 오르기 쉬움", traits: "뒤에서 오가는 말 쪽으로 기우는 표시라 남이 뭐라 하는지 신경 쓰이고 구설도 조심해야 해요.", talent: "말을 살피고 핵심을 짚어 말하고 트집 잡힐 여지를 줄이는 일." },
   },
   咸池: {
     zh: { label: "重感觉、带吸引力", traits: "这一标记偏向情感与吸引力，重感觉，人缘里带点暧昧。", talent: "营造气氛、经营亲密、把握分寸。" },
@@ -956,6 +1061,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "sensible à l’alchimie", traits: "Ce marqueur penche vers le ressenti et l’attraction : il suit l’alchimie, avec une pointe d’ambiguïté dans les relations.", talent: "Créer une ambiance, cultiver la proximité et garder les limites." },
     de: { label: "gefühlsbetont, anziehend", traits: "Diese Markierung neigt zu Gefühl und Anziehung: Sie folgt der Chemie, mit einem Hauch von Mehrdeutigkeit in Beziehungen.", talent: "Stimmung schaffen, Nähe aufbauen und Grenzen wahren." },
     ja: { label: "感覚を重んじ、引力がある", traits: "感情と引力寄りの印で、相性を重んじ、人間関係に少し曖昧さが漂います。", talent: "雰囲気をつくり、親密さを育て、距離感を保つこと。" },
+    ko: { label: "느낌을 중시하고 끌림이 있음", traits: "감정과 끌림 쪽으로 기우는 표시라 느낌을 중시하고 인연에 은근한 기운이 섞여 있어요.", talent: "분위기를 만들고 친밀감을 가꾸고 정도를 지키는 일." },
   },
   月煞: {
     zh: { label: "心思细、易被牵动", traits: "这一标记偏向情绪与家事，心思细，容易被身边人和事牵动。", talent: "体察情绪、照顾家事、把细节顾到。" },
@@ -964,6 +1070,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "attentif et sensible", traits: "Ce marqueur penche vers l’humeur et les affaires familiales : attentif, facilement touché par ce qui l’entoure.", talent: "Lire l’humeur, gérer les affaires familiales et soigner les détails." },
     de: { label: "aufmerksam, leicht bewegt", traits: "Diese Markierung neigt zu Stimmung und Familienangelegenheiten: aufmerksam und leicht von Nahem bewegt.", talent: "Stimmungen lesen, Familienangelegenheiten regeln und Details beachten." },
     ja: { label: "細やかで、揺れやすい", traits: "感情と家庭事情寄りの印で、細やかで、身近な人や出来事に揺れやすいです。", talent: "気持ちを察し、家のことを整え、細部まで気を配ること。" },
+    ko: { label: "마음이 섬세하고 쉽게 흔들림", traits: "감정과 집안일 쪽으로 기우는 표시라 마음이 섬세해 주변 사람과 일에 쉽게 흔들려요.", talent: "감정을 헤아리고 집안일을 돌보고 세세한 부분까지 챙기는 일." },
   },
   亡神: {
     zh: { label: "想得深、易丢三落四", traits: "这一标记偏向心思深沉与易失，想得多，也容易丢三落四。", talent: "深想、复盘、也提醒自己别遗漏。" },
@@ -972,6 +1079,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "réfléchi, distrait", traits: "Ce marqueur penche vers la profondeur d’esprit et la distraction : il pense beaucoup et égare facilement.", talent: "Penser en profondeur, revoir et vous rappeler de ne rien oublier." },
     de: { label: "tiefdenkend, zerstreut", traits: "Diese Markierung neigt zu tiefem Denken und Verlieren: Sie denkt viel und verlegt leicht Dinge.", talent: "Tief nachdenken, überprüfen und dich erinnern, nichts zu übersehen." },
     ja: { label: "深く考え、忘れ物が多い", traits: "思索の深さと失念寄りの印で、考え込む一方、物をなくしやすいです。", talent: "深く考え、振り返り、抜けがないよう自分に言い聞かせること。" },
+    ko: { label: "생각이 깊고 자주 잊어버림", traits: "깊은 생각과 잃어버림 쪽으로 기우는 표시라 생각이 많고 물건을 자주 두고 두는 편이에요.", talent: "깊이 생각하고 돌아보며 빠뜨리지 않도록 스스로를 챙기는 일." },
   },
 
   // ── 岁前十二神（岁建起顺行）──
@@ -982,6 +1090,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "donne le ton", traits: "Ce marqueur est comme l’ancre de l’année : il donne le ton et préfère les choses clairement nommées.", talent: "Fixer la direction, bien nommer et établir la ligne principale de l’année." },
     de: { label: "gibt den Ton an", traits: "Diese Markierung ist wie der Anker des Jahres: Sie gibt den Ton an und mag klar benannte Dinge.", talent: "Richtung setzen, Dinge klar benennen und die Hauptlinie des Jahres festlegen." },
     ja: { label: "調子を定め、名分を重んじる", traits: "一年の主軸となる印で、調子を定め、筋の通った名分を重んじます。", talent: "方向を定め、名分を正し、一年の主軸を立てること。" },
+    ko: { label: "기조를 잡고 명분을 따짐", traits: "한 해의 주된 자리 같은 표시라 기조를 세우는 데 무게가 있고 일은 명분에 맞게 하려 해요.", talent: "방향을 정하고 명분을 세우고 한 해의 중심 줄기를 잡는 일." },
   },
   晦气: {
     zh: { label: "易闷、易受阻", traits: "这一标记偏向闷与阻滞，心情容易受天气和环境拖累。", talent: "换个环境、调整心情、别硬扛低潮。" },
@@ -990,6 +1099,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "morose, bloqué", traits: "Ce marqueur penche vers la morosité et le blocage : l’humeur se laisse tirer par le temps et le cadre.", talent: "Changer de cadre, ajuster l’humeur et ne pas forcer dans un creux." },
     de: { label: "trüb, blockiert", traits: "Diese Markierung neigt zu Trübsinn und Blockade: Die Stimmung wird leicht von Wetter und Umgebung heruntergezogen.", talent: "Die Umgebung wechseln, die Stimmung anpassen und im Tief nicht erzwingen." },
     ja: { label: "沈みやすく、滞りやすい", traits: "沈みと停滞寄りの印で、天気や環境に気分を引っ張られやすいです。", talent: "環境を変え、気分を整え、低調なときは無理をしないこと。" },
+    ko: { label: "답답해지고 막히기 쉬움", traits: "답답함과 정체 쪽으로 기우는 표시라 기분이 날씨와 환경에 끌려가기 쉬워요.", talent: "환경을 바꾸고 기분을 조정하고 저점을 억지로 버티지 않는 일." },
   },
   丧门: {
     zh: { label: "易低落、重离别", traits: "这一标记偏向低落与送别，重感情，容易被离别牵动。", talent: "珍惜相聚、好好道别、给情绪留空间。" },
@@ -998,6 +1108,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "vague à l’âme, adieux", traits: "Ce marqueur penche vers le vague à l’âme et les adieux : émotif et facilement touché par les séparations.", talent: "Tenir aux rencontres, bien se séparer et laisser de la place aux émotions." },
     de: { label: "gedrückt, Abschiede", traits: "Diese Markierung neigt zu Niedergeschlagenheit und Abschied: gefühlsbetont und leicht von Trennungen bewegt.", talent: "Zusammenkünfte schätzen, sich gut verabschieden und Gefühlen Raum geben." },
     ja: { label: "落ち込みやすく、別れを重んじる", traits: "落ち込みと別れ寄りの印で、情に厚く、別れに揺れやすいです。", talent: "集いを大切にし、きちんと別れ、感情に余白を残すこと。" },
+    ko: { label: "가라앉기 쉽고 이별을 무겁게 여김", traits: "가라앉음과 이별 쪽으로 기우는 표시라 정이 많아 이별에 마음이 흔들리기 쉬워요.", talent: "만남을 소중히 하고 잘 작별하고 감정에 공간을 두는 일." },
   },
   贯索: {
     zh: { label: "事情易缠、需耐心", traits: "这一标记偏向牵连与缠绕，事情容易一件套一件，需要耐心理线。", talent: "理线、拆事、一件一件解开。" },
@@ -1006,6 +1117,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "s’enchevêtre", traits: "Ce marqueur penche vers l’enchevêtrement : les affaires s’enchaînent et demandent de la patience à démêler.", talent: "Démêler, décomposer et résoudre fil par fil." },
     de: { label: "verstrickt sich", traits: "Diese Markierung neigt zu Verstrickung: Dinge hängen sich aneinander und brauchen Geduld zum Entwirren.", talent: "Entwirren, aufteilen und Faden für Faden lösen." },
     ja: { label: "絡まりやすく、根気が要る", traits: "絡まり寄りの印で、物事が次々つながり、ほどくには根気が要ります。", talent: "糸をほどき、物事を分け、一つずつ解くこと。" },
+    ko: { label: "일이 얽히기 쉬워 인내가 필요함", traits: "얽힘과 연결 쪽으로 기우는 표시라 일이 하나가 다른 하나를 부르기 쉬워요. 인내심을 갖고 풀어야 해요.", talent: "얽힌 실을 풀고 일을 나누고 하나씩 해결하는 일." },
   },
   岁破: {
     zh: { label: "敢破旧、易顶牛", traits: "这一标记偏向破局与冲撞，敢破旧，也容易与人顶牛。", talent: "打破旧局、也把冲突谈成方案。" },
@@ -1014,6 +1126,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "rompt l’ancien", traits: "Ce marqueur penche vers la rupture et le choc : il ose briser l’ancien, mais se heurte facilement.", talent: "Briser les anciens schémas et transformer le choc en proposition." },
     de: { label: "bricht Altes", traits: "Diese Markierung neigt zu Aufbruch und Reibung: Sie traut sich, Altes zu brechen, stößt aber leicht an.", talent: "Alte Muster brechen und Konflikte in Vorschläge verwandeln." },
     ja: { label: "古いものを壊し、ぶつかりやすい", traits: "破局と衝突寄りの印で、古いものを壊す勇気がある一方、ぶつかりやすいです。", talent: "旧弊を破り、衝突を案に変えること。" },
+    ko: { label: "옛것을 깨고 부딪히기 쉬움", traits: "판을 깨는 쪽과 충돌 쪽으로 기우는 표시라 낡은 것을 깨는 대신 사람과 부딪히기도 해요.", talent: "낡은 판을 깨고 갈등을 방안으로 정리하는 일." },
   },
   龙德: {
     zh: { label: "有转圜、常遇台阶", traits: "这一标记偏向贵气与转圜，关键处常有人递台阶。", talent: "找贵人、留余地、在关键处接住机会。" },
@@ -1022,6 +1135,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "trouve une issue", traits: "Ce marqueur penche vers la grâce et les tournants : quelqu’un offre souvent une issue au moment clé.", talent: "Trouver de l’appui, laisser une marge et saisir l’ouverture au bon moment." },
     de: { label: "findet einen Ausweg", traits: "Diese Markierung neigt zu Gunst und Wendung: Im entscheidenden Moment bietet oft jemand eine Stufe an.", talent: "Unterstützung finden, Raum lassen und im richtigen Moment die Öffnung nutzen." },
     ja: { label: "転機があり、逃げ道がある", traits: "貴と転機寄りの印で、肝心なところで人が逃げ道を用意してくれます。", talent: "支えを見つけ、余白を残し、肝心なところで好機をつかむこと。" },
+    ko: { label: "돌아갈 여지가 있고 발판을 만남", traits: "귀한 기운과 전환 쪽으로 기우는 표시라 요긴한 순간에 누군가 발판을 내밀어 줘요.", talent: "귀인을 찾고 여유를 남기고 결정적인 곳에서 기회를 받아 잡는 일." },
   },
   白虎: {
     zh: { label: "脾气直、遇不公易硬碰", traits: "这一标记偏向强硬与冲突，脾气直，遇到不公容易硬碰。", talent: "据理力争、也懂得把火气转成行动。" },
@@ -1030,6 +1144,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "direct, prompt au conflit", traits: "Ce marqueur penche vers la dureté et le conflit : tempérament direct, prompt à s’opposer à l’injustice.", talent: "Défendre le juste et transformer la colère en action." },
     de: { label: "direkt, konfrontativ", traits: "Diese Markierung neigt zu Härte und Konflikt: direktes Temperament, schnell gegen Ungerechtigkeit.", talent: "Für Fairness einstehen und Wut in Handlung umsetzen." },
     ja: { label: "気性が直く、不公平に立ち向かう", traits: "強硬と衝突寄りの印で、気性が直線的で、不公平にはすぐ立ち向かいます。", talent: "筋を通し、怒りを行動に変えること。" },
+    ko: { label: "성격이 곧아 불공평에 부딪힘", traits: "강경함과 충돌 쪽으로 기우는 표시라 성격이 곧아 불공평한 일에 정면으로 맞서기 쉬워요.", talent: "따져서 이기고 화를 행동으로 바꾸는 일." },
   },
   天德: {
     zh: { label: "宽厚、易被体谅", traits: "这一标记偏向宽厚与化解，待人留余地，也容易被人体谅。", talent: "待人留余地、化解矛盾、把话说软。" },
@@ -1038,6 +1153,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "généreux, conciliant", traits: "Ce marqueur penche vers la générosité et l’apaisement : il laisse de la place et est souvent compris.", talent: "Laisser de la place, désamorcer les frictions et adoucir les mots." },
     de: { label: "großzügig, versöhnlich", traits: "Diese Markierung neigt zu Großzügigkeit und Ausgleich: Sie lässt Raum und wird oft nachsichtig behandelt.", talent: "Raum lassen, Reibung entschärfen und Worte sanfter wählen." },
     ja: { label: "寛厚で、理解されやすい", traits: "寛厚と化解寄りの印で、人に余地を残し、周りからも理解されやすいです。", talent: "人に余地を残し、摩擦をほどき、言葉を柔らかくすること。" },
+    ko: { label: "너그럽고 이해받기 쉬움", traits: "너그러움과 풀어냄 쪽으로 기우는 표시라 남에게 여유를 주고 이해받기도 쉬워요.", talent: "여유를 두고 갈등을 풀고 말을 부드럽게 하는 일." },
   },
   吊客: {
     zh: { label: "重人情、常为他人跑", traits: "这一标记偏向探望与牵挂，重人情，常为别人的事跑动。", talent: "探望、牵挂、把人情的线维系住。" },
@@ -1046,6 +1162,7 @@ const SHIER_SHEN_PLAIN: Record<string, ShierShenPlain> = {
     fr: { label: "attentionné, se déplace pour autrui", traits: "Ce marqueur penche vers les visites et le souci des autres : il tient aux liens et se déplace souvent pour autrui.", talent: "Rendre visite, garder les autres en tête et entretenir les liens." },
     de: { label: "anteilnehmend, für andere unterwegs", traits: "Diese Markierung neigt zu Besuchen und Anteilnahme: Sie schätzt Bindungen und ist oft für andere unterwegs.", talent: "Besuchen, andere im Blick behalten und Verbindungen pflegen." },
     ja: { label: "人情を重んじ、人のために動く", traits: "見舞いと気遣い寄りの印で、人情を重んじ、人のために動き回ります。", talent: "見舞い、気にかけ、人と人との縁をつなぐこと。" },
+    ko: { label: "인정을 중시하고 남 일에 자주 나섬", traits: "문병과 걱정 쪽으로 기우는 표시라 인정을 중시하고 남의 일로 자주 뛰어다녀요.", talent: "문병하고 마음을 쓰고 인정의 끈을 이어 가는 일." },
   },
 };
 
@@ -1067,6 +1184,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers les ressources et le gain concret : bon pour mettre à profit ce que vous avez déjà.",
     de: "eine Markierung in Richtung Ressourcen und praktischem Gewinn: gut geeignet, Vorhandenes nutzbar zu machen.",
     ja: "資源と実利寄りの印。すでにあるものを活かして使うのに向いています。",
+    ko: "자원과 실속 쪽으로 기우는 표시예요. 이미 가진 것을 활용해 실제로 쓰기 좋아요.",
   },
   流权: {
     zh: "偏向掌控与话语权的标记，容易想拍板，也容易把事揽到自己身上。",
@@ -1075,6 +1193,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers le contrôle et la parole : facile de vouloir trancher, et facile d’en prendre trop sur soi.",
     de: "eine Markierung in Richtung Kontrolle und Mitsprache: leicht, entscheiden zu wollen, und leicht, zu viel auf sich zu nehmen.",
     ja: "主導権と発言力寄りの印。自分で決めたくなりやすく、抱え込みやすいです。",
+    ko: "주도권과 발언권 쪽으로 기우는 표시예요. 결정하고 싶어지고 일을 자기 쪽으로 끌어오기 쉬워요.",
   },
   流科: {
     zh: "偏向名声、文书与被认可的标记，适合把成果摆到台面上。",
@@ -1083,6 +1202,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers la réputation, les documents et la reconnaissance : bon pour exposer des résultats.",
     de: "eine Markierung in Richtung Ansehen, Schriftstücke und Anerkennung: gut geeignet, Ergebnisse sichtbar zu machen.",
     ja: "名声・文書・評価寄りの印。成果を表に出すのに向いています。",
+    ko: "명성과 문서, 인정 쪽으로 기우는 표시예요. 성과를 드러내 놓기 좋아요.",
   },
   流忌: {
     zh: "偏向执念与卡点的标记，容易在一件事上反复用力，宜给自己留退路。",
@@ -1091,6 +1211,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers la fixation et les points bloqués : facile de s’acharner sur une chose, alors gardez-vous une porte de sortie.",
     de: "eine Markierung in Richtung Fixierung und Hängepunkte: leicht, an einer Sache festzuhalten – lass dir einen Ausweg.",
     ja: "執着と引っかかり寄りの印。一つのことに力を注ぎ続けやすいので、逃げ道を残しておくと楽です。",
+    ko: "집착과 막힘 쪽으로 기우는 표시예요. 한 가지 일에 힘을 되풀이해 쏟기 쉬우니 물러설 길을 남겨 두는 게 좋아요.",
   },
   流羊: {
     zh: "偏向冲劲与摩擦的标记，行动快，也容易与人硬碰，宜把力气用在正事上。",
@@ -1099,6 +1220,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers l’élan et la friction : vite en action, facile à heurter ; visez la vraie tâche.",
     de: "eine Markierung in Richtung Antrieb und Reibung: schnell im Handeln, leicht im Konflikt – richte die Kraft aufs Wesentliche.",
     ja: "突進と摩擦寄りの印。動きは速くぶつかりやすいので、力を本題に向けるとよいです。",
+    ko: "추진력과 마찰 쪽으로 기우는 표시예요. 행동이 빠른 대신 부딪히기 쉬우니 힘을 요긴한 곳에 쓰는 게 좋아요.",
   },
   流陀: {
     zh: "偏向拖延与绕圈的标记，事情容易拉长，耐心比速度更管用。",
@@ -1107,6 +1229,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers le retard et les détours : les choses s’étirent, et la patience vaut mieux que la vitesse.",
     de: "eine Markierung in Richtung Verzögerung und Kreisen: Dinge ziehen sich, und Geduld hilft mehr als Tempo.",
     ja: "遅れと堂々巡り寄りの印。物事が長引きやすく、速さより根気が効きます。",
+    ko: "미룸과 맴돌기 쪽으로 기우는 표시예요. 일이 길어지기 쉬우니 속도보다 인내가 더 쓸모 있어요.",
   },
   流火: {
     zh: "偏向急性与爆发的标记，起得快也退得快，宜先缓一拍再动手。",
@@ -1115,6 +1238,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers l’embrasement : vite parti, vite retombé ; marquez une pause avant d’agir.",
     de: "eine Markierung in Richtung plötzlicher Hitze: schnell entfacht, schnell verflogen – kurz innehalten, bevor du handelst.",
     ja: "急な熱発寄りの印。始まりも冷めも早いので、一拍置いてから動くとよいです。",
+    ko: "급함과 폭발 쪽으로 기우는 표시예요. 오르고 식는 게 빠르니 한 박자 쉬었다 움직이는 게 좋아요.",
   },
   流铃: {
     zh: "偏向闷压与积攒的标记，表面平静、内里绷得紧，宜找出口释放。",
@@ -1123,6 +1247,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers la pression retenue : calme dehors, tendu dedans ; trouvez une soupape.",
     de: "eine Markierung in Richtung aufgestautem Druck: außen ruhig, innen angespannt – such dir ein Ventil.",
     ja: "内にこもる圧寄りの印。外は平静でも内側は張りつめやすいので、発散口を用意するとよいです。",
+    ko: "눌림과 쌓임 쪽으로 기우는 표시예요. 겉은 잔잔한데 속은 팽팽하니 풀어낼 출구를 찾는 게 좋아요.",
   },
   流空: {
     zh: "偏向落空与转向的标记，计划容易变，宜留备选、别把话说满。",
@@ -1131,6 +1256,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers des plans qui se desserrent : gardez des alternatives et ne promettez pas plus que de raison.",
     de: "eine Markierung in Richtung lockerer Pläne: halte Alternativen bereit und versprich nicht mehr, als du halten kannst.",
     ja: "計画がほどけやすい印。代替案を残し、言い切らないほうが安全です。",
+    ko: "허무와 방향 전환 쪽으로 기우는 표시예요. 계획이 바뀌기 쉬우니 대안을 남기고 말을 확정 짓지 않는 게 좋아요.",
   },
   流劫: {
     zh: "偏向得失起伏的标记，容易破旧立新，也容易推倒重来，宜先算底线。",
@@ -1139,6 +1265,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers les variations de gain et de perte : facile de casser l’ancien et de repartir ; vérifiez d’abord votre limite.",
     de: "eine Markierung in Richtung Schwankungen bei Gewinn und Verlust: leicht, Altes zu brechen und neu zu starten – prüfe zuerst deine Untergrenze.",
     ja: "損得の振れ幅寄りの印。古いものを壊してやり直しやすいので、まず下限を確認するとよいです。",
+    ko: "득실의 기복 쪽으로 기우는 표시예요. 깨고 새로 세우기 쉬우니 먼저 밑선을 계산하는 게 좋아요.",
   },
   流马: {
     zh: "偏向走动与奔波的标记，换环境、跑动的节奏变多，宜把行程留松。",
@@ -1147,6 +1274,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers le mouvement : plus de changements de cadre et de déplacements ; gardez un emploi du temps souple.",
     de: "eine Markierung in Richtung Bewegung: mehr Ortswechsel und Unterwegssein – halte den Zeitplan locker.",
     ja: "移動寄りの印。環境の変化や走り回る用事が増えやすいので、予定に余白を残すとよいです。",
+    ko: "이동과 분주함 쪽으로 기우는 표시예요. 환경을 바꾸고 뛰는 일이 늘어나니 일정에 여유를 두는 게 좋아요.",
   },
   流鸾: {
     zh: "偏向感情与缘分的标记，容易被人注意到你的在意，宜把分寸拿稳。",
@@ -1155,6 +1283,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers le romantisme et les liens : on voit plus facilement à qui vous tenez ; gardez la mesure.",
     de: "eine Markierung in Richtung Romantik und Bindung: man erkennt leichter, an wem dir liegt – wahre das Maß.",
     ja: "恋愛と縁寄りの印。大切にしている人が伝わりやすいので、程よい距離感を保つとよいです。",
+    ko: "감정과 인연 쪽으로 기우는 표시예요. 마음을 쓰는 대상이 눈에 띄기 쉬우니 정도를 잘 잡는 게 좋아요.",
   },
   流喜: {
     zh: "偏向喜气与人情的标记，聚会和庆祝的场合变多，宜享受也别透支。",
@@ -1163,6 +1292,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers la joie et les occasions sociales : plus de retrouvailles et de fêtes ; profitez sans vous épuiser.",
     de: "eine Markierung in Richtung Freude und Anlässe: mehr Treffen und Feste – genieße, ohne dich zu verausgaben.",
     ja: "喜びと集まり寄りの印。集まりや祝いの場が増えやすいので、楽しみつつ使い切らないように。",
+    ko: "기쁨과 인정 쪽으로 기우는 표시예요. 모임과 축하 자리가 늘어나니 즐기되 무리하지 않는 게 좋아요.",
   },
   流魁: {
     zh: "偏向有人搭把手、被注意到的标记，容易发现愿意帮你的人，宜主动开口。",
@@ -1171,6 +1301,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers l’appui et la reconnaissance : bon pour repérer qui souhaite vous soutenir, alors faites le premier pas.",
     de: "eine Markierung in Richtung Unterstützung und Beachtung: gut darin, Menschen zu erkennen, die dich stützen wollen – sprich sie zuerst an.",
     ja: "援助と注目寄りの印。支えてくれそうな人に気づきやすいので、自分から声をかけるとよいです。",
+    ko: "누가 손을 보태 주고 눈에 띄는 쪽으로 기우는 표시예요. 도와줄 사람을 알아채기 쉬우니 먼저 말을 꺼내는 게 좋아요.",
   },
   流钺: {
     zh: "偏向被引荐与获得支持的标记，机会常从人际里来，宜把关系维护在日常。",
@@ -1179,6 +1310,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers les présentations et le soutien : les occasions viennent souvent des gens, alors entretenez vos liens au quotidien.",
     de: "eine Markierung in Richtung Empfehlung und Rückhalt: Gelegenheiten kommen oft über Menschen – pflege die Beziehungen im Alltag.",
     ja: "紹介と後押し寄りの印。機会は人づてに来やすいので、日ごろから関係を手入れするとよいです。",
+    ko: "소개와 지원을 받는 쪽으로 기우는 표시예요. 기회가 인연에서 오기 쉬우니 평소에 관계를 챙기는 게 좋아요.",
   },
   流昌: {
     zh: "偏向考试、文书与表达的标记，适合把想法写下来、把材料理清楚。",
@@ -1187,6 +1319,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers les examens, les documents et l’expression : bon pour coucher les idées et ordonner les supports.",
     de: "eine Markierung in Richtung Prüfungen, Schriftstücke und Ausdruck: gut geeignet, Ideen aufzuschreiben und Unterlagen zu ordnen.",
     ja: "試験・文書・表現寄りの印。考えを書き留め、資料を整理するのに向いています。",
+    ko: "시험과 문서, 표현 쪽으로 기우는 표시예요. 생각을 글로 남기고 자료를 정리하기 좋아요.",
   },
   流曲: {
     zh: "偏向才艺、口才与灵感的标记，适合用作品或表达打开局面。",
@@ -1195,6 +1328,7 @@ const LIU_STARS: Record<string, Record<Lang, string>> = {
     fr: "un marqueur orienté vers le métier, la parole et l’inspiration : bon pour ouvrir des portes par l’œuvre ou la parole.",
     de: "eine Markierung in Richtung Können, Rede und Inspiration: gut geeignet, mit Werk oder Wort Türen zu öffnen.",
     ja: "才芸・話術・ひらめき寄りの印。作品や言葉で局面を開くのに向いています。",
+    ko: "재주와 말솜씨, 영감 쪽으로 기우는 표시예요. 작품이나 표현으로 판을 여는 데 좋아요.",
   },
 };
 
@@ -1234,6 +1368,11 @@ export const NO_MAJOR: Record<Lang, StarPlainEntry> = {
     label: "一つのレッテルで括れない",
     traits: "この宮には主星がありません。伝統的には、それだけ可塑性が高いと見なします——一つの決めつけに縛られることなく、接したものから自らを形作っていくタイプです。",
     talent: "さまざまな環境に適応し、自分を一つの役割に限定しないこと。",
+  },
+  ko: {
+    label: "하나의 이름표로 정의되지 않음",
+    traits: "이 궁에는 주성이 없어요. 전통적으로는 이런 경우 응용력이 더 크다고 봐요. 하나의 말로 규정되기보다 무엇을 접하느냐에 따라 자라나는 편이에요.",
+    talent: "다양한 환경에 적응하고 자신을 한 가지 역할에 가두지 않는 일.",
   },
 };
 
@@ -1299,6 +1438,15 @@ const PATTERN_TEMPLATES: Record<Lang, PatternTemplates> = {
     high1Caut: " 同時にいくつかの注意点も伴うので、良い面だけを見ないようにしましょう。",
     caut2: "伝統的にいくつか気をつけるべき箇所が指摘されますが、それはそれらの面で摩擦が生じやすいということで、あなたの価値を否定するものではありません。",
     plain: "全体の組み合わせはごく普通で、特に目立つ長所もなければ、明らかな短所もない——穏やかで安定したタイプです。",
+  },
+  ko: {
+    none: "이 명반에는 특별히 도드라지는 고정 조합이 없어 비교적 균형 잡혀 있고 자기 속도로 가는 유형이에요.",
+    high2: "좋은 조합이 몇 가지 겹쳐 있어 전통적으로는 이 명반의 바탕이 탄탄하고 도움도 많다고 봐요.",
+    high2Caut: " 동시에 살펴야 할 점도 있어 장점과 걱정이 함께 있어요.",
+    high1: "인정받는 조합이 하나 들어 있어 이 명반이 어떤 면에서 자기 장점을 지니고 있음을 보여 줘요.",
+    high1Caut: " 함께 몇 가지 유의할 점도 있으니 좋은 면만 보지는 마세요.",
+    caut2: "전통적으로 살펴볼 지점이 몇 곳 표시되는데, 그런 면에서 마찰이 생기기 쉽다는 뜻이지 당신의 가치를 판정하는 건 아니에요.",
+    plain: "전체 조합은 무난해서 특별히 도드라지지도, 뚜렷한 약점이 있지도 않아요. 잔잔하고 안정된 유형이에요.",
   },
 };
 

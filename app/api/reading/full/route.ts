@@ -20,7 +20,7 @@ export const runtime = 'nodejs';
 /** 防滥用：完整报告更重，正式模式限流更严。 */
 const RATE_WINDOW_MS = 60_000;
 
-/** 未指定档案名称时完整报告的默认标签（六语言）。 */
+/** 未指定档案名称时完整报告的默认标签（七语言）。 */
 const DEFAULT_PROFILE_LABEL: Record<Lang, string> = {
   zh: '我的完整命盘',
   en: 'My full chart',
@@ -28,6 +28,7 @@ const DEFAULT_PROFILE_LABEL: Record<Lang, string> = {
   fr: 'Mon thème complet',
   de: 'Mein vollständiges Horoskop',
   ja: '私の完全な命盤',
+  ko: '내 전체 명반',
 };
 
 /** 付费完整报告：样品只返回节选；正式报告校验权益后事务性保存。 */

@@ -5,6 +5,7 @@
  */
 
 import { plainOf, parseSiHua, NO_MAJOR, type StarPlain } from '@/lib/star-language';
+import { composeCaveats } from '@/lib/caveats';
 import type { Lang } from '@/lib/i18n';
 
 // 时间来源元数据（与 lib/engine 的 TimeStatus 同形；这里内联以避免把排盘算法打进客户端包）。
@@ -232,44 +233,6 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
     ?? (facts.timeNote?.includes('未知') ? 'unknown' : facts.timeNote?.includes('未填经度') ? 'clock' : 'corrected');
   const hasDST = facts.hasDST ?? Boolean(facts.timeNote?.includes('夏令时'));
 
-  const TIME: Record<TimeStatus, Record<Lang, string>> = {
-    unknown: {
-      zh: '你的出生时间不确定，所以下面不涉及具体时辰的判断。',
-      en: 'Your birth time is unknown, so nothing below depends on a specific hour.',
-      es: 'No conoces tu hora de nacimiento, así que nada de lo que sigue depende de una hora concreta.',
-      fr: 'Votre heure de naissance est inconnue, donc rien de ce qui suit ne dépend d’une heure précise.',
-      de: 'Deine Geburtszeit ist unbekannt, also hängt nichts von dem Folgenden von einer bestimmten Stunde ab.',
-      ja: '出生時刻が不明なため、以下は特定の時辰に依存しません。',
-    },
-    clock: {
-      zh: '时间按你填的当地钟表时间计算。',
-      en: 'Time was taken from the local clock time you entered.',
-      es: 'La hora se tomó de la hora local del reloj que introdujiste.',
-      fr: 'L’heure a été prise sur l’heure locale du réveil que vous avez saisie.',
-      de: 'Die Zeit wurde anhand der von dir eingegebenen lokalen Uhrzeit genommen.',
-      ja: '時刻は入力された現地の時計の時刻に基づいています。',
-    },
-    corrected: {
-      zh: '已根据你的出生地点校正过时间。',
-      en: 'The time was adjusted for your birth location.',
-      es: 'La hora se ajustó según tu lugar de nacimiento.',
-      fr: 'L’heure a été ajustée selon votre lieu de naissance.',
-      de: 'Die Zeit wurde nach deinem Geburtsort korrigiert.',
-      ja: '出生場所に基づいて時刻を補正しました。',
-    },
-  };
-  const timePlain = L(TIME[timeStatus]);
-
-  const DST: Record<Lang, string> = {
-    zh: ' 另外提醒：你出生那年赶上过夏令时。上面的换算已按当年的钟表读数处理，不用自己再加减一小时；如果你填的是已经换算成标准时间的时间，请改回当年的钟表读数。',
-    en: ' Also, daylight saving time was in effect when you were born. The conversion above treats your input as the clock reading of that period, so no manual shift is needed; if you entered a standard time that was already converted, use the original clock reading instead.',
-    es: ' Además, en el año de tu nacimiento estuvo en vigor el horario de verano. La conversión anterior trata tu hora como la lectura del reloj de entonces, así que no hace falta que la ajustes; si introdujiste una hora estándar ya convertida, usa la lectura original del reloj.',
-    fr: ' De plus, l’heure d’été était en vigueur l’année de votre naissance. La conversion ci-dessus traite votre heure comme l’heure lue sur l’horloge de l’époque : inutile de la décaler ; si vous avez saisi une heure standard déjà convertie, utilisez l’heure d’horloge d’origine.',
-    de: ' Außerdem galt in deinem Geburtsjahr die Sommerzeit. Die obige Umrechnung behandelt deine Angabe als die damalige Uhrzeit, du musst also nichts verschieben; wenn du bereits eine umgerechnete Standardzeit eingegeben hast, verwende die ursprüngliche Uhrzeit.',
-    ja: ' また、あなたの生まれた年は夏時間が実施されていました。上記の換算は入力時刻を当時の時計の時刻として扱っているため、ご自身で調整する必要はありません。すでに標準時に換算した時刻を入力した場合は、当時の時計の時刻に戻してください。',
-  };
-  const dstPlain = hasDST ? L(DST) : '';
-
   const labels = starInfos.map((s) => s[lang].label).join(lang === 'zh' ? '、' : ' + ');
   const traits = starInfos.map((s) => s[lang].traits).join(lang === 'zh' ? '' : ' ');
   const talents = starInfos.map((s) => s[lang].talent).join(lang === 'zh' ? '另外，' : ' ');
@@ -285,6 +248,7 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
     fr: 'Le thème le plus marquant de votre thème est {labels}. Concrètement, voici à quoi cela ressemble au quotidien.',
     de: 'Das auffälligste Thema in deinem Horoskop ist {labels}. Im Alltag sieht das meist so aus.',
     ja: 'この命盤で最も際立つキーワードは「{labels}」です。日常的な言葉で言うと、それはあなたの普段の姿がどんなものかを示しています。',
+    ko: '이 명반에서 가장 두드러진 주제는 ‘{labels}’입니다. 일상의 말로 풀면, 평소 모습이 대체로 이런 식이라는 뜻입니다.',
   };
   const OVERVIEW_NONE: Record<Lang, string> = {
     zh: '你这张盘的核心位置没有落主星。传统上把这类人看作不被一种标签框住——下面是一段大白话的讲法。',
@@ -293,6 +257,7 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
     fr: 'Aucune étoile majeure ne siège dans cette maison. Traditionnellement, on y voit quelqu’un qui ne se laisse pas enfermer dans une étiquette – voici une version en langage simple.',
     de: 'In diesem Palast sitzt kein Hauptstern. Traditionell wird das als jemand gelesen, der sich nicht in eine Schublade stecken lässt – hier eine schlichte Erklärung dazu.',
     ja: 'この宮に主星はありません。伝統的には、一つのレッテルに縛られない人と見なします——以下は平易な言葉での説明です。',
+    ko: '이 명반의 핵심 자리에는 주성이 없습니다. 전통적으로는 하나의 이름표에 가두어지지 않는 사람으로 봅니다. 쉬운 말로 풀면 이렇습니다.',
   };
   const overview = starInfos.length ? L(OVERVIEW_STARS).replace('{labels}', labels) : L(OVERVIEW_NONE);
 
@@ -303,6 +268,7 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
     fr: '{traits} Considérez cela comme une douce description de tendances, non comme une définition figée de qui vous êtes.',
     de: '{traits} Sieh das als sanfte Beschreibung von Tendenzen, nicht als feste Definition deiner Person.',
     ja: '{traits}これらは星曜から読み取った性格の傾向であり、あなたに貼られたレッテルではありません——あなたにはきっとこの一面だけではない姿があります。',
+    ko: '{traits} 이런 성향을 부드럽게 풀어 쓴 설명일 뿐, 고객님이 어떤 사람인지에 대한 고정된 정의는 아닙니다.',
   };
   const PERSONALITY_NONE_SUFFIX: Record<Lang, string> = {
     zh: '这同样只是一个观察角度，不是对你的定义。',
@@ -311,6 +277,7 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
     fr: ' Là encore, ce n’est qu’un angle d’observation, pas une définition de vous.',
     de: ' Auch das ist nur ein Beobachtungswinkel, keine Definition von dir.',
     ja: ' これも一つの見方に過ぎず、あなたを定義づけるものではありません。',
+    ko: ' 이것 역시 성찰의 출발점일 뿐, 정의는 아닙니다.',
   };
   const personality = starInfos.length
     ? L(PERSONALITY_STARS).replace('{traits}', traits)
@@ -323,6 +290,7 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
     fr: 'Ce qui vous vient naturellement : ',
     de: 'Was dir leicht fällt: ',
     ja: 'あなたが比較的得意なのは：',
+    ko: '비교적 잘하는 것: ',
   };
   const STRENGTHS_SIHUA: Record<Lang, string> = {
     zh: '盘里还特别标出了：',
@@ -331,34 +299,20 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
     fr: ' La carte met aussi en évidence : ',
     de: ' Das Horoskop hebt zudem hervor: ',
     ja: ' さらに命盤では：',
+    ko: ' 명반에서 특히 표시된 것: ',
   };
   const strengths = starInfos.length
     ? L(STRENGTHS_PREFIX) + talents + (siHuaInfos.length ? L(STRENGTHS_SIHUA) + siHuaText + period : '')
     : L(STRENGTHS_PREFIX) + NO_MAJOR[lang].talent;
 
-  const CAVEATS_INTRO: Record<Lang, string> = {
-    zh: '这是一份基于传统方法的性格参考，不是预言。它不会告诉你将来会发生什么，也不替你做人生决定。',
-    en: "This is a reflection based on an old system, not a prediction. It won't tell you what will happen or make decisions for you. ",
-    es: 'Esta es una referencia de personalidad basada en un método tradicional, no una predicción. No te dirá qué pasará en el futuro ni tomará decisiones por ti. ',
-    fr: 'Ceci est une référence de personnalité fondée sur une méthode traditionnelle, ce n’est pas une prédiction. Il ne vous dira pas ce qui arrivera ni ne prendra de décisions à votre place. ',
-    de: 'Das ist eine Persönlichkeitsreferenz auf Basis eines alten Systems, keine Vorhersage. Es sagt dir nicht, was passieren wird, und trifft keine Entscheidungen für dich. ',
-    ja: 'これは伝統的な手法に基づく性格の参考であり、予言ではありません。将来起こることを告げたり、人生の決断を代行したりすることはありません。',
-  };
-  const CAVEATS_MIDDLE: Record<Lang, string> = {
-    zh: '这里说得再准，也只是个参考——真正让你成为你的，还是你自己的练习和选择。',
-    en: " Anything here that's worth acting on still comes from your own practice and choices. ",
-    es: ' Por muy acertado que parezca, no es más que una referencia: lo que realmente te hace quien eres son tus propios hábitos y decisiones. ',
-    fr: ' Quoi qu’il en soit, ce n’est qu’une référence : ce qui vous fait vraiment qui vous êtes, ce sont vos propres pratiques et choix. ',
-    de: ' So treffend es auch klingen mag, es bleibt eine Referenz – was dich wirklich zu dir macht, sind deine eigenen Übungen und Entscheidungen. ',
-    ja: ' どんなに的確に思えても、あくまで参考です——本当にあなたをあなたたらしめているのは、あなた自身の実践と選択です。 ',
-  };
   const CAVEATS_DEMO: Record<Lang, string> = {
-    zh: '当前是演示版，解读由内置文案生成；正式版会在同样的边界内由语言模型撰写。',
-    en: 'This is a product demo; the live version writes the reading with a language model under the same limits.',
-    es: 'Esto es una demostración del producto; la versión en vivo redacta la lectura con un modelo de lengua bajo los mismos límites.',
-    fr: 'Ceci est une démonstration du produit ; la version en ligne rédige la lecture avec un modèle de langage dans les mêmes limites.',
-    de: 'Das ist eine Produkt-Demo; die Live-Version verfasst die Deutung mit einem Sprachmodell unter denselben Einschränkungen.',
-    ja: 'これは製品のデモです；正式版では同じ制約のもと、言語モデルが解読を執筆します。',
+    zh: '演示版解读由内置文案生成。',
+    en: 'Demo build: readings come from built-in copy.',
+    es: 'Versión demo: las lecturas proceden de textos integrados.',
+    fr: 'Version démo : les lectures proviennent de textes intégrés.',
+    de: 'Demo-Version: Die Deutungen stammen aus eingebauten Texten.',
+    ja: 'デモ版のため、解読は組み込みの文章から生成しています。',
+    ko: '데모 버전이라 해석은 내장된 문구로 만들어집니다.',
   };
   const CAVEATS_PREVIEW: Record<Lang, string> = {
     zh: '以上是基础解读，由命盘规则直接推演。完整报告会逐宫展开十二宫与十年大限。',
@@ -367,9 +321,10 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
     fr: 'Ceci est la lecture de base, issue des règles du thème. Le rapport complet parcourt les douze palais et chaque période de dix ans.',
     de: 'Das ist die Basisdeutung, abgeleitet aus den Regeln des Horoskops. Der Vollbericht geht alle zwölf Paläste und jede Zehnjahresperiode durch.',
     ja: '以上は基礎解読で、命盤の規則から直接導いたものです。完全版レポートでは十二宮と各十年期を順に詳述します。',
+    ko: '여기까지가 명반 규칙에서 도출한 기본 해석입니다. 전체 리포트는 열두 궁과 각 10년 대운을 하나씩 차례로 다룹니다.',
   };
   const caveatsSuffix = opts?.variant === 'preview' ? L(CAVEATS_PREVIEW) : L(CAVEATS_DEMO);
-  const caveats = L(CAVEATS_INTRO) + timePlain + dstPlain + L(CAVEATS_MIDDLE) + caveatsSuffix;
+  const caveats = composeCaveats(lang, { timeStatus, hasDST }) + caveatsSuffix;
 
   // 节选：总述 + 性格两段，优势只放第一句（让节选看起来是被截断，而不是没写完），
   // 完整的优势、边界说明与后续引导留到注册后。
@@ -383,6 +338,7 @@ export function generateDemoReading(facts: ChartFacts, lang: Lang, opts?: { vari
       fr: 'Voici le début de la lecture de base ; la partie « points forts » s’arrête après une phrase. Inscrivez-vous pour voir la suite : tous vos points forts, ce qui mérite attention et jusqu’où va cette lecture. Toujours gratuit, sans e-mail non sollicité.',
       de: 'Das ist der Anfang der Basisdeutung; der Teil zu den Stärken endet nach einem Satz. Registriere dich für den Rest: alle Stärken, worauf zu achten ist und wo diese Deutung endet. Weiterhin kostenlos, ohne unaufgeforderte E-Mails.',
       ja: 'ここまでが基礎解読の冒頭で、得意なことは一文だけです。登録すると残り——得意なことの全体、気をつけたい点、この解読がどこまでを扱うか——を読めます。無料のままで、勝手にメールを送ることもありません。',
+      ko: '여기까지가 기본 해석의 도입부이며, 강점 부분은 한 문장까지만 나와 있습니다. 로그인하면 나머지를 볼 수 있습니다. 강점 전체와 살펴볼 점, 그리고 이 해석이 어디까지 다루는지까지 확인할 수 있습니다. 여전히 무료이며, 요청하지 않은 메일은 보내지 않습니다.',
     };
     return { overview, personality, strengths: strengthsLead, caveats: L(TEASER_NOTE), teaser: true as const };
   }

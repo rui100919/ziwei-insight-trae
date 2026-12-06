@@ -40,6 +40,7 @@ const SHEN_FOCUS: Record<string, Record<Lang, string>> = {
     fr: 'votre centre de gravité reste sur vous : vous portez souvent les choses seul',
     de: 'dein Schwerpunkt liegt bei dir selbst – du trägst die Dinge meist allein',
     ja: '人生の重心は自分自身にあり、物事を一人で抱え込みがち',
+    ko: '인생의 중심이 자기 자신에게 있어요. 무슨 일이든 먼저 혼자 짊어지는 편이에요',
   },
   夫妻: {
     zh: '重心落在伴侣与婚姻上，重要决定会先想到两个人',
@@ -48,6 +49,7 @@ const SHEN_FOCUS: Record<string, Record<Lang, string>> = {
     fr: 'votre centre de gravité se situe dans le couple et le mariage : les grandes décisions se prennent à deux',
     de: 'dein Schwerpunkt liegt bei Partner und Ehe – wichtige Entscheidungen triffst du zu zweit',
     ja: '重心は伴侶と結婚にあり、大事な決断は二人で考える',
+    ko: '중심이 반려자와 결혼에 있어요. 중요한 결정은 둘이서 함께 내리는 편이에요',
   },
   财帛: {
     zh: '重心落在赚钱与经营上，对钱和资源格外上心',
@@ -56,6 +58,7 @@ const SHEN_FOCUS: Record<string, Record<Lang, string>> = {
     fr: 'votre centre de gravité se situe dans le fait de gagner et gérer de l’argent : vous y prêtez une grande attention',
     de: 'dein Schwerpunkt liegt beim Verdienen und Verwalten von Geld – du achtest sehr auf Geld und Ressourcen',
     ja: '重心はお金を稼ぎ、やりくりすることにあり、お金や資源をとても気にかける',
+    ko: '중심이 돈을 벌고 운용하는 데 있어요. 돈과 자원을 특히 신경 쓰는 편이에요',
   },
   迁移: {
     zh: '重心落在出门、外地与外部人际上，停下来反而容易不安',
@@ -64,6 +67,7 @@ const SHEN_FOCUS: Record<string, Record<Lang, string>> = {
     fr: 'votre centre de gravité se situe hors du foyer : voyages, ailleurs et cercles plus larges ; rester sur place vous agite',
     de: 'dein Schwerpunkt liegt außerhalb des Zuhauses – Reisen, andere Orte und weitere Kreise; stillzustehen macht dich unruhig',
     ja: '重心は外出・よその土地・外の人間関係にあり、じっとしていると落ち着かない',
+    ko: '중심이 외출과 다른 지역, 바깥 인맥에 있어요. 가만히 있으면 오히려 불안해져요',
   },
   官禄: {
     zh: '重心落在事业与专业上，工作在你生活里占的分量很重',
@@ -72,6 +76,7 @@ const SHEN_FOCUS: Record<string, Record<Lang, string>> = {
     fr: 'votre centre de gravité se situe dans le travail et l’expertise : la carrière occupe une grande place dans votre vie',
     de: 'dein Schwerpunkt liegt bei Beruf und Fachlichkeit – die Karriere nimmt einen großen Teil deines Lebens ein',
     ja: '重心は仕事と専門性にあり、生活の中で仕事の占める割合が大きい',
+    ko: '중심이 일과 전문성에 있어요. 생활에서 일이 차지하는 비중이 커요',
   },
   福德: {
     zh: '重心落在兴趣与精神生活上，日子过得顺不顺心对你很重要',
@@ -80,6 +85,7 @@ const SHEN_FOCUS: Record<string, Record<Lang, string>> = {
     fr: 'votre centre de gravité se situe dans les centres d’intérêt et la vie intérieure : que le quotidien vous convienne compte beaucoup',
     de: 'dein Schwerpunkt liegt bei Interessen und Innenleben – ob sich der Alltag richtig anfühlt, ist dir wichtig',
     ja: '重心は趣味と精神生活にあり、日々が心地よく過ごせるかを大切にする',
+    ko: '중심이 취미와 정신생활에 있어요. 하루하루가 마음에 맞는지가 중요한 편이에요',
   },
 };
 
@@ -117,6 +123,10 @@ function mingText(chart: CandidateChart, lang: Lang): string {
       return hasStars
         ? `Lebenspalast${borrowed ? ' (vom Gegenüber entliehen)' : ''} · ${stars}: ${labels}`
         : `Der Lebenspalast hat keinen Hauptstern: ${labels}`;
+    case 'ko':
+      return hasStars
+        ? `명궁${borrowed ? ' (공궁, 맞은편 궁에서 빌려옴)' : ''} · ${stars}: ${labels}`
+        : `명궁에 주성이 없어요: ${labels}`;
   }
 }
 
@@ -136,6 +146,8 @@ function shenText(chart: CandidateChart, lang: Lang): string | null {
       return `Palais du Corps · ${palaceName(chart.shenPalace, 'fr')} : ${focus}`;
     case 'de':
       return `Körperpalast · ${palaceName(chart.shenPalace, 'de')}: ${focus}`;
+    case 'ko':
+      return `신궁 · ${palaceName(chart.shenPalace, 'ko')}: ${focus}`;
   }
 }
 
@@ -174,6 +186,10 @@ function relativesText(
       return parents
         ? `Eltern-Palast · ${stars}${borrowed ? ' (entliehen)' : ''} — deine Älteren passen dazu: ${labels}`
         : `Geschwister-Palast · ${stars}${borrowed ? ' (entliehen)' : ''} — Geschwister und Gleichaltrige passen dazu: ${labels}`;
+    case 'ko':
+      return parents
+        ? `부모궁 · ${stars}${borrowed ? ' (빌려옴)' : ''} — 윗사람은 이런 유형이에요: ${labels}`
+        : `형제궁 · ${stars}${borrowed ? ' (빌려옴)' : ''} — 동년배는 이런 유형이에요: ${labels}`;
   }
 }
 

@@ -10,7 +10,8 @@
 import { plainOf, plainAux, plainShierShen, plainLiu, parseSiHua, NO_MAJOR, type StarPlain, patternLevelPlain } from '@/lib/star-language';
 import { detectPatterns } from '@/lib/ziwei/patterns';
 import { jiangQianShenName, suiQianShenName, shierShenLabel } from '@/lib/ziwei/shier-shen';
-import { chinaDSTNotice, type TimeStatus } from '@/lib/engine';
+import { type TimeStatus } from '@/lib/engine';
+import { composeCaveats } from '@/lib/caveats';
 import type { Lang } from '@/lib/i18n';
 
 /** 单宫解读：标题与正文都已是目标语言。 */
@@ -49,7 +50,7 @@ export type FullTimeMeta = { timeStatus: TimeStatus; hasDST: boolean };
 
 type PalaceMeta = { title: string; area: string };
 
-/** 引擎宫位名 → 生活领域的白话标题与引导语（六语言）。 */
+/** 引擎宫位名 → 生活领域的白话标题与引导语（七语言）。 */
 const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
   命宫: {
     zh: { title: '你这个人的底色', area: '你给人的第一印象和处事底色' },
@@ -58,6 +59,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Votre noyau', area: 'l’impression que vous donnez et votre approche de base' },
     de: { title: 'Dein Kern', area: 'der Eindruck, den du machst, und deine grundlegende Herangehensweise' },
     ja: { title: 'あなたの本質', area: '人に与える第一印象と、物事への基本的な向き合い方' },
+    ko: { title: '당신의 본질', area: '사람들에게 주는 첫인상과 일을 처리하는 기본 방식' },
   },
   身宫: {
     zh: { title: '后天活成的样子', area: '你越活越像的样子、后天用在什么地方' },
@@ -66,6 +68,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Ce que vous devenez', area: 'ce en quoi vous évoluez et où vous investissez vous-même' },
     de: { title: 'Wer du wirst', area: 'womit du dich im Laufe des Lebens identifizierst und worin du dich investierst' },
     ja: { title: '後天的になる姿', area: '生きていくうちに近づく姿と、後天的に力を注ぐ場所' },
+    ko: { title: '후천적으로 이루어지는 모습', area: '살아갈수록 점점 더 닮아가는 모습과 후천적으로 힘을 쏟는 부분' },
   },
   兄弟: {
     zh: { title: '兄弟姐妹与同辈', area: '和兄弟姐妹、同辈相处的模式' },
@@ -74,6 +77,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Frères, sœurs et pairs', area: 'la façon dont vous entrez en relation avec vos frères et sœurs et vos pairs' },
     de: { title: 'Geschwister & Gleichaltrige', area: 'wie du mit Geschwistern und Gleichaltrigen umgehst' },
     ja: { title: '兄弟姉妹と同輩', area: '兄弟姉妹や同輩との付き合い方' },
+    ko: { title: '형제자매와 또래', area: '형제자매 및 또래와 어울리는 방식' },
   },
   夫妻: {
     zh: { title: '感情与伴侣', area: '你在亲密关系里的样子' },
@@ -82,6 +86,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Amour et couple', area: 'comment vous vous présentez dans les relations intimes' },
     de: { title: 'Liebe & Partnerschaft', area: 'wie du in engen Beziehungen auftauchst' },
     ja: { title: '恋愛とパートナー', area: '親密な関係の中でのあなたの姿' },
+    ko: { title: '연애와 파트너', area: '친밀한 관계 속에서 보이는 당신의 모습' },
   },
   子女: {
     zh: { title: '子女与晚辈', area: '和子女、晚辈、你带的人之间的关系' },
@@ -90,6 +95,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Enfants et plus jeunes', area: 'votre relation avec les enfants, les plus jeunes et ceux que vous guidez' },
     de: { title: 'Kinder & Jüngere', area: 'deine Beziehung zu Kindern, Jüngeren und denen, die du anleitest' },
     ja: { title: '子女と後輩', area: '子ども、後輩、そしてあなたが指導する人との関係' },
+    ko: { title: '자녀와 후배', area: '자녀, 후배, 그리고 당신이 이끄는 사람들과 맺는 관계' },
   },
   财帛: {
     zh: { title: '钱与赚钱方式', area: '你怎么看钱、钱通常怎么来' },
@@ -98,6 +104,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Argent et revenus', area: 'comment vous envisagez l’argent et comment il a tendance à arriver' },
     de: { title: 'Geld & Einkommen', area: 'wie du über Geld denkst und wie es meist zu dir kommt' },
     ja: { title: 'お金と稼ぎ方', area: 'お金への考え方と、お金が入ってくる傾向' },
+    ko: { title: '돈과 돈 버는 방식', area: '돈을 바라보는 관점과 돈이 들어오는 방식' },
   },
   疾厄: {
     zh: { title: '身体与精力', area: '身体和精力上需要留意的地方' },
@@ -106,6 +113,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Corps et énergie', area: 'ce qu’il faut surveiller concernant la santé et l’énergie' },
     de: { title: 'Körper & Energie', area: 'was du bezüglich Gesundheit und Energie beachten solltest' },
     ja: { title: '身体とエネルギー', area: '健康や精力で気をつけるべき点' },
+    ko: { title: '몸과 에너지', area: '몸과 에너지 면에서 살펴둘 점' },
   },
   迁移: {
     zh: { title: '出门与外面的世界', area: '你到了外面的环境里是什么状态' },
@@ -114,6 +122,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Sortir et le monde extérieur', area: 'comment vous vous comportez dans des environnements nouveaux ou publics' },
     de: { title: 'Unterwegs & die weite Welt', area: 'wie du dich in unbekannten oder öffentlichen Situationen verhältst' },
     ja: { title: '外出と外の世界', area: '見知らぬ場所や公の場でのあなたの状態' },
+    ko: { title: '외출과 바깥세상', area: '바깥 환경에 나갔을 때 보이는 모습' },
   },
   仆役: {
     zh: { title: '朋友与人际', area: '你交朋友、处圈子的风格' },
@@ -122,6 +131,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Amis et cercle social', area: 'comment vous vous faites des amis et gérez votre cercle' },
     de: { title: 'Freunde & soziales Umfeld', area: 'wie du Freunde findest und deinen Kreis gestaltest' },
     ja: { title: '友人と人間関係', area: '友人を作り、人間関係の輪を回すスタイル' },
+    ko: { title: '친구와 인간관계', area: '친구를 사귀고 인간관계를 풀어가는 스타일' },
   },
   官禄: {
     zh: { title: '事业与工作', area: '你做事、发展事业的路子' },
@@ -130,6 +140,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Carrière et travail', area: 'comment vous travaillez et développez votre carrière' },
     de: { title: 'Karriere & Arbeit', area: 'wie du arbeitest und eine Karriere aufbaust' },
     ja: { title: '事業と仕事', area: '仕事の進め方と、事業を築いていく道筋' },
+    ko: { title: '커리어와 일', area: '일을 처리하고 커리어를 쌓아가는 방식' },
   },
   田宅: {
     zh: { title: '家与安稳', area: '家庭、住处、让你安心的事' },
@@ -138,6 +149,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Foyer et stabilité', area: 'la famille, le logement et ce qui vous rassure' },
     de: { title: 'Heimat & Stabilität', area: 'Familie, Zuhause und was dich sicher fühlen lässt' },
     ja: { title: '家庭と安らぎ', area: '家庭、住まい、そして安心を与えてくれるもの' },
+    ko: { title: '가정과 안정', area: '가족, 주거, 그리고 마음을 편안하게 해 주는 것' },
   },
   福德: {
     zh: { title: '心情与精神生活', area: '你的心境、兴趣和充电方式' },
@@ -146,6 +158,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Esprit et bien-être', area: 'votre état d’esprit, vos centres d’intérêt et comment vous vous ressourmez' },
     de: { title: 'Seele & Wohlbefinden', area: 'deine Geisteshaltung, Interessen und wie du neue Kraft schöpfst' },
     ja: { title: '心と精神生活', area: 'あなたの心の状態、興味、そして充電の方法' },
+    ko: { title: '마음과 정신생활', area: '당신의 마음 상태와 관심사, 그리고 에너지를 충전하는 방식' },
   },
   父母: {
     zh: { title: '父母与长辈', area: '和父母、长辈、上级的关系' },
@@ -154,6 +167,7 @@ const PALACE_META: Record<string, Record<Lang, PalaceMeta>> = {
     fr: { title: 'Parents et aînés', area: 'votre relation avec vos parents, vos aînés et les figures d’autorité' },
     de: { title: 'Eltern & Ältere', area: 'deine Beziehung zu Eltern, Älteren und Autoritäten' },
     ja: { title: '父母と目上の人', area: '父母、目上の人、上司との関係' },
+    ko: { title: '부모와 윗사람', area: '부모, 윗사람, 상사와의 관계' },
   },
 };
 
@@ -167,6 +181,7 @@ const LIU_MARK: Record<Lang, string> = {
   fr: 'marqueur d’étape',
   de: 'Phasenmarker',
   ja: '運限の印',
+  ko: '운세 단계 표시',
 };
 
 function starLine(names: string[], lang: Lang): string {
@@ -237,6 +252,7 @@ const T = {
     fr: 'Les mots-clés de votre thème sont « {k} ». ',
     de: 'Die Schlagworte deines Horoskops sind "{k}". ',
     ja: 'この命盤のキーワードは「{k}」です。',
+    ko: '이 명반의 핵심 키워드는 “{k}”라고 할 수 있어요. ',
   },
   overviewCoreStars: {
     zh: '核心星曜是{k}。',
@@ -245,6 +261,7 @@ const T = {
     fr: 'Étoiles principales : {k}. ',
     de: 'Hauptsterne: {k}. ',
     ja: '主星は{k}です。',
+    ko: '핵심이 되는 별은 다음과 같아요: {k}. ',
   },
   overviewNoMajor: {
     zh: '核心位置没有落主星。',
@@ -253,6 +270,7 @@ const T = {
     fr: 'Aucune étoile principale dans la maison centrale. ',
     de: 'Kein Hauptstern im zentralen Palast. ',
     ja: '核心の宮に主星はありません。',
+    ko: '핵심 자리에는 주성이 들어와 있지 않아요. ',
   },
   overviewWuxing: {
     zh: '传统上把它归到{k}。',
@@ -261,6 +279,7 @@ const T = {
     fr: 'Traditionnellement, il est classé sous {k}. ',
     de: 'Traditionell wird es als {k} eingeordnet. ',
     ja: '伝統的には{k}に分類されます。',
+    ko: '전통적인 구분으로는 {k}에 속해요. ',
   },
   overviewLunar: {
     zh: '对应农历{k}。',
@@ -269,6 +288,7 @@ const T = {
     fr: 'Cela correspond à la date lunaire {k}. ',
     de: 'Es entspricht dem Monddatum {k}. ',
     ja: '旧暦{k}に対応します。',
+    ko: '음력 {k}에 해당해요. ',
   },
   overviewClosing: {
     zh: '下面的详细解读，就是把这些翻译成你日常里的样子。',
@@ -277,6 +297,7 @@ const T = {
     fr: 'Ce qui suit traduit tout cela en langage quotidien.',
     de: 'Im Folgenden wird das in Alltagssprache übersetzt.',
     ja: '以下の詳しい解読は、これらを日常の言葉に翻訳したものです。',
+    ko: '이어지는 자세한 해석은 이 내용을 일상의 언어로 옮긴 것이에요.',
   },
   personalityShen: {
     zh: ' 后天你越来越活成的样子，则和「{k}」代表的方向有关。',
@@ -285,6 +306,7 @@ const T = {
     fr: ' Avec le temps, vous évoluez davantage dans la direction représentée par {k}. ',
     de: ' Mit der Zeit entwickelst du dich stärker in die Richtung, die {k} repräsentiert. ',
     ja: ' 後天的にあなたが近づいていく姿は、「{k}」が表す方向と関係しています。',
+    ko: ' 한편 후천적으로 살아갈수록 점점 더 가까워지는 모습은 “{k}”에 담긴 방향과 관련이 있어요.',
   },
   personalityClosing: {
     zh: ' 记住这只是倾向，你身上从来不止这一面。',
@@ -293,6 +315,7 @@ const T = {
     fr: ' Ce sont des tendances, jamais la totalité de qui vous êtes.',
     de: ' Das sind Tendenzen, nie das Ganze deiner Person.',
     ja: ' これらは傾向に過ぎず、あなたの全てでは決してありません。',
+    ko: ' 이것은 어디까지나 하나의 경향일 뿐이라는 점을 기억하세요. 당신에게는 언제나 이보다 더 많은 면이 있어요.',
   },
   personalityNoMajorSuffix: {
     zh: ' 你身上从来不止一种样子，这反而是你的余地。',
@@ -301,6 +324,7 @@ const T = {
     fr: ' Cela vous laisse de la place pour être plus qu’une seule chose.',
     de: ' Das lässt dir Raum, mehr als nur eine Sache zu sein.',
     ja: ' それはあなたが一つの姿に縛られない余地でもあります。',
+    ko: ' 당신이라는 사람은 한 가지 모습으로 다 담기지 않고, 오히려 그만큼 여유가 있는 셈이에요.',
   },
   palaceEmpty: {
     zh: '这一宫没有落主要星曜，传统上把它看作这一块比较随缘、可塑性大——不必特别解读，顺着自己的情况来就好。',
@@ -309,6 +333,7 @@ const T = {
     fr: 'Aucune étoile majeure ici. Traditionnellement, cette zone est lue comme ouverte – rien à surinterpréter ; suivez simplement votre propre situation.',
     de: 'Keine Hauptsterne hier. Traditionell wird dieser Bereich als offen gelesen – nichts zu überinterpretieren; geh einfach deinen Weg.',
     ja: 'この宮に主星はありません。伝統的には、この部分は縛りが少なく可塑性が高いと見なします——特に深読みする必要はなく、自分の状況に合わせれば大丈夫です。',
+    ko: '이 궁에는 주성이 들어와 있지 않아요. 전통적으로는 이 영역을 비교적 자유롭고 변화의 폭이 넓은 부분으로 여기는데, 특별히 해석을 얹을 필요는 없으니 자신의 상황에 맞게 이해하면 돼요.',
   },
   palaceIntro: {
     zh: '说到{area}：',
@@ -317,6 +342,7 @@ const T = {
     fr: 'En ce qui concerne {area} : ',
     de: 'Was {area} betrifft: ',
     ja: '{area}について言うと：',
+    ko: '{area}에 대해 살펴볼게요. ',
   },
   palaceClosings: [
     {
@@ -326,6 +352,7 @@ const T = {
       fr: 'Ensemble, {title} forme un fil clair.',
       de: 'Zusammengenommen bildet {title} einen klaren Faden.',
       ja: 'まとめると、「{title}」は一筋の線になります。',
+      ko: '이런 내용을 한데 모아 보면 {title} 부분이 하나의 또렷한 흐름으로 이어져요.',
     },
     {
       zh: '这些特质落在同一个位置，说的是同一件事。',
@@ -334,6 +361,7 @@ const T = {
       fr: 'Ces traits partagent une même position et parlent de la même chose.',
       de: 'Diese Eigenschaften teilen sich einen Platz und sprechen von einer Sache.',
       ja: 'これらの特質は同じ位置にあり、同じことを語っています。',
+      ko: '이 성질들은 명반의 같은 자리에 모여 있고, 결국 같은 이야기를 가리키고 있어요.',
     },
     {
       zh: '几颗星聚在这里，指向的是同一种倾向。',
@@ -342,6 +370,7 @@ const T = {
       fr: 'Plusieurs astres se rejoignent ici et vont dans la même direction.',
       de: 'Mehrere Sterne versammeln sich hier und weisen in eine Richtung.',
       ja: 'いくつかの星がここに集まり、同じ方向を示しています。',
+      ko: '여러 별이 이 자리에 모여 있지만, 가리키는 경향은 한 가지로 같아요.',
     },
   ],
   daXianThemeFallback: {
@@ -351,6 +380,7 @@ const T = {
     fr: 'plus calme, régulier',
     de: 'ruhiger, beständig',
     ja: '比較的穏やかで、順調に進む',
+    ko: '비교적 차분하고 순조로운 흐름',
   },
   daXianFarNote: {
     zh: '（排位）',
@@ -359,6 +389,7 @@ const T = {
     fr: ' (case uniquement)',
     de: ' (nur Slot)',
     ja: '（枠のみ）',
+    ko: ' (자리 표시만)',
   },
   daXianFarText: {
     zh: '这一段只是十二格排满后落在「{k}」上的位置，没有现实参考价值——列出来是为了让十二宫的循环完整，不代表会活到这个岁数。',
@@ -367,6 +398,7 @@ const T = {
     fr: 'Cette étape tombe simplement sur {k} une fois le cycle des douze maisons rempli. Elle n’a aucune pertinence pratique : elle n’est listée que pour compléter le cycle, pas comme une prédiction de longévité.',
     de: 'Dieser Abschnitt fällt nur auf {k}, sobald der Zyklus der zwölf Paläste gefüllt ist. Er hat keine praktische Bedeutung – er dient nur der Vervollständigung des Zyklus, keiner Lebenserwartungsprognose.',
     ja: 'この区間は、十二宮のサイクルを埋めた結果「{k}」に位置するだけで、現実的な参考にはなりません——十二宮の循環を完整にするために載せているだけで、その年齢まで生きることを意味するものではありません。',
+    ko: '이 구간은 열두 칸을 모두 채운 뒤 {k}에 해당하는 자리에 놓인 것일 뿐, 실제로 참고할 만한 의미는 없어요. 열두 궁의 순환을 완전하게 보여 주기 위해 표기한 것이지, 수명에 관한 예측이 아니에요.',
   },
   daXianOpening: {
     zh: '这十年主题偏向「{theme}」，对应的生活面是{area}。',
@@ -375,6 +407,7 @@ const T = {
     fr: 'Le thème de cette décennie penche vers « {theme} », autour de {area}. ',
     de: 'Das Thema dieser Dekade tendiert zu „{theme}“, rund um {area}. ',
     ja: 'この十年のテーマは「{theme}」に偏り、対応する生活面は{area}です。',
+    ko: '이 10년의 주제는 “{theme}”쪽으로 기울어 있고, 대응되는 생활 영역은 {area}에 해당해요. ',
   },
   daXianClosings: [
     {
@@ -384,6 +417,7 @@ const T = {
       fr: 'Lisez-le comme une indication de là où votre énergie peut s’écouler pendant cette période.',
       de: 'Lies es als Hinweis darauf, wohin deine Energie in dieser Zeit fließen kann.',
       ja: 'この時期に力が向かう先のヒントとして読むと、より自然に受け取れます。',
+      ko: '이 시기에 당신의 힘이 어느 쪽으로 흐를 수 있을지에 대한 힌트로 받아들이면, 본래의 뜻에 더 가깝게 읽을 수 있어요.',
     },
     {
       zh: '十年只是一个粗略的刻度，真正的节奏由你自己走出来。',
@@ -392,6 +426,7 @@ const T = {
       fr: 'Une décennie n’est qu’une échelle approximative ; le rythme réel vous appartient.',
       de: 'Ein Jahrzehnt ist nur ein grober Maßstab; das eigentliche Tempo bestimmst du.',
       ja: '十年はおおよその目安にすぎず、実際のペースはあなたが決めるものです。',
+      ko: '10년이라는 구간은 대략적인 눈금일 뿐이고, 실제 리듬은 당신 자신이 만들어 가는 것이에요.',
     },
   ],
   oneLine: {
@@ -401,6 +436,7 @@ const T = {
     fr: 'En une phrase : {labels}. C’est ce que les autres perçoivent d’abord de vous, et votre force naturelle est {talent}',
     de: 'In einem Satz: {labels}. Das spüren andere zuerst an dir, und deine natürliche Stärke ist {talent}',
     ja: '一言で言えば：{labels}。これが人から最初に感じられるあなたで、自然に発揮できる力は{talent}',
+    ko: '당신을 한마디로 소개하면 이렇게 돼요: {labels}. 이것이 다른 사람들이 가장 먼저 느끼는 당신의 모습이에요. 그리고 당신이 가장 자연스럽게 발휘하는 재능은 다음과 같아요: {talent}',
   },
   oneLineEmpty: {
     zh: '这张盘的主星分布比较平均，没有被某一种气质独占——你更像是在不同场合切换不同的一面。',
@@ -409,6 +445,7 @@ const T = {
     fr: 'Les astres majeurs sont assez répartis, sans qu’un tempérament domine : vous changez de facette selon le contexte.',
     de: 'Die Hauptsterne sind recht gleichmäßig verteilt, kein Temperament dominiert – du wechselst je nach Situation zwischen verschiedenen Seiten.',
     ja: '主星の配置は比較的均等で、一つの気質が独占しているわけではありません。場面によって違う一面を出すタイプです。',
+    ko: '이 명반에서는 주성이 비교적 고르게 분포해 있어서 어느 한 가지 기질이 전체를 차지하지 않아요. 장면에 따라 서로 다른 모습을 오가는 편에 가까워요.',
   },
   topicLead: {
     zh: '{title}这一块，主星呈现出来的气质是{labels}。',
@@ -417,6 +454,7 @@ const T = {
     fr: 'Dans {title}, les astres majeurs se lisent ainsi : {labels}. ',
     de: 'In {title} lesen sich die Hauptsterne so: {labels}. ',
     ja: '{title}では、主星はこう表れます：{labels}。',
+    ko: '{title}에서는 주성이 이런 기질로 드러나요: {labels}. ',
   },
   topicEmpty: {
     zh: '这一宫没有主星，传统上看作随缘、弹性较大，不必硬套一种解释。',
@@ -425,6 +463,7 @@ const T = {
     fr: 'Aucun astre majeur ici. Traditionnellement, cette zone est lue comme ouverte, sans interprétation figée.',
     de: 'Kein Hauptstern hier. Traditionell wird dieser Bereich als offen gelesen, ohne feste Deutung.',
     ja: 'この宮に主星はありません。伝統的には縛りが少なく、一つの解釈に固定しないと見ます。',
+    ko: '이 궁에는 주성이 들어와 있지 않아요. 전통적으로는 틀에 박히지 않고 유연하게 읽히는 부분이라, 하나의 해석을 억지로 끼워 맞출 필요는 없어요.',
   },
   topicQCareer: {
       zh: '如果只保留一件让你真正有成就感的事，会是哪一件？',
@@ -433,6 +472,7 @@ const T = {
       fr: 'S’il ne devait rester qu’une chose qui vous procure un vrai sentiment d’accomplissement, laquelle serait-ce ?',
       de: 'Wenn nur eine Sache bliebe, die dir wirklich Erfüllung gibt – welche wäre es?',
       ja: '本当に達成感を得られることを一つだけ残すなら、何を残しますか。',
+      ko: '진짜 성취감을 느낄 수 있는 일을 단 하나만 남긴다면 어떤 일을 남기겠어요?',
     },
   topicQWealth: {
       zh: '你更在意钱带来的安全感，还是它带来的选择权？',
@@ -441,6 +481,7 @@ const T = {
       fr: 'Ce qui compte le plus pour vous : la sécurité que l’argent apporte, ou les choix qu’il ouvre ?',
       de: 'Was zählt für dich mehr: die Sicherheit, die Geld gibt, oder die Möglichkeiten, die es eröffnet?',
       ja: 'お金に求めるのは安心感ですか、それとも選べる自由ですか。',
+      ko: '당신에게 더 중요한 것은 돈이 주는 안정감인가요, 아니면 돈이 열어 주는 선택지인가요?',
     },
   topicQLove: {
     zh: '在亲密关系里，你最希望被对方看见的是什么？',
@@ -449,6 +490,7 @@ const T = {
     fr: 'Dans une relation proche, qu’aimeriez-vous surtout que l’autre voie en vous ?',
     de: 'In engen Beziehungen: Was soll der andere vor allem in dir sehen?',
     ja: '親密な関係で、相手に一番見てほしいのはあなたのどんなところですか。',
+    ko: '친밀한 관계에서 상대가 당신의 어떤 점을 가장 알아 주기를 바라나요?',
   },
   strengthLead: {
     zh: '你的优势集中在{labels}。',
@@ -457,6 +499,7 @@ const T = {
     fr: 'Vos forces se concentrent autour de {labels}.',
     de: 'Deine Stärken bündeln sich um {labels}.',
     ja: 'あなたの強みは{labels}に集まっています。',
+    ko: '당신의 강점은 다음과 같은 면에 모여 있어요: {labels}.',
   },
   strengthChallenge: {
     zh: '需要留意的是{stars}带来的拉扯：它让你敏锐，也容易让你消耗自己。',
@@ -465,6 +508,7 @@ const T = {
     fr: 'À surveiller : la tension liée à {stars} ; elle vous affûte et peut aussi vous épuiser.',
     de: 'Zu beachten ist die Spannung durch {stars}: Sie schärft dich und kann dich auch zehren.',
     ja: '気をつけたいのは{stars}がもたらす揺れです。鋭さを与える一方で、自分を消耗させやすい面があります。',
+    ko: '유의할 점은 {stars} 성향이 가져오는 긴장이에요. 이 성향은 당신의 감각을 예리하게 해 주는 동시에, 스스로를 소진시키기도 쉽게 만들어요.',
   },
   strengthClosing: {
     zh: '优势不需要夸张，能稳定用出来，就是你真正的底牌。',
@@ -473,6 +517,7 @@ const T = {
     fr: 'Les forces n’ont pas besoin d’exagération : utilisées avec constance, elles sont votre vrai atout.',
     de: 'Stärken brauchen keine Übertreibung; beständig genutzt sind sie dein wahres Ass.',
     ja: '強みは誇張する必要はありません。安定して使えることが、あなたの本当の切り札です。',
+    ko: '강점은 과장할 필요가 없고, 꾸준히 안정적으로 발휘할 수 있다면 그것이 바로 당신의 진짜 힘이에요.',
   },
   currentPhaseYes: {
     zh: '按引擎的计算，你现在大约 {age} 岁（虚岁），正走在「{label}」这一段。{text}',
@@ -481,6 +526,7 @@ const T = {
     fr: 'Selon le moteur, vous avez environ {age} ans (décompte traditionnel est-asiatique), dans la phase « {label} ». {text}',
     de: 'Der Berechnung zufolge bist du etwa {age} (ostasiatische Alterszählung) in der Phase „{label}“. {text}',
     ja: 'エンジンの計算によると、あなたは現在約{age}歳（数え年）で、「{label}」の段階にいます。{text}',
+    ko: '계산 결과에 따르면 지금은 약 {age}세(세는 나이)이고, “{label}” 구간을 지나는 중이에요. {text}',
   },
   currentPhaseNo: {
     zh: '按引擎的计算，你现在大约 {age} 岁（虚岁）。具体处在哪一段大限，请以排盘页面为准。',
@@ -489,6 +535,7 @@ const T = {
     fr: 'Selon le moteur, vous avez environ {age} ans (décompte traditionnel est-asiatique). Consultez la page du calcul pour l’étape exacte.',
     de: 'Der Berechnung zufolge bist du etwa {age} (ostasiatische Alterszählung). Die genaue Phase findest du auf der Chart-Seite.',
     ja: 'エンジンの計算によると、あなたは現在約{age}歳（数え年）です。具体的にどの大限にいるかは、排盤ページで確認してください。',
+    ko: '계산 결과에 따르면 지금은 약 {age}세(세는 나이)로 나타나요. 지금 어느 대운 구간에 있는지는 명반 페이지에서 확인해 주세요.',
   },
   patternsTitle: {
     zh: '组合起来看',
@@ -497,6 +544,7 @@ const T = {
     fr: 'Vue d’ensemble',
     de: 'Das Gesamtbild',
     ja: '全体を見る',
+    ko: '전체 조합으로 보기',
   },
   patternsIntro: {
     zh: '排盘引擎还看了这张盘的「格局」——也就是几颗星凑在一起形成的整体组合。{tone}',
@@ -505,6 +553,7 @@ const T = {
     fr: 'Le moteur a aussi examiné les « configurations » du thème – des combinaisons d’étoiles qui forment un ensemble. {tone}',
     de: 'Der Engine hat auch die „Muster“ des Horoskops betrachtet – Kombinationen von Sternen, die ein größeres Ganzes ergeben. {tone}',
     ja: '排盤エンジンはこの命盤の「格局」——複数の星が集まってできる全体的な組み合わせ——も見ています。{tone}',
+    ko: '계산 과정에서는 이 명반의 “격국”도 함께 살펴봤어요. 격국은 여러 별이 모여 하나의 전체적인 조합을 이루는 것을 말해요. {tone}',
   },
   patternsShen: {
     zh: ' 传统上命宫还会带几个星神（{k}）。这些多是看岁运、看阶段的标记，不是先天性格；当作古人给命盘做的备注就好，不必当成对你的定义。',
@@ -513,50 +562,11 @@ const T = {
     fr: ' Traditionnellement, votre palais central porte aussi quelques marqueurs ({k}). La plupart décrivent des étapes ou des positions du cycle annuel, non le caractère de naissance : voyez-les comme de vieilles notes sur le thème, non comme une définition de vous. ',
     de: ' Traditionell trägt dein Kernpalast auch ein paar Markierungen ({k}). Die meisten beschreiben Etappen oder Positionen im Jahreszyklus, nicht den angeborenen Charakter – betrachte sie als alte Notizen zum Horoskop, nicht als Definition deiner selbst. ',
     ja: ' 伝統的には、命宮にいくつかの星神（{k}）も添えられます。多くは歳運や段階の位置を示すもので、生まれつきの性格ではありません。古人が命盤に付けた覚え書き程度に受け止め、あなたを定義するものとは考えないでください。',
-  },
-  caveatsIntro: {
-    zh: '几句实话：这份报告把引擎算出的命盘翻成了大白话，方便你对照自己的生活想一想。',
-    en: "A few honest notes: this report turns the engine's chart into plain language, so you can reflect on your own life. ",
-    es: 'Algunas notas honestas: este reportaje traduce la carta del motor a lenguaje sencillo, para que puedas reflexionar sobre tu propia vida. ',
-    fr: 'Quelques mots honnêtes : ce rapport traduit le thème du moteur en langage simple, pour que vous puissiez réfléchir à votre propre vie. ',
-    de: 'Ein paar ehrliche Worte: Dieser Bericht übersetzt das Horoskop des Engines in einfache Sprache, damit du über dein eigenes Leben nachdenken kannst. ',
-    ja: '率直なお断り：このレポートはエンジンが出した命盤を平易な言葉に翻訳し、自分の生活と照らし合わせて考えるためのものです。',
-  },
-  caveatsTimeUnknown: {
-    zh: '你的出生时间不确定，所以没有涉及具体时辰的判断。',
-    en: 'Your birth time is unknown, so nothing depends on a specific hour. ',
-    es: 'Tu hora de nacimiento es incierta, así que nada depende de una hora concreta. ',
-    fr: 'Votre heure de naissance est inconnue, donc rien ne dépend d’une heure précise. ',
-    de: 'Deine Geburtszeit ist unbekannt, also hängt nichts von einer bestimmten Stunde ab. ',
-    ja: '出生時刻が不明なため、特定の時辰に関わる判断は含まれません。',
-  },
-  caveatsTimeClock: {
-    zh: '时间按你填的当地钟表时间算。',
-    en: 'The time was taken from the local clock time you entered. ',
-    es: 'La hora se tomó del reloj local que introdujiste. ',
-    fr: 'L’heure a été prise sur le réveil local que vous avez saisi. ',
-    de: 'Die Zeit stammt aus der lokalen Uhrzeit, die du eingegeben hast. ',
-    ja: '時刻は入力された現地の時計の時刻に基づいています。',
-  },
-  caveatsTimeCorrected: {
-    zh: '时间已按出生地点校正。',
-    en: 'The time was adjusted for your birth location. ',
-    es: 'La hora se ajustó según tu lugar de nacimiento. ',
-    fr: 'L’heure a été ajustée selon votre lieu de naissance. ',
-    de: 'Die Zeit wurde nach deinem Geburtsort korrigiert. ',
-    ja: '出生場所に基づいて時刻を補正しました。',
-  },
-  caveatsClosing: {
-    zh: '它不预测将来会发生什么，不判断吉凶，也不会替你做任何决定。事业、感情、健康上的具体选择，请靠现实里的信息和专业意见。把它当成一面提供不同角度的镜子就好。',
-    en: "It predicts nothing, judges no outcome, and makes no decisions for you. For real choices about career, relationships or health, rely on real information and qualified advice. Treat it as a mirror offering a different angle.",
-    es: 'No predice nada, no juzga resultados y no toma decisiones por ti. Para decisiones reales sobre carrera, relaciones o salud, apóyate en información real y en opinión cualificada. Trátalo como un espejo que ofrece otro ángulo.',
-    fr: 'Il ne prédit rien, ne juge aucun résultat et ne prend aucune décision pour vous. Pour de vrais choix sur la carrière, les relations ou la santé, appuyez-vous sur des informations réelles et un avis qualifié. Considérez-le comme un miroir offrant un autre angle.',
-    de: 'Es sagt nichts voraus, beurteilt kein Ergebnis und trifft keine Entscheidungen für dich. Bei echten Entscheidungen über Karriere, Beziehungen oder Gesundheit, vertraue auf echte Informationen und qualifizierten Rat. Betrachte es als Spiegel mit einem anderen Blickwinkel.',
-    ja: '将来起こることを予測したり、吉凶を判断したり、あなたに代わって決断したりすることはありません。キャリア、人間関係、健康に関する具体的な選択は、現実の情報と専門家の意見に依拠してください。別の角度を提供する鏡として捉えれば十分です。',
+    ko: ' 전통적으로 명궁에는 몇 가지 신살({k})이 함께 붙기도 해요. 이들은 대개 세운이나 운의 단계를 살피는 표시로, 타고난 성격을 뜻하는 것은 아니에요. 옛사람이 명반에 남긴 메모 정도로 받아들이고, 당신을 규정하는 말로 여기지 않아도 돼요.',
   },
 } satisfies Record<string, Record<Lang, string> | Array<Record<Lang, string>>>;
 
-/** 主星/辅星/四化嵌入句的前缀与后缀（六语言）。 */
+/** 主星/辅星/四化嵌入句的前缀与后缀（七语言）。 */
 const SLOT: Record<'majors' | 'aux' | 'sihua', Record<Lang, Slot>> = {
   majors: {
     zh: { prefix: '这里有', suffix: '。' },
@@ -565,6 +575,7 @@ const SLOT: Record<'majors' | 'aux' | 'sihua', Record<Lang, Slot>> = {
     fr: { prefix: 'Ici, ', suffix: '. ' },
     de: { prefix: 'Hier sind ', suffix: '. ' },
     ja: { prefix: 'ここには', suffix: '。' },
+    ko: { prefix: '이 자리에는 이런 별이 들어와 있어요: ', suffix: '. ' },
   },
   aux: {
     zh: { prefix: '另外', suffix: '。' },
@@ -573,6 +584,7 @@ const SLOT: Record<'majors' | 'aux' | 'sihua', Record<Lang, Slot>> = {
     fr: { prefix: 'De plus ', suffix: '. ' },
     de: { prefix: 'Außerdem ', suffix: '. ' },
     ja: { prefix: 'さらに', suffix: '。' },
+    ko: { prefix: '이 밖에 이런 별도 함께 있어요: ', suffix: '. ' },
   },
   sihua: {
     zh: { prefix: '还标出了', suffix: '。' },
@@ -581,6 +593,7 @@ const SLOT: Record<'majors' | 'aux' | 'sihua', Record<Lang, Slot>> = {
     fr: { prefix: 'Marqué : ', suffix: '. ' },
     de: { prefix: 'Markiert: ', suffix: '. ' },
     ja: { prefix: '次が示されています：', suffix: '。' },
+    ko: { prefix: '다음과 같은 사화도 표시되어 있어요: ', suffix: '. ' },
   },
 };
 
@@ -661,8 +674,8 @@ export function generateFullReading(
 
   // 大限：每十年一个阶段，取该阶段宫位的星曜翻译，只讲主题不讲事件。
   // 年龄前缀与单位按语言分别写成映射，避免嵌套三元把英文错落到德文 Jahre。
-  const AGE_PREFIX: Record<Lang, string> = { zh: '', ja: '', en: 'Age ', es: 'Edad ', fr: 'Âge ', de: 'Alter ' };
-  const AGE_UNIT: Record<Lang, string> = { zh: ' 岁', ja: '歳', en: ' years', es: ' años', fr: ' ans', de: ' Jahre' };
+  const AGE_PREFIX: Record<Lang, string> = { zh: '', ja: '', ko: '', en: 'Age ', es: 'Edad ', fr: 'Âge ', de: 'Alter ' };
+  const AGE_UNIT: Record<Lang, string> = { zh: ' 岁', ja: '歳', ko: '세', en: ' years', es: ' años', fr: ' ans', de: ' Jahre' };
   // 宫名：zh / ja 沿用汉字（日文同字），其余语言用 PALACE_META 的本地化标题，不在西/法/德文里露出中文。
   const palaceNameIn = (name: string) =>
     lang === 'zh' || lang === 'ja' ? name : (PALACE_META[name]?.[lang]?.title ?? name);
@@ -729,18 +742,9 @@ export function generateFullReading(
     patternsSection = undefined;
   }
 
-  // 夏令时核对提醒：偏移已按 IANA（含夏令时）换算，这里只说明、不让用户手动加减。
-  const bi = chart.birthInfo;
-  const dstText = timeMeta.hasDST && bi
-    ? ` ${chinaDSTNotice(bi.year, bi.month, bi.day, lang) ?? ''}`
-    : '';
-
-  const timeCaveat =
-    timeMeta.timeStatus === 'unknown' ? L(T.caveatsTimeUnknown)
-    : timeMeta.timeStatus === 'clock' ? L(T.caveatsTimeClock)
-    : L(T.caveatsTimeCorrected);
-
-  const caveats = L(T.caveatsIntro) + timeCaveat + dstText + L(T.caveatsClosing);
+  // 「怎么读这份报告」统一由 lib/caveats.ts 拼装：展示层用同一份模板重算，
+  // 旧报告刷新后也能拿到当前文案。
+  const caveats = composeCaveats(lang, { timeStatus: timeMeta.timeStatus, hasDST: timeMeta.hasDST });
 
   // 04 一句话认识自己：只取命宫主星的本地化标签与天赋，不引入新数据。
   const joinList = (xs: string[]) => xs.join(lang === 'zh' || lang === 'ja' ? '、' : ', ');

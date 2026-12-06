@@ -62,7 +62,7 @@ export async function generateBasicReading(
         '严格规则：只能使用用户提供的命盘事实，不得自行推算、补全或编造任何星曜、宫位、四化、大限、流年、事件。',
         '输出仅限性格与行事方式的温和描述；不做预测、不判断吉凶、不给人生建议。',
         '只输出 JSON，含 overview / personality / strengths / caveats 四个字符串字段，每段 120 字以内。',
-        'overview 用一两句点出最突出的性格关键词；personality 讲这是个什么样的人；strengths 讲日常里比较擅长什么；caveats 用大白话说明这是性格参考、不是预言，不替人做决定，但不出现「时辰索引」等内部字段。',
+        'overview 用一两句点出最突出的性格关键词；personality 讲这是个什么样的人；strengths 讲日常里比较擅长什么；caveats 只用一句温和的话收尾：这是用来对照自己的参考，不是预言，也不替人做决定（40 字以内）。',
       ].join('\n')
     : [
         `Write the entire reading in ${aiName}. Every JSON field — overview, personality, strengths, caveats — must be in ${aiName}; do not write any part of the reading in English.`,
@@ -74,7 +74,7 @@ export async function generateBasicReading(
         'Strict rules: use only the chart facts provided. Never compute, complete or invent stars, palaces, si hua, da xian, yearly luck or events.',
         'Stay within gentle descriptions of character and behaviour. No predictions, no fortune judgements, no life advice.',
         'Output JSON only, with four string fields: overview, personality, strengths, caveats. Max 120 words each.',
-        'overview names the standout trait in a sentence or two; personality describes what the person is like; strengths covers what comes naturally; caveats says in plain words that this is a reflection, not a prediction, and doesn\'t decide anything for them — never expose internal fields like "hour branch index".',
+        'overview names the standout trait in a sentence or two; personality describes what the person is like; strengths covers what comes naturally; caveats is one short warm closing line — a reading to reflect on, not a forecast, and it decides nothing for them. Keep it under 20 words, no list of terms.',
       ].join('\n');
 
   const res = await fetch(`${base.replace(/\/$/, '')}/chat/completions`, {

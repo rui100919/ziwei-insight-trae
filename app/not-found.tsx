@@ -12,6 +12,7 @@ const S: Record<Lang, { title: string; subtitle: string; home: string; gen: stri
   fr: { title: 'Cette page n’est pas sur le thème', subtitle: 'La page que vous cherchez n’existe pas ou a été supprimée.', home: 'Retour à l’accueil', gen: 'Générer une lecture' },
   de: { title: 'Diese Seite ist nicht im Horoskop', subtitle: 'Die von dir besuchte Seite existiert nicht oder wurde entfernt.', home: 'Zurück zur Startseite', gen: 'Eine Deutung erstellen' },
   ja: { title: 'このページは命盤にありません', subtitle: 'アクセスしたページは存在しないか、削除されました。', home: 'ホームに戻る', gen: '解読を生成' },
+  ko: { title: '이 페이지는 명반에 없습니다', subtitle: '방문하신 페이지가 존재하지 않거나 삭제되었습니다.', home: '홈으로 돌아가기', gen: '해석 생성' },
 };
 
 export default function NotFound() {

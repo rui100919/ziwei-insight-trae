@@ -15,7 +15,7 @@ export const runtime = 'nodejs';
 /** 防滥用：演示模式放宽以便本地验证，正式模式按 IP 收紧。 */
 const RATE_WINDOW_MS = 60_000;
 
-/** 未指定档案名称时的默认标签（六语言），与排盘页口径一致。 */
+/** 未指定档案名称时的默认标签（七语言），与排盘页口径一致。 */
 const DEFAULT_PROFILE_LABEL: Record<Lang, string> = {
   zh: '我的命盘',
   en: 'My Chart',
@@ -23,6 +23,7 @@ const DEFAULT_PROFILE_LABEL: Record<Lang, string> = {
   fr: 'Mon thème',
   de: 'Mein Horoskop',
   ja: '私の命盤',
+  ko: '내 명반',
 };
 
 export async function POST(request: Request) {

@@ -75,5 +75,7 @@ export function eventBasis(fact: EventYearFact, lang: Lang): string {
       return `${fact.year} · décennie ${decade}${first ? ' (commence cette année)' : ''} · Palais de la Vie annuel ${yearPalace} · Ji annuel ${ji}→${jiPalace}`;
     case 'de':
       return `${fact.year} · Dekade ${decade}${first ? ' (beginnt dieses Jahr)' : ''} · Jahres-Lebenspalast ${yearPalace} · Jahres-Ji ${ji}→${jiPalace}`;
+    case 'ko':
+      return `${fact.year} · 대운 ${decade}${first ? ' (이 해에 시작)' : ''} · 세운 명궁 ${yearPalace} · 세운 화기 ${ji}→${jiPalace}`;
   }
 }

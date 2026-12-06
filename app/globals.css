@@ -1752,6 +1752,49 @@ footer {
   color: rgba(var(--ink-rgb), 0.4);
 }
 
+/* ---------------- 章节内折叠说明（边界/免责默认收起） ---------------- */
+.note-fold {
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+}
+.note-fold summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 2px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: rgba(var(--ink-rgb), 0.5);
+  transition: color 0.3s ease;
+}
+.note-fold summary::-webkit-details-marker {
+  display: none;
+}
+.note-fold summary:hover {
+  color: rgba(var(--ink-rgb), 0.78);
+}
+.note-fold summary::after {
+  content: '+';
+  margin-left: auto;
+  font-family: var(--latin);
+  font-size: 14px;
+  color: var(--gold-deep);
+}
+.note-fold[open] summary::after {
+  content: '−';
+}
+.note-fold-body {
+  padding: 0 2px 20px;
+}
+.note-fold-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 2;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
 /* ---------------- palace accordion (scoped under .report 以避免与网格 .palace 冲突) ---------------- */
 .report .palaces {
   max-width: 860px;

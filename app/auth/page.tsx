@@ -20,6 +20,7 @@ const AUTH_ERRORS: AuthErrorEntry[] = [
     zh: '邮箱或密码不正确。', en: 'Email or password is incorrect.',
     es: 'El correo o la contraseña son incorrectos.', fr: 'L’adresse e-mail ou le mot de passe est incorrect.',
     de: 'E-Mail oder Passwort ist falsch.', ja: 'メールアドレスまたはパスワードが正しくありません。',
+    ko: '이메일 또는 비밀번호가 올바르지 않습니다.',
   },
   {
     match: /email not confirmed/i,
@@ -28,6 +29,7 @@ const AUTH_ERRORS: AuthErrorEntry[] = [
     fr: 'Votre e-mail n’est pas encore vérifié. Ouvrez d’abord le lien de vérification dans votre boîte de réception.',
     de: 'Deine E-Mail ist noch nicht verifiziert. Öffne zuerst den Bestätigungslink in deinem Postfach.',
     ja: 'メールアドレスはまだ認証されていません。受信トレイの認証リンクを先に開いてください。',
+    ko: '이메일 인증이 아직 완료되지 않았습니다. 먼저 받은편지함의 인증 링크를 열어주세요.',
   },
   {
     match: /user already registered/i,
@@ -36,12 +38,14 @@ const AUTH_ERRORS: AuthErrorEntry[] = [
     fr: 'Cet e-mail est déjà inscrit — connectez-vous plutôt.',
     de: 'Diese E-Mail ist bereits registriert — bitte melde dich stattdessen an.',
     ja: 'このメールアドレスはすでに登録されています。ログインしてください。',
+    ko: '이미 가입된 이메일입니다. 로그인해 주세요.',
   },
   {
     match: /password should be at least/i,
     zh: '密码至少需要 6 位。', en: 'Password must be at least 6 characters.',
     es: 'La contraseña debe tener al menos 6 caracteres.', fr: 'Le mot de passe doit comporter au moins 6 caractères.',
     de: 'Das Passwort muss mindestens 6 Zeichen lang sein.', ja: 'パスワードは6文字以上で入力してください。',
+    ko: '비밀번호는 6자 이상이어야 합니다.',
   },
   {
     match: /rate limit|too many requests/i,
@@ -50,6 +54,7 @@ const AUTH_ERRORS: AuthErrorEntry[] = [
     fr: 'Trop de tentatives. Attendez un instant et réessayez.',
     de: 'Zu viele Versuche. Bitte warte einen Moment und versuche es erneut.',
     ja: '試行回数が多すぎます。しばらくしてからもう一度お試しください。',
+    ko: '요청 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.',
   },
 ];
 
@@ -57,6 +62,7 @@ const AUTH_FALLBACK: Record<Lang, string> = {
   zh: '操作没有成功，请稍后再试。', en: 'That did not work. Please try again.',
   es: 'No se pudo completar. Inténtalo de nuevo más tarde.', fr: 'Ça n’a pas fonctionné. Veuillez réessayer.',
   de: 'Das hat nicht geklappt. Bitte versuche es erneut.', ja: '操作に失敗しました。しばらくしてからもう一度お試しください。',
+  ko: '요청을 처리하지 못했습니다. 다시 시도해 주세요.',
 };
 
 function authError(message: string, lang: Lang): string {
@@ -116,6 +122,14 @@ const S: Record<Lang, {
     subtitleAlt: 'アカウントを作成すると、無料の基礎解読を1回受けられます。',
     demoBanner: 'デモ環境：任意のメールアドレスとパスワードで全体の流れを体験できます。命盤は実際のエンジンで計算され、レポート本文はサンプルです。',
     termsPrefix: '登録することで、', termsLink: '利用規約とプライバシーポリシー', termsSuffix: 'に同意したものとみなされます。18歳以上である必要があります。',
+  },
+  ko: {
+    hero1: '열두 궁,', hero2: '나만의 인생 지도 한 장.',
+    heroDesc: '자미두수는 천 년 동안 사람들의 삶을 읽어 온 전통입니다. 저희는 이를 알기 쉽고 개인 맞춤형 해석으로 풀어, 고객님의 계정에만 보관합니다.',
+    eyebrowSignup: '시작하기', eyebrowSignin: '환영합니다',
+    subtitleAlt: '계속 진행하면 명반, 해석, 계정을 이용할 수 있습니다.',
+    demoBanner: '데모 환경: 아무 이메일과 비밀번호로 전체 흐름을 둘러볼 수 있습니다. 명반은 실제 엔진으로 계산되며, 리포트 내용은 예시입니다.',
+    termsPrefix: '가입하시면', termsLink: '이용약관과 개인정보 처리방침', termsSuffix: '내용에 동의한 것으로 간주됩니다. 만 18세 이상이어야 합니다.',
   },
 };
 

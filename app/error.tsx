@@ -13,6 +13,7 @@ const S: Record<Lang, { title: string; subtitle: string; retry: string; home: st
   fr: { title: 'Une erreur est survenue', subtitle: 'Une erreur inattendue s’est produite pendant le chargement. Vous pouvez réessayer ou retourner à l’accueil.', retry: 'Réessayer', home: 'Retour à l’accueil' },
   de: { title: 'Etwas ist schiefgelaufen', subtitle: 'Beim Laden der Seite ist ein unerwarteter Fehler aufgetreten. Du kannst es erneut versuchen oder zur Startseite zurückkehren.', retry: 'Erneut versuchen', home: 'Zurück zur Startseite' },
   ja: { title: '問題が発生しました', subtitle: 'ページの読み込み中に予期しないエラーが発生しました。再試行するか、ホームに戻ることができます。', retry: '再試行', home: 'ホームに戻る' },
+  ko: { title: '문제가 발생했습니다', subtitle: '페이지를 불러오는 중 예기치 않은 오류가 발생했습니다. 다시 시도하거나 홈으로 돌아갈 수 있습니다.', retry: '다시 시도', home: '홈으로 돌아가기' },
 };
 
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {

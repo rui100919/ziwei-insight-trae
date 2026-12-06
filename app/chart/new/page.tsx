@@ -52,6 +52,11 @@ const META: Record<Lang, { title: string; description: string }> = {
     description:
       '生年月日・時刻・出生地を入力すると、オープンソースエンジンで紫微斗数の命盤を精密に作成します。十二宮と主星の骨格を登録なしで無料確認できます。',
   },
+  ko: {
+    title: '자미두수 명반 무료 만들기 · 회원가입 없이',
+    description:
+      '생년월일, 출생 시간, 출생지를 입력하면 오픈소스 엔진으로 자미두수 명반을 계산해 드립니다. 회원가입 없이 열두 궁과 주성을 무료로 확인할 수 있습니다.',
+  },
 };
 
 export async function generateMetadata(): Promise<Metadata> {

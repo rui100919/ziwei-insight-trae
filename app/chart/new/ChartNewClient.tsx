@@ -19,6 +19,22 @@ import {
 } from '@/lib/ziwei/event-types';
 import { trackEvent, E } from '@/lib/analytics';
 
+/** 四化的短名。中文/日文沿用「天梁化禄」的写法，其他语言用罗马字或韩文。 */
+const HUA_SHORT: Record<Lang, Record<string, string>> = {
+  zh: { 禄: '化禄', 权: '化权', 科: '化科', 忌: '化忌' },
+  ja: { 禄: '化禄', 权: '化权', 科: '化科', 忌: '化忌' },
+  ko: { 禄: '화록', 权: '화권', 科: '화과', 忌: '화기' },
+  en: { 禄: 'Lu', 权: 'Quan', 科: 'Ke', 忌: 'Ji' },
+  es: { 禄: 'Lu', 权: 'Quan', 科: 'Ke', 忌: 'Ji' },
+  fr: { 禄: 'Lu', 权: 'Quan', 科: 'Ke', 忌: 'Ji' },
+  de: { 禄: 'Lu', 权: 'Quan', 科: 'Ke', 忌: 'Ji' },
+};
+
+/** 中文/日文不用空格也用全角逗号，其余语言用空格与西文逗号。 */
+function joinCJK(lang: Lang): { sep: string; space: string } {
+  return lang === 'zh' || lang === 'ja' ? { sep: '，', space: '' } : { sep: ', ', space: ' ' };
+}
+
 /** 印章文字拆成竖排两行：拉丁按空格拆，中文按字拆（与首页一致）。 */
 function sealLines(s: string): string[] {
   return s.includes(' ') ? s.split(' ') : Array.from(s);
@@ -95,10 +111,21 @@ const S: Record<Lang, {
     freeNote: 'アカウントごとに無料解読を1回利用できます。生成には通常1分ほどかかります。',
     tzCityMismatch: '選択したタイムゾーンが出生都市と一致していません。真太陽時が数時間ずれる可能性があるため、都市を選び直してください。',
   },
+  ko: {
+    errChooseProfile: '출생 정보를 선택해 주세요', errPlaceTimezone: '출생지와 시간대를 입력해 주세요',
+    defaultProfileLabel: '내 명반', newReadingEyebrow: '새 해석',
+    tabSaved: '저장된 정보', tabNew: '새 정보 입력', chooseBirthDetails: '출생 정보 선택',
+    timeUnknownNote: '시간 미정: 출생 시간을 추가하기 전까지는 이 정보로 해석을 생성하지 않습니다.',
+    profileNameLabel: '정보 이름 (선택)', profileNamePlaceholder: '예: 내 명반 / 자녀',
+    saveProfileHint: '다음에 바로 쓸 수 있도록 이 정보 저장',
+    freeNote: '계정당 무료 해석 1회가 제공됩니다. 생성은 보통 1분가량 걸립니다.',
+    tzCityMismatch: '선택한 시간대가 출생 도시와 일치하지 않아 진태양시가 몇 시간 어긋날 수 있습니다. 도시를 다시 선택해 주세요.',
+  },
 };
 
 const PROFILE_NAME: Record<Lang, string> = {
   zh: '姓名', en: 'Name', es: 'Nombre', fr: 'Nom', de: 'Name', ja: 'お名前',
+  ko: '이름',
 };
 
 /** 时辰未定时 /api/chart/year-facts 返回的「已确定」信息。 */
@@ -1072,14 +1099,18 @@ export default function NewChartPage() {
                         <li>
                           <b>{t(lang, 'timeUnknownSiHua')}</b>
                           {' · '}
-                          {timeFacts.siHua.map((x) => `${x.star}化${x.hua}`).join('，')}
+                          {timeFacts.siHua
+                            .map((x) => `${x.star}${joinCJK(lang).space}${HUA_SHORT[lang][x.hua] ?? x.hua}`)
+                            .join(joinCJK(lang).sep)}
                         </li>
                       )}
                       {timeFacts.stars.length > 0 && (
                         <li>
                           <b>{t(lang, 'timeUnknownStars')}</b>
                           {' · '}
-                          {timeFacts.stars.map((s) => `${s.name}·${BRANCH[lang][s.branch]}`).join('，')}
+                          {timeFacts.stars
+                            .map((s) => `${s.name}·${BRANCH[lang][s.branch]}`)
+                            .join(joinCJK(lang).sep)}
                         </li>
                       )}
                     </ul>

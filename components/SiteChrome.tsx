@@ -12,6 +12,7 @@ const DEMO_BANNER: Record<Lang, string> = {
   fr: 'Mode démo · les thèmes sont calculés par le vrai moteur, les lectures sont des exemples ; les données restent dans votre navigateur',
   de: 'Demo-Modus · Horoskope werden von der echten Engine berechnet, Deutungen sind Beispiele; Daten bleiben nur in deinem Browser',
   ja: 'デモモード · 命盤は実際のエンジンで計算され、解読はサンプル文案です。データはご利用のブラウザにのみ保存されます',
+  ko: '데모 모드 · 명반은 실제 엔진으로 계산되며, 해석은 예시 문구입니다. 데이터는 이 브라우저에만 저장됩니다',
 };
 
 const FOOTER: Record<Lang, { guides: string; legal: string; cultural: string }> = {
@@ -21,6 +22,7 @@ const FOOTER: Record<Lang, { guides: string; legal: string; cultural: string }> 
   fr: { guides: 'Palais et étoiles', legal: 'Confidentialité · Conditions · Avertissement', cultural: 'Réservé à la réflexion culturelle et à l’exploration personnelle · 18+' },
   de: { guides: 'Paläste & Sterne', legal: 'Datenschutz · Bedingungen · Haftungsausschluss', cultural: 'Nur für kulturelle Reflexion und Selbsterkundung · 18+' },
   ja: { guides: '十二宮と主星', legal: 'プライバシー · 利用規約 · 免責事項', cultural: '文化研究と自己探求のみを目的とします · 18歳以上' },
+  ko: { guides: '열두 궁과 주성', legal: '개인정보 처리방침 · 이용약관 · 면책사항', cultural: '문화 연구와 자기 탐색만을 목적으로 합니다 · 18세 이상' },
 };
 
 /** 顶部演示模式提示条（仅演示模式渲染）。 */

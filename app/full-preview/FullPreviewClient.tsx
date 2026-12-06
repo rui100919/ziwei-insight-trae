@@ -18,7 +18,7 @@ type FullContent = {
   caveats: string;
 };
 
-/** 本页局部文案（字典里没有的条目），六语言各自独立翻译。 */
+/** 本页局部文案（字典里没有的条目），七语言各自独立翻译。 */
 type PreviewStrings = {
   home: string; redirecting: string; sampleChart: string; age: string; palaces: string; phases: string;
 };
@@ -29,6 +29,7 @@ const S: Record<Lang, PreviewStrings> = {
   fr: { home: 'Accueil', redirecting: 'Redirection…', sampleChart: 'Thème d’exemple', age: 'âge', palaces: 'palais', phases: 'périodes' },
   de: { home: 'Startseite', redirecting: 'Weiterleitung…', sampleChart: 'Beispielhoroskop', age: 'Alter', palaces: 'Paläste', phases: 'Phasen' },
   ja: { home: 'ホームに戻る', redirecting: '支払いに移動中…', sampleChart: 'サンプル命盤', age: '数え年', palaces: '宮', phases: '段階' },
+  ko: { home: '홈', redirecting: '결제 페이지로 이동 중…', sampleChart: '예시 명반', age: '세는 나이', palaces: '궁', phases: '단계' },
 };
 type Meta = {
   birthInfo: { year: number; month: number; day: number; hour?: number; gender: string; city: string };
@@ -328,7 +329,13 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
                 <span className="ch-no">{sectionNo('caveats')}</span>
                 <h2>{t(lang, 'caveats')}</h2>
               </div>
-              <p className="ch-body" style={{ whiteSpace: 'pre-wrap' }}>{content.caveats}</p>
+              {/* 边界说明默认收起：正文先给解读，免责不挡在前面 */}
+              <details className="note-fold">
+                <summary>{t(lang, 'caveatsFold')}</summary>
+                <div className="note-fold-body">
+                  <p style={{ whiteSpace: 'pre-wrap' }}>{content.caveats}</p>
+                </div>
+              </details>
               <p className="fineprint" data-reveal>
                 {t(lang, 'fullNote')} {t(lang, 'disclaimer')}
               </p>

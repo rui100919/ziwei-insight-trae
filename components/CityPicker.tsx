@@ -11,6 +11,7 @@ const UI: Record<Lang, { placeholder: string; loading: string; expanding: string
   fr: { placeholder: 'Saisissez une ville, ex. Shanghai', loading: 'Chargement des villes…', expanding: 'Recherche dans la liste complète des villes…' },
   de: { placeholder: 'Stadt eingeben, z. B. Shanghai', loading: 'Städte werden geladen…', expanding: 'Suche in der vollständigen Städtenliste…' },
   ja: { placeholder: '都市を入力（例：上海 / Shanghai）', loading: '都市データを読み込み中…', expanding: 'すべての都市リストを検索中…' },
+  ko: { placeholder: '도시 이름을 입력하세요. 예: Shanghai', loading: '도시 데이터를 불러오는 중…', expanding: '전체 도시 목록에서 검색하는 중…' },
 };
 
 type Props = {

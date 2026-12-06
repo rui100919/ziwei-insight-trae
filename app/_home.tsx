@@ -21,6 +21,7 @@ const GUIDES_LINK: Record<Lang, string> = {
   fr: 'Palais et étoiles, un par un',
   de: 'Paläste und Sterne, einzeln erklärt',
   ja: '十二宮と主星を一つずつ',
+  ko: '열두 궁과 주성, 하나씩 풀어보기',
 };
 
 /** 流年页内链：给「今年怎么样」这类搜索一个落点。 */
@@ -31,6 +32,7 @@ const LIUNIAN_LINK: Record<Lang, string> = {
   fr: '2027, l’année à venir en bref',
   de: '2027, das kommende Jahr im Überblick',
   ja: '2027年（丁未）の流年をざっと見る',
+  ko: '2027년 정미년(丁未) 세운 한눈에 보기',
 };
 
 /** data-reveal 交错延迟的内联自定义属性。 */

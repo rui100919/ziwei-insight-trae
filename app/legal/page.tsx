@@ -12,6 +12,7 @@ const S: Record<Lang, { eyebrow: string; effective: string; navAria: string; con
   fr: { eyebrow: 'CONDITIONS & POLITIQUES', effective: 'Entrée en vigueur', navAria: 'Navigation par section', contact: 'Contact', back: '← Retour à l’accueil' },
   de: { eyebrow: 'BEDINGUNGEN & RICHTLINIEN', effective: 'Gültig ab', navAria: 'Abschnittsnavigation', contact: 'Kontakt', back: '← Zurück zur Startseite' },
   ja: { eyebrow: '規約とポリシー', effective: '発効日', navAria: 'セクションナビゲーション', contact: 'お問い合わせ', back: '← ホームに戻る' },
+  ko: { eyebrow: '약관과 정책', effective: '시행일', navAria: '섹션 바로가기', contact: '문의', back: '← 홈으로 돌아가기' },
 };
 
 export default function LegalPage() {

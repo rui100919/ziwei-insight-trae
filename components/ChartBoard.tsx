@@ -9,6 +9,7 @@ export const BRANCH: Record<Lang, string[]> = {
   es: ['Zi', 'Chou', 'Yin', 'Mao', 'Chen', 'Si', 'Wu', 'Wei', 'Shen', 'You', 'Xu', 'Hai'],
   fr: ['Zi', 'Chou', 'Yin', 'Mao', 'Chen', 'Si', 'Wu', 'Wei', 'Shen', 'You', 'Xu', 'Hai'],
   de: ['Zi', 'Chou', 'Yin', 'Mao', 'Chen', 'Si', 'Wu', 'Wei', 'Shen', 'You', 'Xu', 'Hai'],
+  ko: ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'],
 };
 
 // 宫位译名：zh/ja 直接显示引擎给出的汉字宫名（日文读者可识），其余语言查翻译表。
@@ -33,6 +34,11 @@ const PALACE: Record<Exclude<Lang, 'zh' | 'ja'>, Record<string, string>> = {
     财帛: 'Vermögen', 疾厄: 'Gesundheit', 迁移: 'Reise', 仆役: 'Freunde', 交友: 'Freunde',
     官禄: 'Karriere', 田宅: 'Zuhause', 福德: 'Seele', 父母: 'Eltern',
   },
+  ko: {
+    命宫: '명궁', 身宫: '신궁', 兄弟: '형제', 夫妻: '부부', 子女: '자녀',
+    财帛: '재백', 疾厄: '질액', 迁移: '천이', 仆役: '노복', 交友: '노복',
+    官禄: '관록', 田宅: '전택', 福德: '복덕', 父母: '부모',
+  },
 };
 
 const LABEL: Record<Lang, {
@@ -45,6 +51,7 @@ const LABEL: Record<Lang, {
   fr: { borrow: 'emprunté', empty: 'Vide', ming: 'V', shen: 'C', twelve: 'Douze palais', ruler: 'Maître', body: 'Corps', tapHint: 'Touchez un palais pour accéder à sa lecture' },
   de: { borrow: 'geliehen', empty: 'Leer', ming: 'L', shen: 'K', twelve: 'Zwölf Paläste', ruler: 'Herrscher', body: 'Körper', tapHint: 'Tippe auf einen Palast, um zu seiner Deutung zu springen' },
   ja: { borrow: '借', empty: '空宮', ming: '命', shen: '身', twelve: '十二宮', ruler: '命主', body: '身主', tapHint: '宮をクリックすると該当する解読に移動します' },
+  ko: { borrow: '빌림', empty: '공궁', ming: '명', shen: '신', twelve: '열두 궁', ruler: '명주', body: '신주', tapHint: '궁을 탭하면 해당 해석으로 이동합니다' },
 };
 
 function palaceLabel(name: string, lang: Lang): string {
@@ -61,6 +68,7 @@ function lunarLabel(lang: Lang, lunar: { lunarYear: number; lunarMonth: number; 
     case 'es': return `Mes lunar ${m}${leap ? ' (bis)' : ''}, día ${lunar.lunarDay}`;
     case 'fr': return `Mois lunaire ${m}${leap ? ' (intercalaire)' : ''}, jour ${lunar.lunarDay}`;
     case 'de': return `Mondmonat ${m}${leap ? ' (Schalt)' : ''}, Tag ${lunar.lunarDay}`;
+    case 'ko': return `음력 ${lunar.lunarYear}년 ${leap ? '윤' : ''}${m}월 ${lunar.lunarDay}일`;
     default: return `Lunar month ${m}${leap ? ' (leap)' : ''}, day ${lunar.lunarDay}`;
   }
 }

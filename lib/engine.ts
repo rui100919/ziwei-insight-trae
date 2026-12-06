@@ -67,6 +67,7 @@ function dstWhen(year: number, lang: Lang): string {
       case 'fr': return 'cet été-là';
       case 'de': return 'in jenem Sommer';
       case 'ja': return 'その年の夏';
+      case 'ko': return '그해 여름';
     }
   }
   const { startMonth, startDay, endMonth, endDay } = span;
@@ -77,6 +78,7 @@ function dstWhen(year: number, lang: Lang): string {
     case 'fr': return `du ${startDay} ${MONTH_FR[startMonth]} au ${endDay} ${MONTH_FR[endMonth]}`;
     case 'de': return `${startDay}. ${MONTH_DE[startMonth]} bis ${endDay}. ${MONTH_DE[endMonth]}`;
     case 'ja': return `${startMonth}月${startDay}日〜${endMonth}月${endDay}日`;
+    case 'ko': return `${startMonth}월 ${startDay}일부터 ${endMonth}월 ${endDay}일까지`;
   }
 }
 
@@ -101,6 +103,8 @@ export function chinaDSTNotice(year: number, month: number, day: number, lang: L
       return `In ${year} galt in Festlandchina die Sommerzeit (${when}). Dieses Horoskop rechnet die eingegebene Zeit als damalige Uhrzeit um, du musst also nichts selbst verschieben. Wenn du bereits eine umgerechnete Standardzeit eingegeben hast, gib bitte die ursprüngliche Uhrzeit erneut ein.`;
     case 'ja':
       return `${year}年、中国本土では夏時間（${when}）が実施されていました。この命盤は入力された時刻を当時の時計の時刻として真太陽時に換算するため、ご自身で1時間を足し引きする必要はありません。すでに標準時に換算した時刻を入力した場合は、当時の時計の時刻に戻して再入力してください。`;
+    case 'ko':
+      return `${year}년에는 중국 본토에서 서머타임(${when})이 시행되었어요. 이 명반은 입력하신 시각을 당시의 시계 시각으로 보고 진태양시로 환산하므로, 직접 한 시간을 더하거나 뺄 필요가 없어요. 만약 이미 표준시로 환산한 시각을 입력하셨다면, 당시의 시계 시각으로 되돌려 다시 입력해 주세요.`;
   }
 }
 
@@ -113,6 +117,7 @@ function timeNoteCorrected(hour: number, y: number, m: number, d: number, lang: 
     case 'fr': return `Corrigé selon la longitude et l’équation du temps ; branche horaire ${hour} ; date du thème ${date}.`;
     case 'de': return `Nach Länge und Zeitgleichung korrigiert; Stundenast ${hour}; Kartendatum ${date}.`;
     case 'ja': return `経度と均時差で補正済み；時辰索引 ${hour}；排盤日 ${date}。`;
+    case 'ko': return `경도와 균시차를 반영해 보정했어요. 시진 번호는 ${hour}번이고, 명반은 ${date} 기준으로 계산했어요.`;
   }
 }
 
@@ -124,6 +129,7 @@ function timeNoteClock(lang: Lang): string {
     case 'fr': return 'Aucune longitude fournie ; l’heure locale du réveil est utilisée.';
     case 'de': return 'Kein Längengrad angegeben; die lokale Uhrzeit wird verwendet.';
     case 'ja': return '経度が未入力のため、現地の時計の時刻で排盤します。';
+    case 'ko': return '경도가 입력되지 않아 현지 시계 시각을 기준으로 명반을 작성했어요.';
   }
 }
 
@@ -135,6 +141,7 @@ function timeNoteUnknown(lang: Lang): string {
     case 'fr': return 'Heure de naissance inconnue ; 子时 (première branche horaire) est retenu. Les conclusions liées à l’heure sont limitées.';
     case 'de': return 'Geburtszeit unbekannt; 子时 (erster Stundenast) angenommen. Zeitabhängige Schlussfolgerungen sind eingeschränkt.';
     case 'ja': return '出生時刻が不明のため、子時で起盤します；時辰に関わる結論の精度は限られます。';
+    case 'ko': return '출생 시간을 알 수 없어 자시(子時, 열두 시진의 첫째 시진)를 기준으로 명반을 작성했어요. 시진과 관련된 결론의 정확도는 제한적이에요.';
   }
 }
 
@@ -207,6 +214,7 @@ const INSTRUCTION: Record<Lang, string> = {
   fr: 'N’utilise que les faits ci-dessus. Ne calcule ni n’invente aucune étoile, palais, si hua, da xian ni chance annuelle.',
   de: 'Verwende nur die oben genannten Fakten. Berechne oder erfinde keine Sterne, Paläste, Si Hua, Da Xian oder Jahresglück.',
   ja: '上記の命盤の事実だけを使用してください。星曜、宮位、四化、大限、流年を自分で計算したり補ったりしないでください。',
+  ko: '위에 제시된 명반의 사실만 사용하세요. 별, 궁, 사화, 대운, 세운을 스스로 계산하거나 보충하지 마세요.',
 };
 
 /** 把完整命盘压缩成模型可读、且不可自行推演的事实摘要。 */
