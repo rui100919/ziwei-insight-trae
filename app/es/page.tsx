@@ -142,7 +142,7 @@ export default function SpanishHome() {
 
           <section className="guide-section">
             <h2>Preguntas frecuentes</h2>
-            <div className="guide-grid">
+            <div className="guide-grid is-even">
               <div className="guide-card">
                 <span className="idx">Q</span>
                 <span className="body">

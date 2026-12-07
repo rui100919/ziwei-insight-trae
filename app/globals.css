@@ -3972,6 +3972,16 @@ footer {
   border: 1px solid var(--line);
   background: var(--line);
 }
+/* 四宫格：卡片数为 4 时固定两列铺满，避免 auto-fit 末尾留下空格子、
+   把网格的 --line 底色露出来，看起来像一块灰色空缺。 */
+.guide-grid.is-even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 600px) {
+  .guide-grid.is-even {
+    grid-template-columns: 1fr;
+  }
+}
 .guide-card {
   display: flex;
   gap: 14px;
