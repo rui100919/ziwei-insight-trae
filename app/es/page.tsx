@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { WhatsAppShare } from '@/components/WhatsAppShare';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -92,6 +93,7 @@ export default function SpanishHome() {
             <Link className="btn-ghost" href="/full-preview">
               Ver una lectura de ejemplo
             </Link>
+            <WhatsAppShare path="/es" className="btn-ghost" />
           </div>
 
           <section className="guide-section">
