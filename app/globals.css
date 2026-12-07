@@ -3934,15 +3934,17 @@ footer {
 .guide-related ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--line);
-  background: var(--line);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 .guide-related li {
   background: var(--ink);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .guide-related a {
   display: block;
@@ -3967,10 +3969,15 @@ footer {
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1px;
+  gap: 0;
   margin-top: 20px;
-  border: 1px solid var(--line);
-  background: var(--line);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+/* 分隔线画在卡片自身（右/下边框），末行不满时不会再露出整块底色 */
+.guide-grid > * {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 /* 四宫格：卡片数为 4 时固定两列铺满，避免 auto-fit 末尾留下空格子、
    把网格的 --line 底色露出来，看起来像一块灰色空缺。 */
