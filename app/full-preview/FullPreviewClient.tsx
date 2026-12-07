@@ -6,6 +6,7 @@ import { Starfield } from '@/components/oriental/Starfield';
 import { CoverChart } from '@/components/oriental/CoverChart';
 import { PALACE_LABELS, t, type Lang } from '@/lib/i18n';
 import { useLang } from '@/components/LangProvider';
+import { WhatsAppShare } from '@/components/WhatsAppShare';
 
 /** 完整报告内容为单语言结构：所有字符串已是生成时的目标语言。 */
 type FullContent = {
@@ -194,6 +195,7 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
           <div className="cover-actions" data-reveal>
             <a href="#unlock" className="btn">{t(lang, 'previewUnlock')}<span className="arw" aria-hidden="true">→</span></a>
             <a href="/chart/new?v=3" className="btn-ghost">{t(lang, 'start')}</a>
+            <WhatsAppShare className="btn-ghost" />
           </div>
 
           <p className="cover-note" data-reveal>{t(lang, 'fullSampleHint')}</p>

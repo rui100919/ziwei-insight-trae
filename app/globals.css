@@ -426,6 +426,7 @@ button {
   padding: 17px 30px;
   border-radius: 1px;
   border: 1px solid var(--line);
+  background: none; /* 供 <button> 复用，去掉浏览器默认底色 */
   color: var(--cream);
   font-size: 14px;
   letter-spacing: 0.16em;

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { isDemoMode } from '@/lib/demo';
 import type { Lang } from '@/lib/i18n';
 import { useLang } from './LangProvider';
+import { WhatsAppConsult } from './WhatsAppShare';
 
 const DEMO_BANNER: Record<Lang, string> = {
   zh: '演示模式 · 排盘由真实引擎计算，解读为示例文案，数据仅存于本机浏览器',
@@ -42,6 +43,11 @@ export function SiteFooter() {
   const f = FOOTER[lang];
   return (
     <footer className="border-t border-line/80 px-5 py-5 text-center text-[11px] leading-relaxed text-ink-muted print:hidden">
+      {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && (
+        <p className="mb-1">
+          <WhatsAppConsult className="inline-flex items-center gap-1.5 text-gold underline decoration-line hover:text-gold-soft" />
+        </p>
+      )}
       <p>
         <Link href="/guides" className="underline decoration-line hover:text-gold">
           {f.guides}
