@@ -1,6 +1,7 @@
 'use client';
 
 import { t } from '@/lib/i18n';
+import { trackEvent, E } from '@/lib/analytics';
 import { useLang } from './LangProvider';
 
 /** WhatsApp 图标，跟随文字颜色。 */
@@ -20,6 +21,7 @@ export function WhatsAppShare({ path, className = '' }: { path?: string; classNa
   const { lang } = useLang();
 
   function share() {
+    trackEvent(E.WHATSAPP_SHARE_CLICK, { lang });
     const url = new URL(path ?? window.location.href, window.location.origin);
     url.hash = '';
     url.searchParams.set('utm_source', 'whatsapp');
@@ -44,7 +46,13 @@ export function WhatsAppConsult({ className = '' }: { className?: string }) {
 
   const href = `https://wa.me/${number}?text=${encodeURIComponent(t(lang, 'whatsappConsultText'))}`;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      onClick={() => trackEvent(E.WHATSAPP_CONSULT_CLICK, { lang })}
+    >
       <WhatsAppGlyph />
       {t(lang, 'whatsappConsult')}
     </a>

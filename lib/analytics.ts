@@ -34,6 +34,8 @@ export const E = {
   AUTH_REDIRECT: 'auth_redirect',
   TEASER_LOCK_VIEW: 'teaser_lock_view',
   TEASER_LOCK_CLICK: 'teaser_lock_click',
+  WHATSAPP_CONSULT_CLICK: 'whatsapp_consult_click',
+  WHATSAPP_SHARE_CLICK: 'whatsapp_share_click',
 } as const;
 
 export function trackEvent(name: string, props?: TrackProps) {
