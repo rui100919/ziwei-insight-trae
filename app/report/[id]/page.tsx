@@ -12,7 +12,6 @@ import { ChartBoard } from '@/components/ChartBoard';
 import { ReportCoverDesktop, type CoverProps, type CoverText } from '@/components/report/ReportCoverDesktop';
 import { ReportCoverMobile } from '@/components/report/ReportCoverMobile';
 import { Starfield } from '@/components/oriental/Starfield';
-import { WhatsAppShare } from '@/components/WhatsAppShare';
 import { trackEvent, E } from '@/lib/analytics';
 import { writeChartDraft } from '@/lib/chart-draft';
 import { composeCaveats, type CaveatTimeStatus } from '@/lib/caveats';
@@ -935,10 +934,6 @@ export default function ReportPage() {
               </article>
 
               <p className="fineprint report-foot">{isFull ? t(lang, 'disclaimer') : L('entitlement')}</p>
-              {/* 报告需登录才能查看，这里分享公开的排盘入口，避免把私有链接发给别人 */}
-              <div className="unlock-actions">
-                <WhatsAppShare path="/chart/new?v=3" className="btn-ghost" />
-              </div>
             </div>
           </section>
         </>
