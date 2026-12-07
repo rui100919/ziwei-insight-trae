@@ -88,7 +88,7 @@ export default function KoreanHome() {
                 →
               </span>
             </Link>
-            <Link className="btn-ghost" href="/full-preview?lang=ko">
+            <Link className="btn-ghost" href="/ko/full-preview">
               샘플 해석 보기
             </Link>
           </div>

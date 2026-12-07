@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: '完整报告样品 · 十二宫逐宫解读',
   description:
     '紫微斗数完整报告样品：十二宫逐宫解读、十二段大限与当前阶段，排盘由开源引擎计算，解读只基于命盘事实。先看样品，再决定是否生成自己的报告。',
-  alternates: { canonical: '/full-preview' },
+  alternates: { canonical: '/full-preview', languages: { ko: '/ko/full-preview', 'x-default': '/full-preview' } },
   openGraph: {
     type: 'website',
     url: '/full-preview',

@@ -39,6 +39,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { ko: `${base}/ko/chart/new`, 'x-default': `${base}/chart/new` } },
     },
     { url: `${base}/full-preview`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    {
+      url: `${base}/ko/full-preview`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: { languages: { ko: `${base}/ko/full-preview`, 'x-default': `${base}/full-preview` } },
+    },
     { url: `${base}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     ...guides,
     { url: `${base}/liunian/2026`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
