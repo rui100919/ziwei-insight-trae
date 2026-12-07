@@ -928,6 +928,8 @@ export default function ReportPage() {
                     <div className="unlock-actions">
                       <Link className="btn" href="/full-preview?v=3">{t(lang, 'endCtaNew')} →</Link>
                       <Link className="btn-ghost" href="/account?v=3">{t(lang, 'back')}</Link>
+                      {/* 分享公开发排盘入口，不泄露私有报告；与页脚「咨询」区分：这里是转发给别人 */}
+                      <WhatsAppShare path="/chart/new?v=3" className="btn-ghost" />
                     </div>
                     <p className="fine">{t(lang, 'endFine')}</p>
                   </div>
@@ -935,10 +937,6 @@ export default function ReportPage() {
               </article>
 
               <p className="fineprint report-foot">{isFull ? t(lang, 'disclaimer') : L('entitlement')}</p>
-              {/* 分享与咨询是两个用途：分享公开发排盘入口（不泄露私有报告），咨询走页脚 */}
-              <div className="unlock-actions">
-                <WhatsAppShare path="/chart/new?v=3" className="btn-ghost" />
-              </div>
             </div>
           </section>
         </>
