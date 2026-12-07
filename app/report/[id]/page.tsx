@@ -929,7 +929,7 @@ export default function ReportPage() {
                       <Link className="btn" href="/full-preview?v=3">{t(lang, 'endCtaNew')} →</Link>
                       <Link className="btn-ghost" href="/account?v=3">{t(lang, 'back')}</Link>
                       {/* 分享公开发排盘入口，不泄露私有报告；与页脚「咨询」区分：这里是转发给别人 */}
-                      <WhatsAppShare path="/chart/new?v=3" className="btn-ghost" />
+                      <WhatsAppShare path="/chart/new?v=3" className="btn-ghost" label="recommend" />
                     </div>
                     <p className="fine">{t(lang, 'endFine')}</p>
                   </div>

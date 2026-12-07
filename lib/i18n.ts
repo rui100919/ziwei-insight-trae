@@ -304,6 +304,7 @@ const dict = {
   whatsappConsult: m('WhatsApp 咨询', 'Chat on WhatsApp', 'Consultar por WhatsApp', 'Discuter sur WhatsApp', 'Auf WhatsApp fragen', 'WhatsAppで相談', 'WhatsApp 상담'),
   whatsappConsultText: m('你好，我在紫微光年看到完整解读，想咨询一下。', 'Hi! I saw the full reading on Zi Wei Insight and would like to ask a question.', 'Hola, vi la lectura completa en Zi Wei Insight y me gustaría hacer una consulta.', 'Bonjour, j’ai vu la lecture complète sur Zi Wei Insight et j’aimerais poser une question.', 'Hallo! Ich habe die vollständige Deutung bei Zi Wei Insight gesehen und hätte eine Frage.', 'こんにちは。Zi Wei Insight の完全解読を見て、相談したいことがあります。', '안녕하세요. Zi Wei Insight 전체 해석을 보고 문의드리고 싶어요.'),
   whatsappShare: m('分享到 WhatsApp', 'Share on WhatsApp', 'Compartir en WhatsApp', 'Partager sur WhatsApp', 'Auf WhatsApp teilen', 'WhatsAppで共有', 'WhatsApp으로 공유'),
+  whatsappRecommend: m('推荐给朋友', 'Recommend to a friend', 'Recomendar a un amigo', 'Recommander à un ami', 'Freunden empfehlen', '友だちにすすめる', '친구에게 추천하기'),
   whatsappShareText: m('我用紫微光年排了一张紫微命盘，你可以免费排一张看看：', 'I just got my Zi Wei chart on Zi Wei Insight — you can get yours free:', 'Acabo de hacer mi carta Zi Wei en Zi Wei Insight. Tú también puedes hacer la tuya gratis:', 'Je viens de générer mon thème Zi Wei sur Zi Wei Insight — vous pouvez obtenir le vôtre gratuitement :', 'Ich habe gerade mein Zi-Wei-Horoskop bei Zi Wei Insight erstellt – deins bekommst du hier kostenlos:', 'Zi Wei Insight で紫微斗数の命盤を作りました。あなたも無料で作れます：', 'Zi Wei Insight에서 자미두수 명반을 만들었어요. 당신도 무료로 만들어 볼 수 있어요:'),
 
   // — Basic report (reading.html) —

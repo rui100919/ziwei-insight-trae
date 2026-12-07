@@ -17,8 +17,18 @@ function WhatsAppGlyph() {
  * 分享到 WhatsApp：wa.me/?text= 不需要商业号码。
  * 默认分享当前页；传入 path 可分享固定公开页（报告页需登录，不该把私有链接分享出去）。
  */
-export function WhatsAppShare({ path, className = '' }: { path?: string; className?: string }) {
+export function WhatsAppShare({
+  path,
+  className = '',
+  label = 'share',
+}: {
+  path?: string;
+  className?: string;
+  /** share=分享当前/指定页；recommend=推荐给朋友（与页脚「咨询」区分用途） */
+  label?: 'share' | 'recommend';
+}) {
   const { lang } = useLang();
+  const labelText = t(lang, label === 'recommend' ? 'whatsappRecommend' : 'whatsappShare');
 
   function share() {
     trackEvent(E.WHATSAPP_SHARE_CLICK, { lang });
@@ -31,9 +41,9 @@ export function WhatsAppShare({ path, className = '' }: { path?: string; classNa
   }
 
   return (
-    <button type="button" onClick={share} className={className} aria-label={t(lang, 'whatsappShare')}>
+    <button type="button" onClick={share} className={className} aria-label={labelText}>
       <WhatsAppGlyph />
-      {t(lang, 'whatsappShare')}
+      {labelText}
     </button>
   );
 }
