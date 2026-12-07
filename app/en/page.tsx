@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Zi Wei Dou Shu (Purple Star Astrology), read plainly',
   description:
     'A free Zi Wei Dou Shu (Purple Star Astrology) chart, calculated by an open-source engine. No sign-up, no phone number, no predictions — just your chart and a reading that stays inside it.',
-  alternates: { canonical: '/en', languages: { en: '/en', ko: '/ko', 'x-default': '/' } },
+  alternates: { canonical: '/en', languages: { en: '/en', es: '/es', ko: '/ko', 'x-default': '/' } },
   openGraph: {
     type: 'website',
     url: '/en',

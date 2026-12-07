@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     '오픈소스 엔진으로 계산하는 무료 자미두수 명반. 회원가입도, 전화번호도 필요 없고, 예언은 하지 않아요. 명반에 실제로 있는 별과 궁만 가지고 해석합니다.',
   alternates: {
     canonical: '/ko',
-    languages: { ko: '/ko', en: '/en', 'x-default': '/' },
+    languages: { ko: '/ko', en: '/en', es: '/es', 'x-default': '/' },
   },
   openGraph: {
     type: 'website',

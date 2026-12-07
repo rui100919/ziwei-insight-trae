@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
       alternates: {
-        languages: { ko: `${base}/ko`, en: `${base}/en`, 'x-default': `${base}/` },
+        languages: { ko: `${base}/ko`, en: `${base}/en`, es: `${base}/es`, 'x-default': `${base}/` },
       },
     },
     { url: `${base}/chart/new`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
@@ -54,12 +54,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/liunian/2029`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/en`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     {
+      url: `${base}/es`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      alternates: {
+        languages: { ko: `${base}/ko`, en: `${base}/en`, es: `${base}/es`, 'x-default': `${base}/` },
+      },
+    },
+    {
       url: `${base}/ko`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
       alternates: {
-        languages: { ko: `${base}/ko`, en: `${base}/en`, 'x-default': `${base}/` },
+        languages: { ko: `${base}/ko`, en: `${base}/en`, es: `${base}/es`, 'x-default': `${base}/` },
       },
     },
     { url: `${base}/en/what-is-zi-wei-dou-shu`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },

@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t(lang, 'pageIndexDesc'),
     alternates: {
       canonical: '/',
-      languages: { ko: '/ko', en: '/en', 'x-default': '/' },
+      languages: { ko: '/ko', en: '/en', es: '/es', 'x-default': '/' },
     },
   };
 }
