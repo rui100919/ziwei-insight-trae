@@ -82,7 +82,7 @@ export default function KoreanHome() {
           </p>
 
           <div className="guide-screen-cta">
-            <Link href="/chart/new?lang=ko" className="btn">
+            <Link href="/ko/chart/new" className="btn">
               무료로 명반 만들기
               <span className="arw" aria-hidden="true">
                 →

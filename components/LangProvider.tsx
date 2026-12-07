@@ -6,10 +6,15 @@ import { isLang, LANG_META, normalizeLang, type Lang } from '@/lib/i18n';
 type Ctx = { lang: Lang; setLang: (l: Lang) => void };
 const LanguageContext = createContext<Ctx>({ lang: 'zh', setLang: () => {} });
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('zh');
+export function LangProvider({ children, initial }: { children: ReactNode; initial?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(initial ?? 'zh');
 
   useEffect(() => {
+    // 由路由固定语言的页面（如 /ko/chart/new）以路由为准，不再被查询参数或浏览器语言覆盖。
+    if (initial) {
+      window.localStorage.setItem('zw-lang', initial);
+      return;
+    }
     // ?lang=ko 这类显式链接优先（/ko、/en 落地页与站外分享都用它），
     // 记进本地后，后续页面就不必再带参数。
     const fromQuery = new URLSearchParams(window.location.search).get('lang');
@@ -24,7 +29,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     const browser = navigator.languages?.length ? navigator.languages : [navigator.language];
     const detected = browser.map((item) => item.toLowerCase().split('-')[0]).find(isLang);
     setLangState(detected ?? normalizeLang(navigator.language));
-  }, []);
+  }, [initial]);
 
   // 切语言时同步 <html lang>，屏幕阅读器和浏览器翻译都依赖它。
   useEffect(() => {

@@ -31,6 +31,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     { url: `${base}/chart/new`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    {
+      url: `${base}/ko/chart/new`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+      alternates: { languages: { ko: `${base}/ko/chart/new`, 'x-default': `${base}/chart/new` } },
+    },
     { url: `${base}/full-preview`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     ...guides,

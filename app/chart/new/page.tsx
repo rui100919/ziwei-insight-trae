@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: meta.title,
     description: meta.description,
-    alternates: { canonical: '/chart/new' },
+    alternates: { canonical: '/chart/new', languages: { ko: '/ko/chart/new', 'x-default': '/chart/new' } },
     robots: { index: true, follow: true },
     openGraph: {
       type: 'website',
