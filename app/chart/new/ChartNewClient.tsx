@@ -352,7 +352,7 @@ export default function NewChartPage() {
     setTimeFacts(null);
     setCandidates(null);
     setChecks({});
-    setEventYears({});
+    setTimeline([{ id: 'e1', year: '', kind: '' }]);
     setEventFacts(null);
     setEventError('');
     try {
@@ -470,7 +470,7 @@ export default function NewChartPage() {
     setTimeFacts(null);
     setCandidates(null);
     setChecks({});
-    setEventYears({});
+    setTimeline([{ id: 'e1', year: '', kind: '' }]);
     setEventFacts(null);
     setEventError('');
     setError('');
@@ -905,7 +905,7 @@ export default function NewChartPage() {
                               setTimeFacts(null);
                               setCandidates(null);
                               setChecks({});
-                              setEventYears({});
+                              setTimeline([{ id: 'e1', year: '', kind: '' }]);
                               setEventFacts(null);
                               setEventError('');
                             }
@@ -1394,7 +1394,7 @@ export default function NewChartPage() {
                         setTimeFacts(null);
                         setCandidates(null);
                         setChecks({});
-                        setEventYears({});
+                        setTimeline([{ id: 'e1', year: '', kind: '' }]);
                         setEventFacts(null);
                         setEventError('');
                         setError('');
