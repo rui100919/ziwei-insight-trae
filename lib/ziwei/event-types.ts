@@ -6,16 +6,27 @@ import { palaceName, type Lang } from '@/lib/i18n';
  * 只陈述命盘算得出的事实：该年走哪个大限、流年命宫落在本命哪一宫、
  * 流年化忌星落哪一宫。像不像由用户自己判断，这里不做任何预测。
  */
-export type EventKind = 'career' | 'move' | 'love' | 'health';
+export type EventKind =
+  | 'career' | 'job' | 'study' | 'wealth' | 'move'
+  | 'abroad' | 'love' | 'child' | 'health' | 'family';
 
-export const EVENT_KINDS: EventKind[] = ['career', 'move', 'love', 'health'];
+export const EVENT_KINDS: EventKind[] = [
+  'career', 'job', 'study', 'wealth', 'move',
+  'abroad', 'love', 'child', 'health', 'family',
+];
 
 /** 事件类型对应的本命宫位（引擎宫名，不带「宫」字）。 */
 export const EVENT_PALACES: Record<EventKind, string[]> = {
   career: ['官禄'],
+  job: ['官禄', '迁移'],
+  study: ['官禄', '父母'],
+  wealth: ['财帛', '田宅'],
   move: ['迁移', '田宅'],
+  abroad: ['迁移', '官禄'],
   love: ['夫妻'],
-  health: ['疾厄', '父母'],
+  child: ['子女', '夫妻'],
+  health: ['疾厄', '福德'],
+  family: ['父母', '兄弟'],
 };
 
 export interface EventYearFact {

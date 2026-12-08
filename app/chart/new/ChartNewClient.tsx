@@ -163,9 +163,15 @@ function clockWindow(clock: string): string {
 /** 事件类型 → 文案 key。 */
 const EVENT_KEY: Record<EventKind, string> = {
   career: 'eventsCareer',
+  job: 'eventsJob',
+  study: 'eventsStudy',
+  wealth: 'eventsWealth',
   move: 'eventsMove',
+  abroad: 'eventsAbroad',
   love: 'eventsLove',
+  child: 'eventsChild',
   health: 'eventsHealth',
+  family: 'eventsFamily',
 };
 
 /** 请求候选盘 / 事件回溯共用的出生资料。 */
@@ -203,11 +209,11 @@ export default function NewChartPage() {
   const [candidates, setCandidates] = useState<CandidateChart[] | null>(null);
   // 逐盘核对：用户对每条特征的勾选，键为 `${clock}:${kind}`。
   const [checks, setChecks] = useState<Record<string, 'like' | 'unlike'>>({});
-  // 事件回溯：每类事件选一个年份；结果按钟表时间对齐十二个候选盘。
+  // 事件回溯：一条时间线，每行「年份 + 事件类型」，最多三条；改动后自动重算。
   const [candidateInput, setCandidateInput] = useState<CandidateSource | null>(null);
-  const [eventYears, setEventYears] = useState<Partial<Record<EventKind, number>>>({});
-  // 回溯范围：默认十年，年长用户可放宽到三十年。
-  const [eventSpan, setEventSpan] = useState<5 | 10 | 20 | 30>(10);
+  const [timeline, setTimeline] = useState<{ id: string; year: number | ''; kind: EventKind | '' }[]>([
+    { id: 'e1', year: '', kind: '' },
+  ]);
   const [eventFacts, setEventFacts] = useState<Record<string, EventYearFact[]> | null>(null);
   const [eventBusy, setEventBusy] = useState(false);
   const [eventError, setEventError] = useState('');
@@ -407,9 +413,8 @@ export default function NewChartPage() {
   }
 
   /** 事件回溯：取指定年份在十二个候选盘上的大限 / 流年事实。 */
-  async function loadEventFacts() {
+  async function loadEventFacts(years: number[]) {
     const source = candidateInput;
-    const years = [...new Set(Object.values(eventYears).filter((y): y is number => typeof y === 'number'))];
     if (!source || years.length === 0) return;
     setEventBusy(true);
     setEventError('');
@@ -669,25 +674,36 @@ export default function NewChartPage() {
   // 注意不能用「经度 vs 中央经线」判断——新疆按北京时间（+8）排盘时，经度天然离 120° 很远。
   const tzCityMismatch = cityPicked && pickedCityTz !== '' && timezone !== pickedCityTz;
 
-  // 事件回溯可选年份：按所选回溯范围（默认十年）往前推，且不早于出生年。
-  // 年长用户的转折点常在二十、三十年前，范围太小就选不到。
+  // 事件回溯可选年份：从出生年到今年，不再用「回溯范围」限制。
   const birthYearForEvents = Number(
     String(mode === 'select' ? selectedProfile?.birthDate ?? '' : birthDate).slice(0, 4),
   );
   const currentYear = new Date().getFullYear();
   const earliestEventYear = Number.isInteger(birthYearForEvents) && birthYearForEvents >= 1900
-    ? Math.max(birthYearForEvents, currentYear - eventSpan + 1)
+    ? birthYearForEvents
     : currentYear + 1;
   const eventYearOptions = Array.from(
     { length: currentYear - earliestEventYear + 1 },
     (_, i) => currentYear - i,
   );
   const chosenEvents = useMemo(
-    () => EVENT_KINDS
-      .filter((kind) => typeof eventYears[kind] === 'number' && (eventYears[kind] as number) >= earliestEventYear)
-      .map((kind) => ({ kind, year: eventYears[kind] as number })),
-    [eventYears, earliestEventYear],
+    () => timeline
+      .filter((row): row is { id: string; year: number; kind: EventKind } => row.year !== '' && row.kind !== '')
+      .map(({ kind, year }) => ({ kind, year })),
+    [timeline],
   );
+  const timelineSig = timeline.map((row) => `${row.year}:${row.kind}`).join('|');
+
+  // 时间线一改就重算，连续改动只跑最后一次；清空时直接收起事件分数。
+  useEffect(() => {
+    const years = [...new Set(chosenEvents.map((item) => item.year))];
+    setEventFacts(null);
+    setEventError('');
+    if (!candidateInput || years.length === 0) return;
+    const timer = window.setTimeout(() => { void loadEventFacts(years); }, 600);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timelineSig, candidateInput]);
 
   // 逐盘核对 + 事件回溯：按总命中数排序，同分保持时间顺序。
   const checkRows = useMemo(() => {
@@ -1187,47 +1203,24 @@ export default function NewChartPage() {
                           {t(lang, 'checkLead')}
                         </p>
 
-                        {/* 事件回溯：每类事件选一个年份，对照大限与流年。 */}
+                        {/* 事件回溯：一行一件事（年份 + 类型），最多三行，改动即重算。 */}
                         <div className="mt-4 border border-[rgba(27,23,16,.14)] bg-[rgba(27,23,16,.02)] px-4 py-4">
                           <p className="text-[13px] font-medium text-[rgba(27,23,16,.9)]">{t(lang, 'eventsTitle')}</p>
                           <p className="mt-1.5 text-[12px] leading-relaxed text-[rgba(27,23,16,.65)]">
                             {t(lang, 'eventsLead')}
                           </p>
-                          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                            <span className="text-[12px] text-[rgba(27,23,16,.65)]">{t(lang, 'eventsSpan')}</span>
-                            {([5, 10, 20, 30] as const).map((span) => (
-                              <button
-                                key={span}
-                                type="button"
-                                aria-pressed={eventSpan === span}
-                                onClick={() => setEventSpan(span)}
-                                className={`rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
-                                  eventSpan === span
-                                    ? 'border-[#8e3527] bg-[#8e3527] text-[#FBF3E4]'
-                                    : 'border-[rgba(27,23,16,.22)] text-[rgba(27,23,16,.6)] hover:border-[#8e3527]'
-                                }`}
-                              >
-                                {t(lang, 'eventsSpanN').replace('{n}', String(span))}
-                              </button>
-                            ))}
-                          </div>
                           <div className="mt-3 grid gap-2">
-                            {EVENT_KINDS.map((kind) => (
-                              <label key={kind} className="flex items-center justify-between gap-3">
-                                <span className="text-[12px] text-[rgba(27,23,16,.8)]">{t(lang, EVENT_KEY[kind])}</span>
+                            {timeline.map((row) => (
+                              <div key={row.id} className="flex flex-wrap items-center gap-2">
                                 <select
+                                  aria-label={t(lang, 'eventsYearPick')}
                                   className="border border-[rgba(27,23,16,.22)] bg-transparent px-2 py-1 text-[12px] text-[#1B1710]"
-                                  value={eventYears[kind] ?? ''}
+                                  value={row.year}
                                   onChange={(e) => {
-                                    const value = e.target.value ? Number(e.target.value) : undefined;
-                                    setEventYears((prev) => {
-                                      const next = { ...prev };
-                                      if (value) next[kind] = value;
-                                      else delete next[kind];
-                                      return next;
-                                    });
-                                    setEventFacts(null);
-                                    setEventError('');
+                                    const value = e.target.value;
+                                    setTimeline((prev) => prev.map((item) => (
+                                      item.id === row.id ? { ...item, year: value ? Number(value) : '' } : item
+                                    )));
                                   }}
                                 >
                                   <option value="">{t(lang, 'eventsYearNone')}</option>
@@ -1235,23 +1228,50 @@ export default function NewChartPage() {
                                     <option key={year} value={year}>{year}</option>
                                   ))}
                                 </select>
-                              </label>
+                                <select
+                                  aria-label={t(lang, 'eventsKindNone')}
+                                  className="border border-[rgba(27,23,16,.22)] bg-transparent px-2 py-1 text-[12px] text-[#1B1710]"
+                                  value={row.kind}
+                                  onChange={(e) => {
+                                    const value = e.target.value as EventKind | '';
+                                    setTimeline((prev) => prev.map((item) => (
+                                      item.id === row.id ? { ...item, kind: value } : item
+                                    )));
+                                  }}
+                                >
+                                  <option value="">{t(lang, 'eventsKindNone')}</option>
+                                  {EVENT_KINDS.map((kind) => (
+                                    <option key={kind} value={kind}>{t(lang, EVENT_KEY[kind])}</option>
+                                  ))}
+                                </select>
+                                {timeline.length > 1 && (
+                                  <button
+                                    type="button"
+                                    className="text-[11px] text-[rgba(27,23,16,.5)] underline decoration-[rgba(27,23,16,.3)] hover:text-[#8e3527]"
+                                    onClick={() => setTimeline((prev) => prev.filter((item) => item.id !== row.id))}
+                                  >
+                                    {t(lang, 'eventsRemove')}
+                                  </button>
+                                )}
+                              </div>
                             ))}
                           </div>
-                          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                            <button
-                              type="button"
-                              className="btn-ghost"
-                              disabled={eventBusy || chosenEvents.length === 0}
-                              onClick={loadEventFacts}
-                            >
-                              {eventBusy ? t(lang, 'generating') : t(lang, 'eventsRun')} →
-                            </button>
-                            {eventBusy ? null : chosenEvents.length === 0 ? (
-                              <span className="text-[11px] leading-relaxed text-[rgba(27,23,16,.5)]">
-                                {t(lang, 'eventsEmpty')}
-                              </span>
-                            ) : null}
+                          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                            {timeline.length < 3 && (
+                              <button
+                                type="button"
+                                className="text-[11px] text-[#8e3527] underline decoration-[rgba(142,53,39,.35)]"
+                                onClick={() => setTimeline((prev) => [
+                                  ...prev,
+                                  { id: `e${Date.now()}`, year: '', kind: '' },
+                                ])}
+                              >
+                                {t(lang, 'eventsAdd')}
+                              </button>
+                            )}
+                            {eventBusy && (
+                              <span className="text-[11px] text-[rgba(27,23,16,.5)]">{t(lang, 'eventsCounting')}</span>
+                            )}
                             {eventError && <span className="text-[11px] text-[#8e3527]">{eventError}</span>}
                           </div>
                         </div>
