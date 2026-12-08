@@ -1277,11 +1277,11 @@ export default function NewChartPage() {
                         </div>
 
                         <ul className="mt-3 grid gap-3">
-                          {checkRows.map(({ chart, items, like, facts, eventPoints, eventMax }) => (
+                          {checkRows.map(({ chart, items, like, facts, eventPoints, eventMax }, index) => (
                             <li
                               key={chart.clock}
                               className={`border px-4 py-3 ${
-                                like + eventPoints > 0
+                                index === 0 && like + eventPoints > 0
                                   ? 'border-[var(--gold-deep)] bg-[rgba(27,23,16,.04)]'
                                   : 'border-[rgba(27,23,16,.14)]'
                               }`}
@@ -1369,10 +1369,16 @@ export default function NewChartPage() {
                               )}
                               <button
                                 type="button"
-                                className="mt-2.5 text-[11px] text-[#8e3527] underline-offset-4 hover:underline"
+                                className={
+                                  index === 0 && like + eventPoints > 0
+                                    ? 'btn mt-3'
+                                    : 'mt-2.5 text-[11px] text-[rgba(27,23,16,.55)] underline-offset-4 hover:text-[#8e3527] hover:underline'
+                                }
                                 onClick={() => pickCandidate(chart)}
                               >
-                                {t(lang, 'candidatesPick')} →
+                                {index === 0 && like + eventPoints > 0
+                                  ? t(lang, 'candidatesPickTop')
+                                  : t(lang, 'candidatesPickAlt')} →
                               </button>
                             </li>
                           ))}
