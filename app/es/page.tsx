@@ -66,16 +66,17 @@ export default function SpanishHome() {
           </nav>
 
           <p className="eyebrow">Zi Wei Dou Shu · Astrología de las Estrellas Púrpura</p>
-          <h1>Una carta precisa. Una lectura mesurada.</h1>
+          <h1>Descubre qué dice tu hora de nacimiento sobre tu trabajo, tu dinero y tus relaciones.</h1>
           <div className="guide-meta">
-            <span>Gratis · sin registro</span>
+            <span>Menos de un minuto · gratis · sin registro</span>
             <span>Solo tendencias, sin predicciones</span>
           </div>
 
           <p className="guide-lead">
-            El Zi Wei Dou Shu es un sistema chino que lee el carácter y el ritmo de la vida a partir del momento y el
-            lugar en que naciste. Dibuja una carta de doce palacios y coloca estrellas dentro de ellos; la lectura es lo
-            que esas posiciones sugieren sobre cómo trabajas, decides y te recuperas.
+            Obtén tu carta de Zi Wei Dou Shu gratis en menos de un minuto, sin registro, y lee después qué dice sobre
+            cómo trabajas, decides y te recuperas. El Zi Wei Dou Shu es un sistema chino que lee el carácter y el ritmo
+            de la vida a partir del momento y el lugar en que naciste: dibuja una carta de doce palacios y coloca
+            estrellas dentro de ellos, y la lectura explica qué sugieren esas posiciones.
           </p>
           <p className="guide-lead">
             Este sitio hace una sola cosa: calcula esa carta con exactitud y la explica en lenguaje claro. El cálculo lo
@@ -94,6 +95,12 @@ export default function SpanishHome() {
               Ver una lectura de ejemplo
             </Link>
             <WhatsAppShare path="/es" className="btn-ghost" />
+          </div>
+
+          <div className="guide-meta">
+            <span>Motor de código abierto</span>
+            <span>Ciudades de todo el mundo</span>
+            <span>Pago único de $9.99, sin suscripción</span>
           </div>
 
           <section className="guide-section">

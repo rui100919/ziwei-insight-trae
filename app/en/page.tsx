@@ -60,16 +60,17 @@ export default function EnglishHome() {
           </nav>
 
           <p className="eyebrow">Zi Wei Dou Shu · Purple Star Astrology</p>
-          <h1>An accurate chart. A measured reading.</h1>
+          <h1>See what your birth hour reveals about your work, money, and relationships.</h1>
           <div className="guide-meta">
-            <span>Free · no sign-up</span>
+            <span>Under a minute · free · no sign-up</span>
             <span>Tendencies only, no predictions</span>
           </div>
 
           <p className="guide-lead">
-            Zi Wei Dou Shu is a Chinese system of reading character and timing from the moment and place you were
-            born. It draws a chart of twelve palaces and places stars inside them; the reading is what those
-            placements suggest about how you work, decide and recover.
+            Get your chart in under a minute, without an account, and read what it says about how you work, decide and
+            recover. Zi Wei Dou Shu is a Chinese system of reading character and timing from the moment and place you
+            were born: it draws a chart of twelve palaces and places stars inside them, and the reading explains what
+            those placements suggest.
           </p>
           <p className="guide-lead">
             This site does one thing: it calculates that chart accurately, then explains it in plain language. The
@@ -87,6 +88,12 @@ export default function EnglishHome() {
             <Link className="btn-ghost" href="/full-preview">
               See a sample reading
             </Link>
+          </div>
+
+          <div className="guide-meta">
+            <span>Open-source engine</span>
+            <span>Cities worldwide</span>
+            <span>One-time $9.99 · no subscription</span>
           </div>
 
           <section className="guide-section">
