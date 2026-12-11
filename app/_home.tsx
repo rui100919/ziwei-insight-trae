@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { HOME_SAMPLE_LABELS, PALACE_LABELS, t, type Lang } from '@/lib/i18n';
+import { PALACE_LABELS, t, type Lang } from '@/lib/i18n';
+import { SampleExcerpts } from '@/components/SampleExcerpts';
 import { useLang } from '@/components/LangProvider';
 import { Starfield } from '@/components/oriental/Starfield';
 import { trackEvent, E } from '@/lib/analytics';
@@ -213,20 +214,16 @@ export function Home() {
               <p className="intro">{t(lang, 'sampleIntro')}</p>
             </div>
 
-            <div className="excerpt" data-reveal style={revealDelay('.12s')}>
-              {HOME_SAMPLE_LABELS[lang].map((label, i) => (
-                <div className="excerpt-item" key={label}>
-                  <span className="no">{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{label}</h3>
-                    <p>{t(lang, 'sampleNote')}</p>
-                    <Link href="/full-preview?v=3" className="tag">
-                      {t(lang, 'heroCtaFullSample')}
-                      <span aria-hidden="true"> →</span>
-                    </Link>
-                  </div>
-                </div>
-              ))}
+            <div className="sample-excerpts" data-reveal style={revealDelay('.12s')}>
+              <SampleExcerpts lang={lang} />
+              <Link
+                href="/full-preview?v=3"
+                className="excerpt-more"
+                onClick={() => trackEvent(E.CTA_CLICK, { button: 'sample_full' })}
+              >
+                {t(lang, 'heroCtaFullSample')}
+                <span aria-hidden="true"> →</span>
+              </Link>
             </div>
           </div>
         </div>

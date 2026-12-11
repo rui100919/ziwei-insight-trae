@@ -103,7 +103,7 @@ export default function EnglishHome() {
             <span>One-time $9.99 · no subscription</span>
           </div>
 
-          <SampleExcerpts lang="en" labelPrefix="Sample" />
+          <SampleExcerpts lang="en" />
 
           <section className="guide-section">
             <h2>How it works</h2>

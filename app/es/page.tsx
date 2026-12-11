@@ -110,7 +110,7 @@ export default function SpanishHome() {
             <span>Pago único de $9.99, sin suscripción</span>
           </div>
 
-          <SampleExcerpts lang="es" labelPrefix="Ejemplo" />
+          <SampleExcerpts lang="es" />
 
           <section className="guide-section">
             <h2>Cómo funciona</h2>

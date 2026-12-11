@@ -106,7 +106,7 @@ export default function KoreanHome() {
             <span>1회 $9.99 · 구독 없음</span>
           </div>
 
-          <SampleExcerpts lang="ko" labelPrefix="예시" />
+          <SampleExcerpts lang="ko" />
 
           <section className="guide-section">
             <h2>어떻게 진행되나요</h2>

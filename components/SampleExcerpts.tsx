@@ -8,21 +8,22 @@ import { t, type Lang } from '@/lib/i18n';
  * 这两段最容易让访客对号入座，也正好对应标题里的 money / relationships；
  * 折叠其余两段可把首屏高度压在一屏上下。
  */
-export function SampleExcerpts({ lang, labelPrefix }: { lang: Lang; labelPrefix: string }) {
+export function SampleExcerpts({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
+  const prefix = t(lang, 'samplePrefix');
 
   return (
     <>
       <figure className="guide-sample">
         <figcaption>
-          {labelPrefix} · {t(lang, 'sampleTag4')}
+          {prefix} · {t(lang, 'sampleTag4')}
         </figcaption>
         <p>{t(lang, 'sampleExcerpt4')}</p>
       </figure>
 
       <figure className="guide-sample">
         <figcaption>
-          {labelPrefix} · {t(lang, 'sampleTag3')}
+          {prefix} · {t(lang, 'sampleTag3')}
         </figcaption>
         <p>{t(lang, 'sampleExcerpt3')}</p>
       </figure>
@@ -31,14 +32,14 @@ export function SampleExcerpts({ lang, labelPrefix }: { lang: Lang; labelPrefix:
         <>
           <figure className="guide-sample">
             <figcaption>
-              {labelPrefix} · {t(lang, 'sampleTag1')}
+              {prefix} · {t(lang, 'sampleTag1')}
             </figcaption>
             <p>{t(lang, 'sampleExcerpt1')}</p>
           </figure>
 
           <figure className="guide-sample">
             <figcaption>
-              {labelPrefix} · {t(lang, 'sampleTag2')}
+              {prefix} · {t(lang, 'sampleTag2')}
             </figcaption>
             <p>{t(lang, 'sampleExcerpt2')}</p>
           </figure>
