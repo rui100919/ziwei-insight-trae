@@ -108,6 +108,11 @@ export default function EnglishHome() {
             <p>{t('en', 'sampleExcerpt1')}</p>
           </figure>
 
+          <figure className="guide-sample">
+            <figcaption>Sample · {t('en', 'sampleTag2')}</figcaption>
+            <p>{t('en', 'sampleExcerpt2')}</p>
+          </figure>
+
           <section className="guide-section">
             <h2>How it works</h2>
             <div className="guide-grid">
