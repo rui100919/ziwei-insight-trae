@@ -64,5 +64,11 @@ export function articleMetadata(article: EnArticle) {
       title: article.metaTitle,
       description: article.description,
     },
+    // 不写 twitter 会继承根布局的中文卡片文案，分享到 WhatsApp / X 时标题会变成中文。
+    twitter: {
+      card: 'summary_large_image' as const,
+      title: article.metaTitle,
+      description: article.description,
+    },
   };
 }

@@ -13,9 +13,15 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/en',
     siteName: 'Zi Wei Insight',
-    title: 'Zi Wei Dou Shu (Purple Star Astrology), read plainly',
+    title: 'Zi Wei Dou Shu: what your birth hour says about you',
     description:
-      'Free Zi Wei Dou Shu chart. No sign-up. An open-source engine does the calculation; the reading only uses what is actually in your chart.',
+      'A free Zi Wei Dou Shu chart in under a minute, no sign-up. A clear reading of your work, money, and relationships — no predictions.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Zi Wei Dou Shu: what your birth hour says about you',
+    description:
+      'Free chart in under a minute, no sign-up. A clear reading of your work, money, and relationships.',
   },
 };
 

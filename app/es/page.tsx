@@ -17,9 +17,15 @@ export const metadata: Metadata = {
     url: '/es',
     siteName: 'Zi Wei Insight',
     locale: 'es_ES',
-    title: 'Zi Wei Dou Shu en español: tu carta, explicada con claridad',
+    title: 'Zi Wei Dou Shu: qué dice tu hora de nacimiento sobre ti',
     description:
-      'Carta Zi Wei Dou Shu gratis, sin registro. Un motor de código abierto hace el cálculo y la lectura solo usa lo que está realmente en tu carta.',
+      'Tu carta gratis en menos de un minuto, sin registro. Una lectura clara sobre tu trabajo, tu dinero y tus relaciones, sin predicciones.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Zi Wei Dou Shu: qué dice tu hora de nacimiento sobre ti',
+    description:
+      'Carta gratis en menos de un minuto, sin registro. Una lectura clara sobre tu trabajo, tu dinero y tus relaciones.',
   },
 };
 

@@ -16,9 +16,14 @@ export const metadata: Metadata = {
     url: '/ko',
     siteName: 'Zi Wei Insight',
     locale: 'ko_KR',
-    title: '자미두수 명반, 무료로 만들고 쉽게 읽기',
+    title: '자미두수: 태어난 시간이 말해 주는 것',
     description:
-      '무료 자미두수 명반. 회원가입 없이 바로 계산하고, 명반에 있는 사실만으로 해석합니다.',
+      '1분이면 무료로 명반을 만들 수 있어요. 가입 없이, 일·돈·관계에 대해 명반에 있는 사실만으로 해석합니다. 예언은 하지 않아요.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '자미두수: 태어난 시간이 말해 주는 것',
+    description: '1분이면 무료로 명반을 만들 수 있어요. 가입 없이, 일·돈·관계에 대해 해석합니다.',
   },
 };
 
