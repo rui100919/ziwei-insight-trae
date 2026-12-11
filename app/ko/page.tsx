@@ -70,15 +70,16 @@ export default function KoreanHome() {
           </nav>
 
           <p className="eyebrow">자미두수 · 紫微斗數 · 명반</p>
-          <h1>정확한 명반, 절제된 해석.</h1>
+          <h1>태어난 시간 하나로, 일·돈·관계를 읽습니다.</h1>
           <div className="guide-meta">
-            <span>무료 · 회원가입 없이</span>
+            <span>1분이면 완성 · 무료 · 회원가입 없음</span>
             <span>경향만, 예언 없이</span>
           </div>
 
           <p className="guide-lead">
-            자미두수(紫微斗數)는 태어난 때와 장소를 바탕으로 성향과 흐름을 읽는 동아시아의 전통 체계예요. 열두 개의
-            궁에 별을 배치한 명반을 만들고, 그 배치가 무엇을 말하는지 해석합니다.
+            출생 정보를 넣으면 1분 안에 무료로 명반이 나와요. 가입도, 카드 정보도 필요 없습니다. 명반이 일·돈·관계에
+            대해 무엇을 말하는지 바로 읽어 볼 수 있어요. 자미두수(紫微斗數)는 태어난 때와 장소를 바탕으로 성향과 흐름을
+            읽는 동아시아의 전통 체계입니다.
           </p>
           <p className="guide-lead">
             이 사이트가 하는 일은 두 가지예요. 명반을 정확하게 계산하고, 그 내용을 쉬운 말로 풀어 씁니다. 계산은
@@ -96,6 +97,12 @@ export default function KoreanHome() {
             <Link className="btn-ghost" href="/ko/full-preview">
               샘플 해석 보기
             </Link>
+          </div>
+
+          <div className="guide-meta">
+            <span>오픈소스 엔진</span>
+            <span>전 세계 도시</span>
+            <span>1회 $9.99 · 구독 없음</span>
           </div>
 
           <section className="guide-section">
