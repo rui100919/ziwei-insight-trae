@@ -1063,10 +1063,7 @@ section {
   height: 1px;
   background: rgba(184, 148, 92, 0.45);
 }
-/* 首页 #sample 区：真实样例节选（默认金钱+关系，其余折叠） */
-.sample-excerpts .guide-sample {
-  margin-top: 0;
-}
+/* 首页 #sample 区：上方三条维度列表，下方真实样例节选（默认金钱+关系，其余折叠） */
 .sample-excerpts .guide-sample + .guide-sample {
   margin-top: 14px;
 }

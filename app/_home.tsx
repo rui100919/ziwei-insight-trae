@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { PALACE_LABELS, t, type Lang } from '@/lib/i18n';
+import { HOME_SAMPLE_LABELS, PALACE_LABELS, t, type Lang } from '@/lib/i18n';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
 import { useLang } from '@/components/LangProvider';
 import { Starfield } from '@/components/oriental/Starfield';
@@ -215,7 +215,20 @@ export function Home() {
             </div>
 
             <div className="sample-excerpts" data-reveal style={revealDelay('.12s')}>
+              <div className="excerpt">
+                {HOME_SAMPLE_LABELS[lang].map((label, i) => (
+                  <div className="excerpt-item" key={label}>
+                    <span className="no">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3>{label}</h3>
+                      <p>{t(lang, 'sampleNote')}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               <SampleExcerpts lang={lang} />
+
               <Link
                 href="/full-preview?v=3"
                 className="excerpt-more"
