@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WhatsAppShare } from '@/components/WhatsAppShare';
-import { t } from '@/lib/i18n';
+import { SampleExcerpts } from '@/components/SampleExcerpts';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -110,25 +110,7 @@ export default function SpanishHome() {
             <span>Pago único de $9.99, sin suscripción</span>
           </div>
 
-          <figure className="guide-sample">
-            <figcaption>Ejemplo · {t('es', 'sampleTag1')}</figcaption>
-            <p>{t('es', 'sampleExcerpt1')}</p>
-          </figure>
-
-          <figure className="guide-sample">
-            <figcaption>Ejemplo · {t('es', 'sampleTag2')}</figcaption>
-            <p>{t('es', 'sampleExcerpt2')}</p>
-          </figure>
-
-          <figure className="guide-sample">
-            <figcaption>Ejemplo · {t('es', 'sampleTag4')}</figcaption>
-            <p>{t('es', 'sampleExcerpt4')}</p>
-          </figure>
-
-          <figure className="guide-sample">
-            <figcaption>Ejemplo · {t('es', 'sampleTag3')}</figcaption>
-            <p>{t('es', 'sampleExcerpt3')}</p>
-          </figure>
+          <SampleExcerpts lang="es" labelPrefix="Ejemplo" />
 
           <section className="guide-section">
             <h2>Cómo funciona</h2>

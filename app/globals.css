@@ -3869,6 +3869,23 @@ footer {
   line-height: 1.95;
   color: rgba(244, 238, 225, 0.86);
 }
+/* 样例折叠按钮：首屏默认只露「金钱」「关系」两段 */
+.guide-sample-toggle {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--gold-lit);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.35s ease;
+}
+.guide-sample-toggle:hover {
+  color: var(--cream);
+}
 .guide-section {
   margin-top: 36px;
   padding-top: 26px;
