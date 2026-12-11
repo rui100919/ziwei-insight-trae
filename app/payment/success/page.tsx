@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { StatusBadge } from '@/components/StatusBadge';
 import { LogoMark } from '@/components/Logo';
 import { useLang } from '@/components/LangProvider';
+import { SYNASTRY_UI } from '@/lib/synastry/ui-strings';
 import type { Lang } from '@/lib/i18n';
 
 type Status = 'checking' | 'processing' | 'unlocked' | 'failed';
@@ -87,6 +88,13 @@ function PaymentSuccessContent() {
   const orderId = params.get('order_id') ?? '';
   const paymentId = params.get('payment_id') ?? '';
   const provider = params.get('provider') ?? (sessionId ? 'stripe' : 'paypal');
+  // 合盘是独立 SKU：同一页按 product 参数切换解锁文案与下一步按钮。
+  const isSynastry = params.get('product') === 'synastry_report';
+  const syn = SYNASTRY_UI[lang].success;
+  const copy = isSynastry
+    ? { ...s, unlocked: syn.unlocked, unlockedDesc: syn.unlockedDesc, genNow: syn.genNow }
+    : s;
+  const nextHref = isSynastry ? '/synastry/new?paid=1' : '/full-preview?v=3';
   const lookup = sessionId || orderId;
   const [status, setStatus] = useState<Status>('checking');
 
@@ -132,12 +140,12 @@ function PaymentSuccessContent() {
       {status === 'unlocked' ? (
         <>
           <div className="mt-6 flex justify-center"><StatusBadge label={s.paid} tone="completed" /></div>
-          <h1 className="mt-5 font-serif text-[30px] font-normal leading-tight text-ink sm:text-[38px]">{s.unlocked}</h1>
+          <h1 className="mt-5 font-serif text-[30px] font-normal leading-tight text-ink sm:text-[38px]">{copy.unlocked}</h1>
           <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-            {s.unlockedDesc}
+            {copy.unlockedDesc}
           </p>
-          <Link href="/full-preview?v=3" className="btn mt-8 inline-block px-8 py-3.5">
-            {s.genNow} →
+          <Link href={nextHref} className="btn mt-8 inline-block px-8 py-3.5">
+            {copy.genNow} →
           </Link>
           <div className="mt-4">
             <Link href="/account?v=3" className="link text-sm">{s.viewLater}</Link>

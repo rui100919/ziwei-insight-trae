@@ -31,7 +31,7 @@ export async function GET(request: Request) {
   const admin = createAdmin();
 
   // 定位本地订单
-  let orderQuery = admin.from('orders').select('id, status, user_id, checkout_session_id, amount, payment_provider');
+  let orderQuery = admin.from('orders').select('id, status, user_id, checkout_session_id, amount, payment_provider, product_code');
   if (orderIdParam) orderQuery = orderQuery.eq('id', orderIdParam);
   else if (sessionId) orderQuery = orderQuery.eq('checkout_session_id', sessionId);
   const { data: order } = await orderQuery.maybeSingle();
@@ -102,15 +102,20 @@ export async function GET(request: Request) {
     .maybeSingle();
   const currentStatus = latest?.status ?? order.status;
 
+  // 权益核对按订单商品取对应 SKU：合盘与完整报告是两套独立权益，互不覆盖。
+  const isSynastry = order.product_code === 'synastry_report';
   const { data: ent } = await admin
     .from('user_entitlements')
     .select('status')
     .eq('user_id', user.id)
-    .eq('benefit_code', 'full_report')
+    .eq('benefit_code', isSynastry ? 'synastry_report' : 'full_report')
     .maybeSingle();
 
   return NextResponse.json({
     status: currentStatus,
-    unlocked: currentStatus === 'paid' && ent?.status === 'available',
+    // 合盘：已生成过报告（consumed）同样算已解锁；完整报告沿用原有 available 判定。
+    unlocked: currentStatus === 'paid' && (isSynastry
+      ? ent?.status === 'available' || ent?.status === 'consumed'
+      : ent?.status === 'available'),
   });
 }

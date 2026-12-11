@@ -88,8 +88,11 @@ export async function createDodoCheckout(params: {
     customer: email
       ? { email, name: params.customerName?.trim() || email.split('@')[0] }
       : undefined,
-    return_url: `${params.siteUrl}/payment/success?provider=dodo&order_id=${params.orderId}`,
-    cancel_url: `${params.siteUrl}/full-preview?canceled=1`,
+    return_url: `${params.siteUrl}/payment/success?provider=dodo&order_id=${params.orderId}&product=${productCode}`,
+    cancel_url:
+      productCode === 'synastry_report'
+        ? `${params.siteUrl}/synastry/new?canceled=1`
+        : `${params.siteUrl}/full-preview?canceled=1`,
     metadata: { order_id: params.orderId, user_id: params.userId, product_code: productCode },
   });
 
