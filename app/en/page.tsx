@@ -114,6 +114,11 @@ export default function EnglishHome() {
           </figure>
 
           <figure className="guide-sample">
+            <figcaption>Sample · {t('en', 'sampleTag4')}</figcaption>
+            <p>{t('en', 'sampleExcerpt4')}</p>
+          </figure>
+
+          <figure className="guide-sample">
             <figcaption>Sample · {t('en', 'sampleTag3')}</figcaption>
             <p>{t('en', 'sampleExcerpt3')}</p>
           </figure>
