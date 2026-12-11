@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EN_ARTICLES, articlePath } from '@/lib/en';
+import { t } from '@/lib/i18n';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -101,6 +102,11 @@ export default function EnglishHome() {
             <span>Cities worldwide</span>
             <span>One-time $9.99 · no subscription</span>
           </div>
+
+          <figure className="guide-sample">
+            <figcaption>Sample · {t('en', 'sampleTag1')}</figcaption>
+            <p>{t('en', 'sampleExcerpt1')}</p>
+          </figure>
 
           <section className="guide-section">
             <h2>How it works</h2>

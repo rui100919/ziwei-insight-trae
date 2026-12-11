@@ -3850,6 +3850,25 @@ footer {
   line-height: 1.95;
   color: rgba(244, 238, 225, 0.72);
 }
+/* 首屏样例：直接给一段真实解读，比任何形容词都更能说明质量 */
+.guide-sample {
+  margin: 26px 0 0;
+  padding: 18px 20px;
+  border-left: 2px solid var(--gold);
+  background: rgba(255, 255, 255, 0.02);
+}
+.guide-sample figcaption {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.guide-sample p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.95;
+  color: rgba(244, 238, 225, 0.86);
+}
 .guide-section {
   margin-top: 36px;
   padding-top: 26px;

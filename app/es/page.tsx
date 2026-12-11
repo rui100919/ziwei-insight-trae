@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WhatsAppShare } from '@/components/WhatsAppShare';
+import { t } from '@/lib/i18n';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -108,6 +109,11 @@ export default function SpanishHome() {
             <span>Ciudades de todo el mundo</span>
             <span>Pago único de $9.99, sin suscripción</span>
           </div>
+
+          <figure className="guide-sample">
+            <figcaption>Ejemplo · {t('es', 'sampleTag1')}</figcaption>
+            <p>{t('es', 'sampleExcerpt1')}</p>
+          </figure>
 
           <section className="guide-section">
             <h2>Cómo funciona</h2>

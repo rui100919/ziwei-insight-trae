@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { t } from '@/lib/i18n';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -104,6 +105,11 @@ export default function KoreanHome() {
             <span>전 세계 도시</span>
             <span>1회 $9.99 · 구독 없음</span>
           </div>
+
+          <figure className="guide-sample">
+            <figcaption>예시 · {t('ko', 'sampleTag1')}</figcaption>
+            <p>{t('ko', 'sampleExcerpt1')}</p>
+          </figure>
 
           <section className="guide-section">
             <h2>어떻게 진행되나요</h2>
