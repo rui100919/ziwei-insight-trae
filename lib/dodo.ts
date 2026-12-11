@@ -16,6 +16,17 @@ export const FULL_REPORT_CURRENCY = 'USD';
 /** 当前售价（分），仅用于创建订单；发货校验以订单自身金额为准。 */
 export const FULL_REPORT_AMOUNT_CENTS = Math.round(FULL_REPORT_AMOUNT * 100);
 
+/** 合盘报告：独立 SKU，权益按订单的 product_code 发放（见 migrations/009）。 */
+export const SYNASTRY_AMOUNT = 14.99;
+export const SYNASTRY_AMOUNT_CENTS = Math.round(SYNASTRY_AMOUNT * 100);
+
+export type ProductCode = 'full_report' | 'synastry_report';
+
+export const PRODUCT_AMOUNT: Record<ProductCode, number> = {
+  full_report: FULL_REPORT_AMOUNT,
+  synastry_report: SYNASTRY_AMOUNT,
+};
+
 /** 默认使用测试模式，只有显式配置 live_mode 才会进入正式支付环境。 */
 function dodoEnvironment(): 'test_mode' | 'live_mode' {
   const environment = process.env.DODO_PAYMENTS_ENVIRONMENT ?? 'test_mode';
@@ -58,9 +69,16 @@ export async function createDodoCheckout(params: {
   email?: string | null;
   customerName?: string | null;
   siteUrl: string;
+  productCode?: ProductCode;
 }): Promise<DodoCheckoutSession> {
-  const productId = process.env.DODO_PAYMENTS_PRODUCT_ID;
-  if (!productId) throw new Error('DODO_NOT_CONFIGURED');
+  const productCode: ProductCode = params.productCode ?? 'full_report';
+  const productId =
+    productCode === 'synastry_report'
+      ? process.env.DODO_PAYMENTS_SYNASTRY_PRODUCT_ID
+      : process.env.DODO_PAYMENTS_PRODUCT_ID;
+  if (!productId) {
+    throw new Error(productCode === 'synastry_report' ? 'DODO_SYNASTRY_NOT_CONFIGURED' : 'DODO_NOT_CONFIGURED');
+  }
 
   const email = params.email ?? null;
   const session = await getDodo().checkoutSessions.create({
@@ -72,7 +90,7 @@ export async function createDodoCheckout(params: {
       : undefined,
     return_url: `${params.siteUrl}/payment/success?provider=dodo&order_id=${params.orderId}`,
     cancel_url: `${params.siteUrl}/full-preview?canceled=1`,
-    metadata: { order_id: params.orderId, user_id: params.userId },
+    metadata: { order_id: params.orderId, user_id: params.userId, product_code: productCode },
   });
 
   if (!session.checkout_url) throw new Error('DODO_CHECKOUT_URL_MISSING');

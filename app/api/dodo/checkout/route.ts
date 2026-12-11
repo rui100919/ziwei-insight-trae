@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdmin } from '@/lib/supabase/admin';
 import { isDemoMode } from '@/lib/demo';
 import { getPaymentProvider, isPaymentsConfigured } from '@/lib/payments/config';
-import { createDodoCheckout, FULL_REPORT_AMOUNT, FULL_REPORT_CURRENCY } from '@/lib/dodo';
+import { createDodoCheckout, FULL_REPORT_CURRENCY, PRODUCT_AMOUNT, type ProductCode } from '@/lib/dodo';
 
 export const runtime = 'nodejs';
 
@@ -22,8 +22,12 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json() as { productId?: string };
-    if (body.productId !== 'full_report') {
+    const productCode = body.productId;
+    if (productCode !== 'full_report' && productCode !== 'synastry_report') {
       return NextResponse.json({ error: 'INVALID_PRODUCT' }, { status: 400 });
+    }
+    if (productCode === 'synastry_report' && !process.env.DODO_PAYMENTS_SYNASTRY_PRODUCT_ID) {
+      return NextResponse.json({ error: 'PAYMENTS_NOT_CONFIGURED' }, { status: 503 });
     }
 
     const supabase = await createClient();
@@ -35,8 +39,9 @@ export async function POST(request: Request) {
       .from('orders')
       .insert({
         user_id: user.id,
-        amount: FULL_REPORT_AMOUNT,
+        amount: PRODUCT_AMOUNT[productCode as ProductCode],
         currency: FULL_REPORT_CURRENCY,
+        product_code: productCode,
         payment_provider: 'dodo',
         status: 'pending',
       })
@@ -52,6 +57,7 @@ export async function POST(request: Request) {
       email: user.email,
       customerName: displayName,
       siteUrl,
+      productCode: productCode as ProductCode,
     });
 
     // 先落库再返回跳转地址，Webhook 才能按 session 找回订单。
