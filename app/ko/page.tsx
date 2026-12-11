@@ -116,6 +116,11 @@ export default function KoreanHome() {
             <p>{t('ko', 'sampleExcerpt2')}</p>
           </figure>
 
+          <figure className="guide-sample">
+            <figcaption>예시 · {t('ko', 'sampleTag3')}</figcaption>
+            <p>{t('ko', 'sampleExcerpt3')}</p>
+          </figure>
+
           <section className="guide-section">
             <h2>어떻게 진행되나요</h2>
             <div className="guide-grid">
