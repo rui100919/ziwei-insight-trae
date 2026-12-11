@@ -17,6 +17,12 @@ export const metadata: Metadata = {
     description:
       'Enter birth date, time and place. The chart is calculated by an open-source engine and shown immediately — no account required.',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free Zi Wei Dou Shu chart, no sign-up',
+    description:
+      'Enter birth date, time and place. The chart is calculated by an open-source engine and shown immediately — no account required.',
+  },
 };
 
 const STEPS = [

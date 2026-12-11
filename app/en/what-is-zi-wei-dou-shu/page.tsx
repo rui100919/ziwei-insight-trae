@@ -17,6 +17,12 @@ export const metadata: Metadata = {
     description:
       'How the chart is built, what the twelve palaces and fourteen main stars mean, and how to read one without exaggeration.',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'What is Zi Wei Dou Shu? A plain introduction',
+    description:
+      'How the chart is built, what the twelve palaces and fourteen main stars mean, and how to read one without exaggeration.',
+  },
 };
 
 const SECTIONS: { heading: string; paragraphs: string[] }[] = [
