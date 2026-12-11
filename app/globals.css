@@ -3903,6 +3903,26 @@ footer {
 .guide-sample-toggle:hover {
   color: var(--cream);
 }
+/* 折叠区：0fr → 1fr 过渡，收起后高度归零、不占位，也不突发撑开页面 */
+.guide-sample-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.42s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+}
+.guide-sample-more.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.guide-sample-more-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-sample-more {
+    transition: none;
+  }
+}
 .guide-section {
   margin-top: 36px;
   padding-top: 26px;
