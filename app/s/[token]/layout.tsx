@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 /** 分享页内容属于个人结论，不进索引。 */
 export const metadata: Metadata = {
-  title: 'Synastry Share · Zi Wei Insight',
+  title: 'Synastry Share',
   robots: { index: false, follow: false },
 };
 

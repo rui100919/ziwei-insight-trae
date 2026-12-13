@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const lang = await detectLang();
   const ui = ME_UI[lang];
   return {
-    title: `${ui.title} · Zi Wei Insight`,
+    title: ui.title,
     description: ui.intro,
     alternates: { canonical: '/synastry/me' },
     robots: { index: true, follow: true },
