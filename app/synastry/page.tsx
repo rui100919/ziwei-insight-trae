@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { headers } from 'next/headers';
 import { normalizeLang, type Lang } from '@/lib/i18n';
 import { SYNASTRY_META, SYNASTRY_UI } from '@/lib/synastry/ui-strings';
+import { ME_UI } from '@/lib/synastry/ui-me';
 
 /** 语言按请求头猜测（用户选择存在 localStorage，服务端读不到），用于标题与正文的静态多语言。 */
 async function detectLang(): Promise<Lang> {
@@ -77,6 +78,7 @@ export default async function SynastryLandingPage() {
             {ui.primaryCta}
             <span className="arw" aria-hidden="true">→</span>
           </Link>
+          <Link href="/synastry/me" className="btn-ghost">{ME_UI[lang].landingCta}</Link>
           <Link href="/chart/new" className="btn-ghost">{ui.chartCta}</Link>
           <Link href="/full-preview" className="btn-ghost">{ui.sampleCta}</Link>
         </div>

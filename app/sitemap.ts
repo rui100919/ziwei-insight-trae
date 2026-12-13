@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${base}/full-preview`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/synastry`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/synastry/me`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/synastry/new`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     {
       url: `${base}/ko/full-preview`,
