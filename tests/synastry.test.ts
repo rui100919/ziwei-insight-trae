@@ -90,9 +90,12 @@ test('区间边界映射正确', () => {
 });
 
 test('文案不出现断言式表达', () => {
-  const banned = ['注定', '必离', '必婚', '克夫', '克妻', '生离', '死别', 'doomed', 'destined to'];
+  const banned = [
+    '注定', '必离', '必婚', '克夫', '克妻', '生离', '死别', 'doomed', 'destined to',
+    'divorce', 'divorcio', 'Scheidung', '離婚', '이혼', '이별',
+  ];
   const scores = scoreSynastry(chartA, chartB);
-  for (const lang of ['zh', 'en']) {
+  for (const lang of ['zh', 'en', 'es', 'fr', 'de', 'ja', 'ko']) {
     const content = buildContent(scores, lang);
     const text = [
       content.summary,
@@ -175,6 +178,42 @@ test('英文「吸引」句语法：定语只接形容词短语，不出现 who 
   // 单数主语接复数 be 动词是上一版的语法错误，逐条兜住
   for (const verb of ['avoids', 'makes', 'wants', 'smooths', 'leaves', 'gives', 'needs to be']) {
     assert.ok(!en.attraction.includes(` ${verb} `), `verb leaked into adjective list: ${verb}`);
+  }
+});
+
+test('七语种均有本地化正文，不静默回退英文', () => {
+  const scores = scoreSynastry(chartA, chartB);
+  const en = buildContent(scores, 'en');
+  for (const lang of ['es', 'fr', 'de', 'ja', 'ko']) {
+    const c = buildContent(scores, lang);
+    assert.notEqual(c.summary, en.summary, `${lang} summary fell back to English`);
+    assert.notEqual(c.bandLabel, en.bandLabel, `${lang} bandLabel fell back to English`);
+    assert.notEqual(c.disclaimer, en.disclaimer, `${lang} disclaimer fell back to English`);
+    assert.equal(c.dims.length, en.dims.length);
+    c.dims.forEach((dim, i) => {
+      assert.notEqual(dim.body, en.dims[i].body, `${lang} ${dim.key} fell back to English`);
+      assert.notEqual(dim.heading, en.dims[i].heading, `${lang} ${dim.key} heading fell back to English`);
+    });
+    c.advice.forEach((line, i) => assert.notEqual(line, en.advice[i], `${lang} advice ${i} fell back to English`));
+  }
+});
+
+test('非法语言回退英文，绝不返回空串', () => {
+  const scores = scoreSynastry(chartA, chartB);
+  assert.deepEqual(buildContent(scores, 'xx'), buildContent(scores, 'en'));
+  assert.deepEqual(buildPreview(scores, ''), buildPreview(scores, 'en'));
+});
+
+test('单人模式七语种均可用，占位符已替换', () => {
+  const zh = buildSelfPattern(chartA, 'zh');
+  for (const lang of ['en', 'es', 'fr', 'de', 'ja', 'ko']) {
+    const p = buildSelfPattern(chartA, lang);
+    for (const [key, value] of Object.entries(p)) {
+      assert.ok(value.length > 0, `${lang} ${key} is empty`);
+      assert.ok(!value.includes('{traits}'), `${lang} ${key} kept the placeholder`);
+    }
+    assert.notEqual(p.attraction, zh.attraction, `${lang} attraction fell back`);
+    assert.notEqual(p.partnerView, zh.partnerView, `${lang} partnerView fell back`);
   }
 });
 
