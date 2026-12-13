@@ -17,20 +17,20 @@ import {
 type Copy = { zh: string; en: string };
 
 const STAR_ATTRACTION: Record<string, Copy> = {
-  紫微: { zh: '有主见、体面、不太轻易低头', en: 'self-possessed, dignified, rarely the first to yield' },
-  天机: { zh: '反应快、想法多、情绪转得快', en: 'quick-thinking, full of ideas, fast-changing moods' },
-  太阳: { zh: '外向、愿意扛事、把光给别人', en: 'outgoing, willing to carry the weight, gives the spotlight away' },
+  紫微: { zh: '有主见、体面、不太轻易低头', en: 'self-possessed, dignified, slow to yield' },
+  天机: { zh: '反应快、想法多、情绪转得快', en: 'quick-thinking, full of ideas, mercurial' },
+  太阳: { zh: '外向、愿意扛事、把光给别人', en: 'outgoing, ready to carry the weight, generous with the spotlight' },
   武曲: { zh: '务实、说话直接、重视结果', en: 'practical, blunt, results-first' },
-  天同: { zh: '温和、会享受、不爱硬碰', en: 'gentle, pleasure-loving, avoids head-on conflict' },
+  天同: { zh: '温和、会享受、不爱硬碰', en: 'gentle, pleasure-loving, conflict-avoidant' },
   廉贞: { zh: '有魅力、情绪浓度高、忽冷忽热', en: 'magnetic, emotionally intense, warm then distant' },
-  天府: { zh: '稳、会打理、给人安全感', en: 'steady, well-organized, makes people feel safe' },
-  太阴: { zh: '细腻、敏感、需要被读懂', en: 'subtle, sensitive, needs to be understood without explaining' },
-  贪狼: { zh: '有趣、社交广、什么都想试', en: 'fun, socially wide, wants to try everything' },
-  巨门: { zh: '表达欲强、爱讨论、嘴上不让人', en: 'expressive, argumentative, never lets a point go' },
-  天相: { zh: '体贴、守规则、会照顾场面', en: 'considerate, rule-following, smooths over the room' },
-  天梁: { zh: '有原则、像长辈、爱讲道理', en: 'principled, elder-like, fond of reasoning things out' },
-  七杀: { zh: '干脆、有冲劲、说走就走', en: 'decisive, driven, leaves without a long goodbye' },
-  破军: { zh: '敢推翻、爱新鲜、不恋旧', en: 'willing to tear things down, loves novelty, rarely nostalgic' },
+  天府: { zh: '稳、会打理、给人安全感', en: 'steady, well-organized, reassuring' },
+  太阴: { zh: '细腻、敏感、需要被读懂', en: 'subtle, sensitive, quietly perceptive' },
+  贪狼: { zh: '有趣、社交广、什么都想试', en: 'fun, socially wide-ranging, curious about everything' },
+  巨门: { zh: '表达欲强、爱讨论、嘴上不让人', en: 'expressive, argumentative, precise to a fault' },
+  天相: { zh: '体贴、守规则、会照顾场面', en: 'considerate, rule-following, good at smoothing a room' },
+  天梁: { zh: '有原则、像长辈、爱讲道理', en: 'principled, elder-like, fond of reasoning' },
+  七杀: { zh: '干脆、有冲劲、说走就走', en: 'decisive, driven, quick to walk away' },
+  破军: { zh: '敢推翻、爱新鲜、不恋旧', en: 'iconoclastic, novelty-seeking, unsentimental' },
 };
 
 const INVEST: Record<string, Copy> = {

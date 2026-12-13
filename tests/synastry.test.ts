@@ -167,6 +167,17 @@ test('单人关系模式：确定性、无断言、含期待模板说明', () =>
   }
 });
 
+test('英文「吸引」句语法：定语只接形容词短语，不出现 who is / 动词谓语', () => {
+  const en = buildSelfPattern(chartA, 'en');
+  assert.ok(en.attraction.startsWith('You are drawn to people who are '));
+  assert.ok(!en.attraction.includes(' who is '));
+  assert.ok(!en.attraction.includes(' who are avoids'));
+  // 单数主语接复数 be 动词是上一版的语法错误，逐条兜住
+  for (const verb of ['avoids', 'makes', 'wants', 'smooths', 'leaves', 'gives', 'needs to be']) {
+    assert.ok(!en.attraction.includes(` ${verb} `), `verb leaked into adjective list: ${verb}`);
+  }
+});
+
 test('时辰未知时计分不报错', () => {
   const unknown = buildChart({ ...B, timeKnown: false }, 'en').chart;
   const scores = scoreSynastry(chartA, unknown);
