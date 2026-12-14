@@ -204,23 +204,7 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
         </div>
       </section>
 
-      {/* 服务端渲染的静态样例：保证爬虫能拿到实质内容，同时给访客一个稳定可读的版本 */}
-      {digest}
-
-      {/* 样例说明：本页只用固定的虚构样本，不接收访客出生资料，避免与真实用户数据混淆。 */}
-      <section id="sample" style={{ background: 'var(--ink)' }}>
-        <div className="wrap" style={{ paddingTop: 'clamp(48px, 6vw, 76px)', paddingBottom: 'clamp(48px, 6vw, 76px)' }}>
-          <div data-reveal>
-            <p className="eyebrow">{L('sampleChart')}</p>
-            <p style={{ marginTop: 10, fontSize: 14, lineHeight: 1.8, color: 'var(--muted)' }}>
-              {t(lang, 'fullSampleHint')}
-            </p>
-          </div>
-          {error && <p style={{ marginTop: 12, fontSize: 14, color: '#d98a7a' }}>{error}</p>}
-        </div>
-      </section>
-
-      {/* 精简价格卡：样品说明与正文之间先交代一次价格与买断性质。
+      {/* 精简价格卡：紧跟封面出现，保证样例第 2 屏就能看到价格与买断性质。
           只是入口与信息，不发起任何支付——真实结账仍由页尾 #unlock 的 pay/buy() 负责。 */}
       {pay && !pay.unlocked && (
         <section className="price-strip" id="price" data-reveal>
@@ -244,6 +228,22 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
           </div>
         </section>
       )}
+
+      {/* 服务端渲染的静态样例：保证爬虫能拿到实质内容，同时给访客一个稳定可读的版本 */}
+      {digest}
+
+      {/* 样例说明：本页只用固定的虚构样本，不接收访客出生资料，避免与真实用户数据混淆。 */}
+      <section id="sample" style={{ background: 'var(--ink)' }}>
+        <div className="wrap" style={{ paddingTop: 'clamp(48px, 6vw, 76px)', paddingBottom: 'clamp(48px, 6vw, 76px)' }}>
+          <div data-reveal>
+            <p className="eyebrow">{L('sampleChart')}</p>
+            <p style={{ marginTop: 10, fontSize: 14, lineHeight: 1.8, color: 'var(--muted)' }}>
+              {t(lang, 'fullSampleHint')}
+            </p>
+          </div>
+          {error && <p style={{ marginTop: 12, fontSize: 14, color: '#d98a7a' }}>{error}</p>}
+        </div>
+      </section>
 
       {/* 报告正文：浅色宣纸容器 .report，正文为 API 目标语言文本，直接渲染不翻译 */}
       {content && (
