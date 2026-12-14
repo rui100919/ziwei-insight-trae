@@ -74,19 +74,6 @@ export default function EnglishHome() {
             <span>Tendencies only, no predictions</span>
           </div>
 
-          {/* 主 CTA 提到导语之前：360px 首屏即可看到免费排盘入口 */}
-          <div className="guide-screen-cta">
-            <Link href="/chart/new" className="btn">
-              Get your free chart
-              <span className="arw" aria-hidden="true">
-                →
-              </span>
-            </Link>
-            <Link className="btn-ghost" href="/full-preview">
-              See a sample reading
-            </Link>
-          </div>
-
           <p className="guide-lead">
             Get your chart in under a minute, without an account, and read what it says about how you work, decide and
             recover. Zi Wei Dou Shu is a Chinese system of reading character and timing from the moment and place you
@@ -98,6 +85,19 @@ export default function EnglishHome() {
             calculation is done by an open-source engine, so you can check it. The reading only refers to stars and
             palaces that are actually in your chart — no filler, no fortune-telling.
           </p>
+
+          {/* 桌面端保持「标题 → 导语 → CTA」；小屏由 .guide-hero 的 flex order 把这段提到导语之前。 */}
+          <div className="guide-screen-cta">
+            <Link href="/chart/new" className="btn">
+              Get your free chart
+              <span className="arw" aria-hidden="true">
+                →
+              </span>
+            </Link>
+            <Link className="btn-ghost" href="/full-preview">
+              See a sample reading
+            </Link>
+          </div>
 
           <div className="guide-meta hero-meta-tail">
             <span>Open-source engine</span>

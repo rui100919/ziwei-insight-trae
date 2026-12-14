@@ -80,7 +80,19 @@ export default function SpanishHome() {
             <span>Solo tendencias, sin predicciones</span>
           </div>
 
-          {/* 主 CTA 提到导语之前：360px 首屏即可看到免费排盘入口 */}
+          <p className="guide-lead">
+            Obtén tu carta de Zi Wei Dou Shu gratis en menos de un minuto, sin registro, y lee después qué dice sobre
+            cómo trabajas, decides y te recuperas. El Zi Wei Dou Shu es un sistema chino que lee el carácter y el ritmo
+            de la vida a partir del momento y el lugar en que naciste: dibuja una carta de doce palacios y coloca
+            estrellas dentro de ellos, y la lectura explica qué sugieren esas posiciones.
+          </p>
+          <p className="guide-lead">
+            Este sitio hace una sola cosa: calcula esa carta con exactitud y la explica en lenguaje claro. El cálculo lo
+            realiza un motor de código abierto, así que puedes verificarlo. La lectura solo se refiere a las estrellas y
+            los palacios que están realmente en tu carta: sin relleno y sin adivinación.
+          </p>
+
+          {/* 桌面端保持「标题 → 导语 → CTA」；小屏由 .guide-hero 的 flex order 把这段提到导语之前。 */}
           <div className="guide-screen-cta">
             <Link href="/chart/new" className="btn">
               Ver mi carta gratis
@@ -93,18 +105,6 @@ export default function SpanishHome() {
             </Link>
             <WhatsAppShare path="/es" className="btn-ghost" />
           </div>
-
-          <p className="guide-lead">
-            Obtén tu carta de Zi Wei Dou Shu gratis en menos de un minuto, sin registro, y lee después qué dice sobre
-            cómo trabajas, decides y te recuperas. El Zi Wei Dou Shu es un sistema chino que lee el carácter y el ritmo
-            de la vida a partir del momento y el lugar en que naciste: dibuja una carta de doce palacios y coloca
-            estrellas dentro de ellos, y la lectura explica qué sugieren esas posiciones.
-          </p>
-          <p className="guide-lead">
-            Este sitio hace una sola cosa: calcula esa carta con exactitud y la explica en lenguaje claro. El cálculo lo
-            realiza un motor de código abierto, así que puedes verificarlo. La lectura solo se refiere a las estrellas y
-            los palacios que están realmente en tu carta: sin relleno y sin adivinación.
-          </p>
 
           <div className="guide-meta hero-meta-tail">
             <span>Motor de código abierto</span>
