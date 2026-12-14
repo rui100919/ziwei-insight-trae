@@ -18,7 +18,7 @@ const S: Record<Lang, {
 }> = {
   zh: {
     paid: '支付成功', unlocked: '完整报告已解锁',
-    unlockedDesc: '付款已确认，你的账户现已解锁完整报告。现在可以生成一份详细推演。',
+    unlockedDesc: '付款已确认。$9.99 一次性付款，这张命盘已永久解锁，无订阅、无自动续费。现在可以生成这份详细报告。',
     genNow: '立即生成完整报告', viewLater: '稍后在账户中查看',
     failed: '暂时没能确认付款',
     failedDesc: '如果付款已完成，权益通常会在几分钟内到账。请稍后刷新本页，或到账户页查看；若持续未到账，请联系我们并提供支付邮箱。',
@@ -27,7 +27,7 @@ const S: Record<Lang, {
   },
   en: {
     paid: 'Payment successful', unlocked: 'Full report unlocked',
-    unlockedDesc: 'Payment confirmed. Your account now has full-report access. You can generate your detailed reading now.',
+    unlockedDesc: 'Payment confirmed. Your one-time $9.99 payment has permanently unlocked this chart — no subscription, no auto-renewal. You can generate the detailed reading now.',
     genNow: 'Generate My Full Report', viewLater: 'View my account later',
     failed: 'Could not confirm payment',
     failedDesc: 'If your payment went through, access is usually granted within a few minutes. Please refresh shortly or check your account. If it persists, contact us with your payment email.',
@@ -36,7 +36,7 @@ const S: Record<Lang, {
   },
   es: {
     paid: 'Pago confirmado', unlocked: 'Informe completo desbloqueado',
-    unlockedDesc: 'Tu pago está confirmado y tu cuenta ya tiene acceso al informe completo. Ya puedes generar tu lectura detallada.',
+    unlockedDesc: 'Pago confirmado. Con un único pago de $9.99, esta carta queda desbloqueada para siempre, sin suscripción ni renovación automática. Ya puedes generar la lectura detallada.',
     genNow: 'Generar mi informe completo ahora', viewLater: 'Ver mi cuenta más tarde',
     failed: 'No se pudo confirmar el pago',
     failedDesc: 'Si el pago se realizó, el acceso suele activarse en pocos minutos. Actualiza la página más tarde o revisa tu cuenta. Si persiste, contáctanos indicando tu correo de pago.',
@@ -45,7 +45,7 @@ const S: Record<Lang, {
   },
   fr: {
     paid: 'Paiement confirmé', unlocked: 'Rapport complet débloqué',
-    unlockedDesc: 'Paiement confirmé. Votre compte a accès au rapport complet. Vous pouvez générer votre lecture détaillée dès maintenant.',
+    unlockedDesc: 'Paiement confirmé. Votre achat unique de 9,99 $ débloque ce thème définitivement, sans abonnement ni reconduction. Vous pouvez générer la lecture détaillée dès maintenant.',
     genNow: 'Générer mon rapport complet maintenant', viewLater: 'Voir mon compte plus tard',
     failed: 'Impossible de confirmer le paiement',
     failedDesc: 'Si votre paiement a bien été effectué, l’accès est généralement accordé en quelques minutes. Actualisez la page un peu plus tard ou consultez votre compte. Si le problème persiste, contactez-nous avec votre e-mail de paiement.',
@@ -54,7 +54,7 @@ const S: Record<Lang, {
   },
   de: {
     paid: 'Zahlung erfolgreich', unlocked: 'Vollbericht freigeschaltet',
-    unlockedDesc: 'Zahlung bestätigt. Dein Konto hat nun Zugriff auf den Vollbericht. Du kannst jetzt deine detaillierte Deutung erstellen.',
+    unlockedDesc: 'Zahlung bestätigt. Dein einmaliger Kauf für 9,99 $ schaltet dieses Horoskop dauerhaft frei — kein Abo, keine automatische Verlängerung. Du kannst die ausführliche Deutung jetzt erstellen.',
     genNow: 'Jetzt meinen Vollbericht erstellen', viewLater: 'Später mein Konto ansehen',
     failed: 'Zahlung konnte nicht bestätigt werden',
     failedDesc: 'Wenn deine Zahlung durchgelaufen ist, wird der Zugang in der Regel innerhalb weniger Minuten gewährt. Bitte aktualisiere die Seite später oder prüfe dein Konto. Wenn es weiterhin nicht funktioniert, kontaktiere uns mit deiner Zahlungs-E-Mail.',
@@ -63,7 +63,7 @@ const S: Record<Lang, {
   },
   ja: {
     paid: '支払いが成功しました', unlocked: '完全版レポートのロックを解除しました',
-    unlockedDesc: '支払いが確認され、アカウントで完全版レポートが利用できるようになりました。詳細な解読を今すぐ生成できます。',
+    unlockedDesc: 'お支払いを確認しました。$9.99 の買い切りで、この命盤は永続的に解除されます（サブスクなし・自動更新なし）。詳細な解読を今すぐ生成できます。',
     genNow: '今すぐ完全版レポートを生成', viewLater: '後でアカウントで確認',
     failed: '支払いを確認できませんでした',
     failedDesc: 'お支払いが完了している場合、通常数分以内に権限が付与されます。しばらくしてからこのページを更新するか、アカウントをご確認ください。解決しない場合は、支払いに使用したメールアドレスを添えてお問い合わせください。',
@@ -72,7 +72,7 @@ const S: Record<Lang, {
   },
   ko: {
     paid: '결제 완료', unlocked: '전체 리포트가 잠금 해제되었습니다',
-    unlockedDesc: '결제가 확인되었습니다. 이제 계정에서 전체 리포트를 이용할 수 있습니다. 지금 상세 해석을 생성할 수 있습니다.',
+    unlockedDesc: '결제가 확인되었습니다. $9.99 한 번 결제로 이 명반이 영구적으로 잠금 해제됩니다(구독 없음, 자동 갱신 없음). 지금 상세 해석을 생성할 수 있어요.',
     genNow: '지금 전체 리포트 생성', viewLater: '나중에 계정에서 확인',
     failed: '결제를 확인하지 못했습니다',
     failedDesc: '결제가 완료되었다면 보통 몇 분 안에 이용 권한이 부여됩니다. 잠시 후 이 페이지를 새로고침하거나 계정 페이지를 확인해 주세요. 계속 반영되지 않으면 결제에 사용한 이메일과 함께 문의해 주세요.',
