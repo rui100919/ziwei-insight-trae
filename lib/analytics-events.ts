@@ -17,6 +17,7 @@ export const E = {
   TEASER_LOCK_CLICK: 'teaser_lock_click',
   WHATSAPP_CONSULT_CLICK: 'whatsapp_consult_click',
   WHATSAPP_SHARE_CLICK: 'whatsapp_share_click',
+  SHARE_CARD_CREATED: 'share_card_created',
 } as const;
 
 export type AnalyticsEvent = (typeof E)[keyof typeof E];

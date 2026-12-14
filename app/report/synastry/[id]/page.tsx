@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isLang, type Lang } from '@/lib/i18n';
 import { SYNASTRY_UI } from '@/lib/synastry/ui-strings';
+import { ShareCard } from '@/components/ShareCard';
 
 /**
  * 合盘报告页：按 RLS 读取 synastry_reports（仅本人可见）。
@@ -65,6 +66,12 @@ export default async function SynastryReportPage({ params }: { params: Promise<{
   const pairLabel = row.pair_label?.trim() || ui.pairFallback;
   const adviceNo = pad(dims.length + 2);
 
+  // 卡片上只放一句结论：取正文首句，超长截断，避免把整段文字画成一整块。
+  const firstSentence =
+    (content.summary?.trim() || dims[0]?.body?.trim() || pairLabel).match(/^[^。！？.!?]*[。！？.!?]?/)?.[0]?.trim() ||
+    pairLabel;
+  const shareHeadline = firstSentence.length > 96 ? `${firstSentence.slice(0, 96)}…` : firstSentence;
+
   return (
     <div className="report" style={{ paddingTop: 112 }}>
       <div className="report-wrap">
@@ -88,6 +95,11 @@ export default async function SynastryReportPage({ params }: { params: Promise<{
           </div>
           <p className="ch-body">{content.summary}</p>
         </section>
+
+        {/* 生成分享卡片：图上只有这一句结论 + 站点二维码，不含任何分数。 */}
+        <div style={{ marginTop: 20, marginBottom: 8 }}>
+          <ShareCard lang={lang} headline={shareHeadline} surface="synastry_report" />
+        </div>
 
         {dims.map((dim, i) => (
           <section className="chapter" key={dim.key ?? String(i)}>
