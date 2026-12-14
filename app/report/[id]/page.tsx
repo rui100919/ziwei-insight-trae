@@ -318,7 +318,7 @@ export default function ReportPage() {
   async function buy() {
     setBuying(true);
     setError('');
-    trackEvent(E.PAYMENT_START, { provider: pay?.provider || 'unknown' });
+    trackEvent(E.CHECKOUT_STARTED, { provider: pay?.provider || 'unknown' });
     try {
       const endpoint = pay?.provider === 'dodo' ? '/api/dodo/checkout' : '/api/checkout';
       const res = await fetch(endpoint, {

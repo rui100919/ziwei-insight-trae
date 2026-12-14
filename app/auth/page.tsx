@@ -8,6 +8,7 @@ import { demoStore, isDemoMode } from '@/lib/demo';
 import { t, type Lang } from '@/lib/i18n';
 import { useLang } from '@/components/LangProvider';
 import { Starfield } from '@/components/oriental/Starfield';
+import { trackEvent, E } from '@/lib/analytics';
 
 // 手机短信验证需另接 Twilio 并充值。初期只开邮箱；日后要开，改成 true 即可（代码已保留）。
 const PHONE_AUTH_ENABLED = false;
@@ -226,6 +227,8 @@ export default function AuthPage() {
           email, password, options: { emailRedirectTo: redirectTo },
         });
         if (error) throw error;
+        // 注册成功即上报；邮箱验证未完成时用 verification 区分，不携带任何身份信息。
+        trackEvent(E.SIGNUP_COMPLETED, { verification: data.session ? 'session' : 'email_sent' });
         // 若开启了邮箱验证，注册后没有 session：进入「等待验证」状态，提供重发入口。
         if (data.user && !data.session) { setEmailSent(true); setResendLeft(60); }
         else finish();

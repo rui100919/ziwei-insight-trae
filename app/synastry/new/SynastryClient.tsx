@@ -8,6 +8,7 @@ import { useLang } from '@/components/LangProvider';
 import type { City } from '@/lib/cities';
 import type { Lang } from '@/lib/i18n';
 import { SYNASTRY_UI, type FormStrings } from '@/lib/synastry/ui-strings';
+import { trackEvent, E } from '@/lib/analytics';
 
 /**
  * 合盘表单：两张出生记录卡 + 免费预览 + 付费解锁。
@@ -408,6 +409,7 @@ export default function SynastryClient() {
     saveDraft();
     setBuying(true);
     setActionErr('');
+    trackEvent(E.CHECKOUT_STARTED, { provider: 'dodo', from: 'synastry' });
     try {
       const res = await fetch('/api/dodo/checkout', {
         method: 'POST',

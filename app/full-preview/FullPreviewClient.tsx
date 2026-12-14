@@ -6,6 +6,7 @@ import { Starfield } from '@/components/oriental/Starfield';
 import { CoverChart } from '@/components/oriental/CoverChart';
 import { PALACE_LABELS, t, type Lang } from '@/lib/i18n';
 import { useLang } from '@/components/LangProvider';
+import { trackEvent, E } from '@/lib/analytics';
 import { WhatsAppShare } from '@/components/WhatsAppShare';
 
 /** 完整报告内容为单语言结构：所有字符串已是生成时的目标语言。 */
@@ -124,6 +125,7 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
 
   async function buy() {
     setBuying(true); setError('');
+    trackEvent(E.CHECKOUT_STARTED, { provider: pay?.provider || 'unknown', from: 'full_preview' });
     try {
       const endpoint = pay?.provider === 'dodo' ? '/api/dodo/checkout' : '/api/checkout';
       const res = await fetch(endpoint, {

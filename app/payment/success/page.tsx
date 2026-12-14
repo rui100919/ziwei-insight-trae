@@ -7,6 +7,7 @@ import { StatusBadge } from '@/components/StatusBadge';
 import { LogoMark } from '@/components/Logo';
 import { useLang } from '@/components/LangProvider';
 import { SYNASTRY_UI } from '@/lib/synastry/ui-strings';
+import { trackOnce, E } from '@/lib/analytics';
 import type { Lang } from '@/lib/i18n';
 
 type Status = 'checking' | 'processing' | 'unlocked' | 'failed';
@@ -116,7 +117,15 @@ function PaymentSuccessContent() {
           const data = await res.json();
           // 拿到确定结果就直接更新（即使 effect 已重跑，React 也会安全处理，
           // 避免「接口成功但界面不更新」）。
-          if (data.unlocked) { setStatus('unlocked'); return; }
+          // 服务端确认解锁后才上报购买成功；同一 session 只报一次，避免刷新重复计数。
+          if (data.unlocked) {
+            trackOnce(`purchase:${lookup}`, E.PURCHASE_SUCCESS, {
+              product: isSynastry ? 'synastry_report' : 'full_report',
+              provider,
+            });
+            setStatus('unlocked');
+            return;
+          }
           if (data.status === 'refunded') { setStatus('failed'); return; }
         }
       } catch { /* 网络抖动，继续重试 */ }

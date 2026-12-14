@@ -493,7 +493,7 @@ export default function NewChartPage() {
       router.replace('/auth?next=%2Fchart%2Fnew%3Ffull%3D1');
       return;
     }
-    trackEvent(E.CHART_SUBMIT, {
+    trackEvent(E.CHART_STARTED, {
       mode,
       time_known: mode === 'new' ? String(timeKnown) : 'select',
       save_profile: mode === 'new' ? String(saveAsProfile) : 'skip',
@@ -598,7 +598,7 @@ export default function NewChartPage() {
         demoStore.addReport(data.report as DemoReport);
         if (data.demo) demoStore.consumeEntitlement();
       }
-      trackEvent(E.CHART_GENERATED, {
+      trackEvent(E.CHART_COMPLETED, {
         demo: String(data.demo ?? false),
         anonymous: String(data.anonymous ?? false),
       });
