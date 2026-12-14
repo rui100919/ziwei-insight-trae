@@ -120,6 +120,8 @@ export default function ReportPage() {
   const [error, setError] = useState('');
   /** 报告仅存在于浏览器本地（未登录访客生成的基础解读）。 */
   const [localOnly, setLocalOnly] = useState(false);
+  /** 当前是否已登录：本地旧匿名报告也可能由已登录用户打开，不能再提示注册。 */
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   /** 命盘是否完整版（服务端按权益裁剪，前端只读结果）。 */
   const [chartFull, setChartFull] = useState(false);
   /** 报告因订单退款被关闭（区别于普通加载失败）。 */
@@ -255,6 +257,22 @@ export default function ReportPage() {
         }
       })
       .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  /**
+   * 真实登录状态：只用来决定提示与入口。
+   * 匿名节选的「注册后继续」只对未登录访客有意义；已登录用户应看到账户入口，
+   * 而不是继续被要求注册。这里不改动任何报告数据或账户归属。
+   */
+  useEffect(() => {
+    if (isDemoMode()) { setSignedIn(false); return; }
+    const supabase = createClient();
+    let alive = true;
+    supabase.auth
+      .getUser()
+      .then(({ data }) => { if (alive) setSignedIn(Boolean(data?.user)); })
+      .catch(() => { if (alive) setSignedIn(false); });
     return () => { alive = false; };
   }, []);
 
@@ -659,7 +677,20 @@ export default function ReportPage() {
               {isDemoMode() ? (
                 <p className="fineprint">{L('demoReport')}</p>
               ) : localOnly ? (
-                <p className="fineprint">{L('anonReportNote')}</p>
+                <p className="fineprint">
+                  {signedIn === true ? t(lang, 'teaserSignedInNote') : L('anonReportNote')}
+                  {signedIn === true && (
+                    <>
+                      {' '}
+                      <Link
+                        href="/account?v=3"
+                        className="underline underline-offset-4 decoration-[rgba(244,238,225,.3)] hover:text-gold hover:decoration-gold"
+                      >
+                        {L('backToAccount')}
+                      </Link>
+                    </>
+                  )}
+                </p>
               ) : null}
 
               <article>
@@ -707,7 +738,7 @@ export default function ReportPage() {
                   </section>
                 ))}
 
-                {isTeaser && (
+                {isTeaser && signedIn !== true && (
                   <section className="unlock" aria-labelledby="teaser-lock-title">
                     <p className="label">{TEASER[lang].label}</p>
                     <h2 id="teaser-lock-title">{TEASER[lang].title}</h2>

@@ -102,7 +102,7 @@ export function ChartBoard({ chart, lang, linkedPalaces }: Props) {
 
   return (
     <div className="chart-board mx-auto w-full max-w-[560px]">
-      <div className="grid aspect-square grid-cols-4 grid-rows-4 gap-1.5">
+      <div className="grid aspect-square grid-cols-4 grid-rows-4 gap-1.5 max-[430px]:gap-1">
         {chart.palaces.map((palace) => {
           const pos = CELL_POS[palace.branch];
           const majors = palace.stars.filter((s) => s.type === 'major');
@@ -111,7 +111,7 @@ export function ChartBoard({ chart, lang, linkedPalaces }: Props) {
           const branch = BRANCH[lang][palace.branch];
           const framed = palace.isMingGong || palace.isShenGong || palace.isCurrentDaXian;
           const className = [
-            'relative flex flex-col gap-1 rounded-lg border px-2 py-1.5 text-left transition-colors',
+            'relative flex flex-col gap-1 rounded-lg border px-2 py-1.5 text-left transition-colors max-[430px]:gap-0.5 max-[430px]:px-1.5 max-[430px]:py-1',
             palace.isMingGong
               ? 'border-gold/60 bg-gold/[0.14]'
               : palace.isCurrentDaXian
@@ -122,8 +122,8 @@ export function ChartBoard({ chart, lang, linkedPalaces }: Props) {
 
           const inner = (
             <>
-              <div className="chart-phead flex items-baseline justify-between gap-1">
-                <span className={`chart-pname truncate text-[11px] ${framed ? 'font-semibold text-ink' : 'font-medium text-ink-soft'}`}>
+              <div className="chart-phead flex items-start justify-between gap-1">
+                <span className={`chart-pname min-w-0 flex-1 leading-tight text-[10px] sm:text-[11px] ${framed ? 'font-semibold text-ink' : 'font-medium text-ink-soft'}`}>
                   {palaceName}
                 </span>
                 <span className="chart-branch shrink-0 text-[10px] text-ink-muted">{branch}</span>

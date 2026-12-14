@@ -220,6 +220,31 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
         </div>
       </section>
 
+      {/* 精简价格卡：样品说明与正文之间先交代一次价格与买断性质。
+          只是入口与信息，不发起任何支付——真实结账仍由页尾 #unlock 的 pay/buy() 负责。 */}
+      {pay && !pay.unlocked && (
+        <section className="price-strip" id="price" data-reveal>
+          <div className="price-strip-inner">
+            <div className="price-strip-copy">
+              <p className="eyebrow">{t(lang, 'priceCardEyebrow')}</p>
+              <p className="price-strip-amount">
+                $9.99
+                <span>{t(lang, 'priceCardOnce')}</span>
+              </p>
+              <p className="price-strip-points">
+                <span>{t(lang, 'priceCardTitle')}</span>
+                <span>{t(lang, 'priceCardNoRenew')}</span>
+                <span>{t(lang, 'priceCardNote')}</span>
+              </p>
+            </div>
+            <a href="#unlock" className="btn price-strip-cta">
+              {t(lang, 'priceCardCta')}
+              <span className="arw" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+      )}
+
       {/* 报告正文：浅色宣纸容器 .report，正文为 API 目标语言文本，直接渲染不翻译 */}
       {content && (
         <section className="report" id="report">

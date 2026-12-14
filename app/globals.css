@@ -1661,6 +1661,15 @@ footer {
 .chart-board .chart-age {
   font-size: 10.5px;
 }
+/* 窄屏优先让宫名换行显示两行：4×4 命盘保持完整，不靠截断或横向滚动 */
+.chart-board .chart-pname {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  hyphens: auto;
+}
 
 /* ---------------- toc ---------------- */
 .toc {
@@ -4871,4 +4880,120 @@ footer {
   flex-wrap: wrap;
   gap: 14px;
   margin: 28px 0 8px;
+}
+
+/* 多语言落地页首屏：桌面端沿用「标题 → 导语 → CTA」的原有节奏；
+   小屏用 flex order 把主 CTA 提到导语之前，保证 360×780 首屏就能看到免费排盘入口。
+   顺序只由 order 决定，不依赖任何语言的行数，也不写死任何高度。 */
+.guide-hero {
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 600px) {
+  .guide-hero .guide-crumb {
+    margin-bottom: 20px;
+  }
+  .guide-hero .guide-screen-cta {
+    order: 1;
+    margin: 18px 0 4px;
+  }
+  .guide-hero .guide-lead {
+    order: 2;
+  }
+  .guide-hero .hero-meta-tail {
+    order: 3;
+  }
+  .guide-hero .guide-meta {
+    margin-top: 12px;
+    gap: 8px 16px;
+  }
+  .guide-hero h1 {
+    font-size: clamp(25px, 7.6vw, 32px);
+    line-height: 1.36;
+  }
+}
+
+/* 样品页精简价格卡：放在样品说明与正文之间，只交代价格与买断性质。
+   真正的结账仍在页尾 .unlock 完整购买卡里，这里不放任何支付逻辑。 */
+.price-strip {
+  background: var(--ink);
+  padding: clamp(26px, 4vw, 42px) var(--pad);
+}
+.price-strip-inner {
+  max-width: var(--read);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  padding: 22px 24px;
+  border: 1px solid rgba(184, 148, 92, 0.32);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(184, 148, 92, 0.12), rgba(184, 148, 92, 0.02));
+}
+.price-strip-copy {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.price-strip .eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+}
+.price-strip .eyebrow::before {
+  width: 24px;
+}
+.price-strip-amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--latin);
+  font-size: clamp(30px, 7vw, 40px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--gold-lit);
+  letter-spacing: 0.01em;
+}
+.price-strip-amount span {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.price-strip-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.price-strip-points span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.price-strip-points span::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.7;
+}
+.price-strip-cta {
+  flex: 0 0 auto;
+}
+@media (max-width: 600px) {
+  .price-strip-inner {
+    padding: 18px 18px 20px;
+  }
+  .price-strip-cta {
+    width: 100%;
+    justify-content: center;
+  }
 }

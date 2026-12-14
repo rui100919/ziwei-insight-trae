@@ -60,6 +60,7 @@ export default function EnglishHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="guide">
         <div className="guide-inner">
+          <div className="guide-hero">
           <nav className="guide-crumb" aria-label="Breadcrumb">
             <Link href="/">中文</Link>
             <span aria-hidden="true">/</span>
@@ -71,6 +72,19 @@ export default function EnglishHome() {
           <div className="guide-meta">
             <span>Under a minute · free · no sign-up</span>
             <span>Tendencies only, no predictions</span>
+          </div>
+
+          {/* 主 CTA 提到导语之前：360px 首屏即可看到免费排盘入口 */}
+          <div className="guide-screen-cta">
+            <Link href="/chart/new" className="btn">
+              Get your free chart
+              <span className="arw" aria-hidden="true">
+                →
+              </span>
+            </Link>
+            <Link className="btn-ghost" href="/full-preview">
+              See a sample reading
+            </Link>
           </div>
 
           <p className="guide-lead">
@@ -85,23 +99,12 @@ export default function EnglishHome() {
             palaces that are actually in your chart — no filler, no fortune-telling.
           </p>
 
-          <div className="guide-screen-cta">
-            <Link href="/chart/new" className="btn">
-              Get your free chart
-              <span className="arw" aria-hidden="true">
-                →
-              </span>
-            </Link>
-            <Link className="btn-ghost" href="/full-preview">
-              See a sample reading
-            </Link>
-          </div>
-
-          <div className="guide-meta">
+          <div className="guide-meta hero-meta-tail">
             <span>Open-source engine</span>
             <span>Cities worldwide</span>
             <span>One-time $9.99 · no subscription</span>
           </div>
+        </div>
 
           <SampleExcerpts lang="en" />
 

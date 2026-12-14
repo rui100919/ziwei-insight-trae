@@ -62,6 +62,7 @@ export default function KoreanHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="guide">
         <div className="guide-inner">
+          <div className="guide-hero">
           <nav className="guide-crumb" aria-label="Breadcrumb">
             <Link href="/">中文</Link>
             <span aria-hidden="true">/</span>
@@ -77,17 +78,7 @@ export default function KoreanHome() {
             <span>경향만, 예언 없이</span>
           </div>
 
-          <p className="guide-lead">
-            출생 정보를 넣으면 1분 안에 무료로 명반이 나와요. 가입도, 카드 정보도 필요 없습니다. 명반이 일·돈·관계에
-            대해 무엇을 말하는지 바로 읽어 볼 수 있어요. 자미두수(紫微斗數)는 태어난 때와 장소를 바탕으로 성향과 흐름을
-            읽는 동아시아의 전통 체계입니다.
-          </p>
-          <p className="guide-lead">
-            이 사이트가 하는 일은 두 가지예요. 명반을 정확하게 계산하고, 그 내용을 쉬운 말로 풀어 씁니다. 계산은
-            오픈소스 엔진이 하기 때문에 같은 출생 정보라면 누가 만들어도 같은 명반이 나와요. 해석은 명반에 실제로
-            있는 별과 궁만 다룹니다. 채워 넣지도, 예언하지도 않습니다.
-          </p>
-
+          {/* 主 CTA 提到导语之前：360px 首屏即可看到免费排盘入口 */}
           <div className="guide-screen-cta">
             <Link href="/ko/chart/new" className="btn">
               무료로 명반 만들기
@@ -100,11 +91,23 @@ export default function KoreanHome() {
             </Link>
           </div>
 
-          <div className="guide-meta">
+          <p className="guide-lead">
+            출생 정보를 넣으면 1분 안에 무료로 명반이 나와요. 가입도, 카드 정보도 필요 없습니다. 명반이 일·돈·관계에
+            대해 무엇을 말하는지 바로 읽어 볼 수 있어요. 자미두수(紫微斗數)는 태어난 때와 장소를 바탕으로 성향과 흐름을
+            읽는 동아시아의 전통 체계입니다.
+          </p>
+          <p className="guide-lead">
+            이 사이트가 하는 일은 두 가지예요. 명반을 정확하게 계산하고, 그 내용을 쉬운 말로 풀어 씁니다. 계산은
+            오픈소스 엔진이 하기 때문에 같은 출생 정보라면 누가 만들어도 같은 명반이 나와요. 해석은 명반에 실제로
+            있는 별과 궁만 다룹니다. 채워 넣지도, 예언하지도 않습니다.
+          </p>
+
+          <div className="guide-meta hero-meta-tail">
             <span>오픈소스 엔진</span>
             <span>전 세계 도시</span>
             <span>1회 $9.99 · 구독 없음</span>
           </div>
+        </div>
 
           <SampleExcerpts lang="ko" />
 
