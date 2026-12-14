@@ -7,6 +7,11 @@ import { createDodoCheckout, FULL_REPORT_CURRENCY, PRODUCT_AMOUNT, type ProductC
 
 export const runtime = 'nodejs';
 
+/** 只接受标准 UUID，避免把任意字符串写进 orders.report_id。 */
+function isUuid(v: unknown): v is string {
+  return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+}
+
 /**
  * POST /api/dodo/checkout — 创建 Dodo 托管 Checkout，返回跳转 URL。
  * Body: { productId: 'full_report' }
@@ -21,11 +26,13 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = await request.json() as { productId?: string };
+    const body = await request.json() as { productId?: string; reportId?: string };
     const productCode = body.productId;
     if (productCode !== 'full_report' && productCode !== 'synastry_report') {
       return NextResponse.json({ error: 'INVALID_PRODUCT' }, { status: 400 });
     }
+    // 可选：记录本次购买对应的报告，支付成功后把用户带回自己的报告页（而非样品页）。
+    let reportId = isUuid(body.reportId) ? body.reportId : null;
     if (productCode === 'synastry_report' && !process.env.DODO_PAYMENTS_SYNASTRY_PRODUCT_ID) {
       return NextResponse.json({ error: 'PAYMENTS_NOT_CONFIGURED' }, { status: 503 });
     }
@@ -35,6 +42,15 @@ export async function POST(request: Request) {
     if (!user) return NextResponse.json({ error: 'NEED_LOGIN' }, { status: 401 });
 
     const admin = createAdmin();
+    // 只认本人报告：否则宁可不关联，让成功页回退到账户页。
+    if (reportId) {
+      const { data: rep } = await admin
+        .from('reports')
+        .select('id, user_id')
+        .eq('id', reportId)
+        .maybeSingle();
+      if (!rep || rep.user_id !== user.id) reportId = null;
+    }
     const { data: order, error } = await admin
       .from('orders')
       .insert({
@@ -42,6 +58,7 @@ export async function POST(request: Request) {
         amount: PRODUCT_AMOUNT[productCode as ProductCode],
         currency: FULL_REPORT_CURRENCY,
         product_code: productCode,
+        report_id: reportId,
         payment_provider: 'dodo',
         status: 'pending',
       })

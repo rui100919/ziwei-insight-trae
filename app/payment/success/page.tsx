@@ -28,7 +28,7 @@ const S: Record<Lang, {
   en: {
     paid: 'Payment successful', unlocked: 'Full report unlocked',
     unlockedDesc: 'Payment confirmed. Your account now has full-report access. You can generate your detailed reading now.',
-    genNow: 'Generate my full report', viewLater: 'View my account later',
+    genNow: 'Generate My Full Report', viewLater: 'View my account later',
     failed: 'Could not confirm payment',
     failedDesc: 'If your payment went through, access is usually granted within a few minutes. Please refresh shortly or check your account. If it persists, contact us with your payment email.',
     goAccount: 'Go to my account', checking: 'Confirming your payment…',
@@ -95,7 +95,13 @@ function PaymentSuccessContent() {
   const copy = isSynastry
     ? { ...s, unlocked: syn.unlocked, unlockedDesc: syn.unlockedDesc, genNow: syn.genNow }
     : s;
-  const nextHref = isSynastry ? '/synastry/new?paid=1' : '/full-preview?v=3';
+  // 下单时写入订单的 report_id：支付成功后带回用户自己的报告页，而不是虚构样品页。
+  const [reportId, setReportId] = useState<string | null>(null);
+  const nextHref = isSynastry
+    ? '/synastry/new?paid=1'
+    : reportId
+      ? `/report/${reportId}?v=4&autofull=1`
+      : '/account?v=3';
   const lookup = sessionId || orderId;
   const [status, setStatus] = useState<Status>('checking');
 
@@ -119,6 +125,7 @@ function PaymentSuccessContent() {
           // 避免「接口成功但界面不更新」）。
           // 服务端确认解锁后才上报购买成功；同一 session 只报一次，避免刷新重复计数。
           if (data.unlocked) {
+            if (!cancelled) setReportId(typeof data.reportId === 'string' ? data.reportId : null);
             trackOnce(`purchase:${lookup}`, E.PURCHASE_SUCCESS, {
               product: isSynastry ? 'synastry_report' : 'full_report',
               provider,
@@ -154,7 +161,7 @@ function PaymentSuccessContent() {
             {copy.unlockedDesc}
           </p>
           <Link href={nextHref} className="btn mt-8 inline-block px-8 py-3.5">
-            {copy.genNow} →
+            {!isSynastry && !reportId ? s.goAccount : copy.genNow} →
           </Link>
           <div className="mt-4">
             <Link href="/account?v=3" className="link text-sm">{s.viewLater}</Link>

@@ -31,7 +31,7 @@ export async function GET(request: Request) {
   const admin = createAdmin();
 
   // 定位本地订单
-  let orderQuery = admin.from('orders').select('id, status, user_id, checkout_session_id, amount, payment_provider, product_code');
+  let orderQuery = admin.from('orders').select('id, status, user_id, checkout_session_id, amount, payment_provider, product_code, report_id');
   if (orderIdParam) orderQuery = orderQuery.eq('id', orderIdParam);
   else if (sessionId) orderQuery = orderQuery.eq('checkout_session_id', sessionId);
   const { data: order } = await orderQuery.maybeSingle();
@@ -117,5 +117,7 @@ export async function GET(request: Request) {
     unlocked: currentStatus === 'paid' && (isSynastry
       ? ent?.status === 'available' || ent?.status === 'consumed'
       : ent?.status === 'available'),
+    // 本次购买对应的报告（下单时写入）；缺失时前端回退到账户页，避免把已付款用户导向样品页。
+    reportId: isSynastry ? null : (order.report_id ?? null),
   });
 }

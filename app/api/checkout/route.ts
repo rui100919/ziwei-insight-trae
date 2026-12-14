@@ -7,6 +7,11 @@ import { getPaymentProvider } from '@/lib/payments/config';
 
 export const runtime = 'nodejs';
 
+/** 只接受标准 UUID，避免把任意字符串写进 orders.report_id。 */
+function isUuid(v: unknown): v is string {
+  return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+}
+
 /**
  * POST /api/checkout — 创建 Stripe Checkout 会话
  * Body: { productId: 'full_report' }
@@ -24,30 +29,42 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = await request.json() as { productId?: string };
+    const body = await request.json() as { productId?: string; reportId?: string };
     if (body.productId !== 'full_report') {
       return NextResponse.json({ error: 'INVALID_PRODUCT' }, { status: 400 });
     }
+    // 可选：记录本次购买对应的报告，支付成功后把用户带回自己的报告页（而非样品页）。
+    let reportId = isUuid(body.reportId) ? body.reportId : null;
 
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: 'NEED_LOGIN' }, { status: 401 });
 
     const admin = createAdmin();
+    // 只认本人报告：否则宁可不关联，让成功页回退到账户页。
+    if (reportId) {
+      const { data: rep } = await admin
+        .from('reports')
+        .select('id, user_id')
+        .eq('id', reportId)
+        .maybeSingle();
+      if (!rep || rep.user_id !== user.id) reportId = null;
+    }
     const priceId = process.env.STRIPE_PRICE_FULL_REPORT!;
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '');
 
     // 防狂点：复用该用户仍 pending 且未过期的会话（创建时间 30 分钟内）。
     const { data: pending } = await admin
       .from('orders')
-      .select('id, checkout_session_id, created_at')
+      .select('id, checkout_session_id, created_at, report_id')
       .eq('user_id', user.id)
       .eq('status', 'pending')
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle();
 
-    if (pending?.checkout_session_id) {
+    // 只在「同一份报告」时复用旧会话，否则会丢失本次购买的 report_id。
+    if (pending?.checkout_session_id && (pending.report_id ?? null) === reportId) {
       const createdAt = new Date(pending.created_at).getTime();
       if (Date.now() - createdAt < 30 * 60 * 1000) {
         try {
@@ -71,6 +88,7 @@ export async function POST(request: Request) {
         payment_provider: 'stripe',
         status: 'pending',
         price_id: priceId,
+        report_id: reportId,
       })
       .select('id')
       .single();

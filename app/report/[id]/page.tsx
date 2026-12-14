@@ -282,6 +282,21 @@ export default function ReportPage() {
     }
   }
 
+  /**
+   * 支付成功页回跳带 ?autofull=1：已解锁时自动生成一次完整报告。
+   * sessionStorage 记账，避免刷新或重复进入 success 页在本地重复触发（权益与服务端均不受影响）。
+   */
+  useEffect(() => {
+    if (typeof window === 'undefined' || !pay?.unlocked || !report) return;
+    if (!new URLSearchParams(window.location.search).has('autofull')) return;
+    if (report.report_type === 'full' || report.profile?.timeKnown === false) return;
+    const key = `autofull:${id}`;
+    if (window.sessionStorage.getItem(key)) return;
+    window.sessionStorage.setItem(key, '1');
+    void upgradeToFull();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pay?.unlocked, report]);
+
   // 打印/导出 PDF 前展开所有折叠宫位：浏览器只打印已展开的 details 正文，
   // 否则 PDF 里会只剩宫位标题、下面一片空白。
   useEffect(() => {
@@ -324,7 +339,7 @@ export default function ReportPage() {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId: 'full_report' }),
+        body: JSON.stringify({ productId: 'full_report', reportId: id }),
       });
       const data = await res.json();
       if (res.ok && data.url) {
