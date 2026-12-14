@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { trackServerEvent, E } from '@/lib/analytics-server';
 
 /**
  * 自有域名确认入口。
@@ -25,7 +26,16 @@ export async function GET(request: Request) {
   if (tokenHash) {
     const supabase = await createClient();
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
-    if (!error) return NextResponse.redirect(`${origin}${next}`);
+    if (!error) {
+      // 邮箱验证完成只在这里发生：前端拿不到这一刻，因此由服务端补报一条事件。
+      // 只带验证类型，不带邮箱、token_hash 等任何可识别信息。
+      await trackServerEvent(E.EMAIL_VERIFIED, {
+        path: '/auth/confirm',
+        props: { flow: type },
+        userAgent: request.headers.get('user-agent'),
+      });
+      return NextResponse.redirect(`${origin}${next}`);
+    }
   }
 
   return NextResponse.redirect(`${origin}/auth?error=confirm`);

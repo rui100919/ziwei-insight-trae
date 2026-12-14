@@ -20,22 +20,10 @@ declare global {
   }
 }
 
-/** 漏斗事件命名 — 七个关键事件，前后端统一口径。 */
-export const E = {
-  PAGE_VIEW: 'page_view',
-  CTA_CLICK: 'cta_click',
-  CHART_STARTED: 'chart_started',
-  CHART_COMPLETED: 'chart_completed',
-  SIGNUP_COMPLETED: 'signup_completed',
-  CHECKOUT_STARTED: 'checkout_started',
-  PURCHASE_SUCCESS: 'purchase_success',
-  PAYWALL_SEEN: 'paywall_seen',
-  AUTH_REDIRECT: 'auth_redirect',
-  TEASER_LOCK_VIEW: 'teaser_lock_view',
-  TEASER_LOCK_CLICK: 'teaser_lock_click',
-  WHATSAPP_CONSULT_CLICK: 'whatsapp_consult_click',
-  WHATSAPP_SHARE_CLICK: 'whatsapp_share_click',
-} as const;
+import { E } from './analytics-events';
+
+/** 漏斗事件命名 — 前后端共用同一份常量（见 analytics-events.ts）。 */
+export { E } from './analytics-events';
 
 const NETWORK_KEY = 'zi_network';
 
@@ -103,6 +91,25 @@ export function trackOnce(key: string, name: string, props?: TrackProps) {
     /* 隐私模式禁用 storage 时照常上报，不阻塞流程 */
   }
   trackEvent(name, props);
+}
+
+/**
+ * 支付成功专用去重：以订单标识为键写 localStorage，
+ * 刷新、后退、关标签重开、隔天再访问同一成功页都不会重复上报。
+ *
+ * 已知限制：换浏览器/换设备仍会上报一次。Plausible 事件按访客去重，
+ * 影响可控；若要绝对唯一，需要在订单表记录已上报时间（涉及数据库结构变更）。
+ */
+export function trackPaidOnce(orderKey: string, props?: TrackProps) {
+  if (typeof window === 'undefined' || !orderKey) return;
+  try {
+    const k = `zi_paid:${orderKey}`;
+    if (window.localStorage.getItem(k)) return;
+    window.localStorage.setItem(k, '1');
+  } catch {
+    /* 隐私模式禁用 storage 时照常上报，不阻塞流程 */
+  }
+  trackEvent(E.PURCHASE_SUCCESS, props);
 }
 
 // 进入站内即落一次首访归因，保证后续任何事件（含无 utm 的页内跳转）都带得上来源。

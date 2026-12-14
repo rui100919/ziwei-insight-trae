@@ -7,7 +7,7 @@ import { StatusBadge } from '@/components/StatusBadge';
 import { LogoMark } from '@/components/Logo';
 import { useLang } from '@/components/LangProvider';
 import { SYNASTRY_UI } from '@/lib/synastry/ui-strings';
-import { trackOnce, E } from '@/lib/analytics';
+import { trackPaidOnce } from '@/lib/analytics';
 import type { Lang } from '@/lib/i18n';
 
 type Status = 'checking' | 'processing' | 'unlocked' | 'failed';
@@ -123,10 +123,11 @@ function PaymentSuccessContent() {
           const data = await res.json();
           // 拿到确定结果就直接更新（即使 effect 已重跑，React 也会安全处理，
           // 避免「接口成功但界面不更新」）。
-          // 服务端确认解锁后才上报购买成功；同一 session 只报一次，避免刷新重复计数。
+          // 服务端确认解锁后才上报购买成功；以订单标识写 localStorage 去重，
+          // 刷新、后退、重开标签页都不会重复计数。
           if (data.unlocked) {
             if (!cancelled) setReportId(typeof data.reportId === 'string' ? data.reportId : null);
-            trackOnce(`purchase:${lookup}`, E.PURCHASE_SUCCESS, {
+            trackPaidOnce(orderId || sessionId || paymentId || lookup, {
               product: isSynastry ? 'synastry_report' : 'full_report',
               provider,
             });

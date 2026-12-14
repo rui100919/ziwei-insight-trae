@@ -41,6 +41,8 @@ const PLAUSIBLE_SITE = env.PLAUSIBLE_SITE_ID || env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 const PLAUSIBLE_KEY = env.PLAUSIBLE_API_KEY || '';
 const GSC_SITE = env.GSC_SITE || 'sc-domain:ziwei-insight.com';
 const GSC_SA_FILE = env.GSC_SERVICE_ACCOUNT_FILE || '';
+/** 曝光低于这个量级时排名均值全是噪声，不作为趋势判断依据。 */
+const MIN_IMPRESSIONS_FOR_TREND = 50;
 
 const alerts = [];
 const lines = [];
@@ -93,9 +95,22 @@ async function checkSite() {
 async function plausible(path, params) {
   const url = new URL(`${PLAUSIBLE_BASE}/api/v1/stats/${path}`);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  const res = await fetch(url, { headers: { Authorization: `Bearer ${PLAUSIBLE_KEY}` } });
-  if (!res.ok) throw new Error(`Plausible ${path} ${res.status}: ${(await res.text()).slice(0, 120)}`);
-  return res.json();
+  let lastErr;
+  // 统计接口偶发抖动不应让整份周报失败：重试一次，仍失败才抛错。
+  for (let i = 0; i < 2; i += 1) {
+    try {
+      const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${PLAUSIBLE_KEY}` },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) throw new Error(`Plausible ${path} ${res.status}: ${(await res.text()).slice(0, 120)}`);
+      return res.json();
+    } catch (err) {
+      lastErr = err;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  }
+  throw lastErr;
 }
 
 async function checkPlausible() {
@@ -157,22 +172,61 @@ async function checkPlausible() {
   for (const row of pages.results || []) say(`- \`${row.page}\`：${row.visitors}`);
   say('');
 
-  // 漏斗：排盘 → 付费墙 → 发起支付 → 成功
-  const generated = counts.chart_generated ?? 0;
-  const submitAttempts = counts.chart_submit_attempt ?? 0;
-  const paywall = counts.paywall_seen ?? 0;
-  const started = counts.payment_start ?? 0;
-  const success = counts.payment_success ?? 0;
-  if (submitAttempts > 0 && generated === 0) {
-    flag('WARN', `排盘提交 ${submitAttempts} 次但 0 次生成：多数会落在登录/注册环节，先看 /auth 的到达与完成`);
+  // 各平台访问量（visit:source 由 utm_source 归因，缺失时落 Direct）
+  const sources = await plausible('breakdown', {
+    site_id: PLAUSIBLE_SITE,
+    period: '7d',
+    property: 'visit:source',
+    metrics: 'visitors,pageviews',
+    limit: '12',
+  });
+  say('各平台访问（7 天）：');
+  say('');
+  say('| 来源 | 访客 | 浏览 |');
+  say('| --- | --- | --- |');
+  for (const row of sources.results || []) say(`| ${row.source} | ${row.visitors} | ${row.pageviews} |`);
+  say('');
+
+  // 获客漏斗：访问 → 排盘 → 注册 → 验证 → 结账 → 付款
+  const funnel = [
+    ['浏览页面', counts.pageview ?? 0],
+    ['开始排盘', counts.chart_started ?? 0],
+    ['完成排盘', counts.chart_completed ?? 0],
+    ['注册成功', counts.signup_completed ?? 0],
+    ['邮箱已验证', counts.email_verified ?? 0],
+    ['发起结账', counts.checkout_started ?? 0],
+    ['购买成功', counts.purchase_success ?? 0],
+  ];
+  say('获客漏斗（7 天）：');
+  say('');
+  say('| 阶段 | 事件数 | 阶段转化率 |');
+  say('| --- | --- | --- |');
+  let prev = null;
+  for (const [label, n] of funnel) {
+    const rate = prev && prev > 0 ? `${Math.round((n / prev) * 100)}%` : '—';
+    say(`| ${label} | ${n} | ${rate} |`);
+    prev = n;
   }
-  if (generated > 0 && paywall === 0) flag('WARN', '有排盘生成但无 paywall_seen，检查付费墙事件是否漏埋');
-  if (paywall > 0 && started === 0) flag('WARN', `付费墙 ${paywall} 次曝光但 0 次发起支付，付费页说服力需要复核`);
-  if (success > 0) say(`**已出现 ${success} 笔 payment_success（7 天内）—— 首单信号，值得回看来源页与文案。**`);
+  say('');
+  say('口径：注册量 = `signup_completed`；验证量 = `email_verified`；两者比率即邮箱验证率。');
+  say('');
+
+  const started = counts.chart_started ?? 0;
+  const completed = counts.chart_completed ?? 0;
+  const signups = counts.signup_completed ?? 0;
+  const verified = counts.email_verified ?? 0;
+  const checkout = counts.checkout_started ?? 0;
+  const paid = counts.purchase_success ?? 0;
+
+  if (started > 0 && completed === 0) flag('WARN', `开始排盘 ${started} 次但 0 次完成：先查 /api/reading 的成功率与前端报错`);
+  if (completed > 0 && signups === 0) flag('WARN', '有排盘完成但无注册：登录/注册环节可能过度拦截');
+  if (signups > 0 && verified === 0) flag('WARN', '有注册但 0 次邮箱验证：优先怀疑验证邮件进垃圾箱或链接失效');
+  if (checkout > 0 && paid === 0) flag('WARN', `发起结账 ${checkout} 次但 0 次成功：检查支付页与回调`);
+  if (paid > 0) say(`**已出现 ${paid} 笔 purchase_success（7 天内）—— 首单信号，值得回看来源页与文案。**`);
   say('');
 
   const preview = (pages.results || []).find((row) => String(row.page || '').startsWith('/full-preview'));
-  if (preview) say(`\`/full-preview\` 访客：**${preview.visitors}**（对照 payment_start 判断解锁卡效果）`);
+  if (preview) say(`\`/full-preview\` 访客：**${preview.visitors}**（对照 checkout_started 判断解锁卡效果）`);
   say('');
 }
 
@@ -275,31 +329,38 @@ async function checkGsc() {
   const start = daysAgo(9);
   const prevEnd = daysAgo(10);
   const prevStart = daysAgo(16);
+  // 平均排名按曝光加权：逐日取算术平均时，某天只有 1 条曝光、排在第 80 位，
+  // 就会和前 6 天的首页排名等权相加，低曝光站点上会反复误报「排名下滑」。
   const sum = (rows) =>
     rows.reduce(
       (acc, row) => ({
         clicks: acc.clicks + (row.clicks || 0),
         impressions: acc.impressions + (row.impressions || 0),
-        ctr: acc.ctr + (row.ctr || 0),
-        position: acc.position + (row.position || 0),
-        n: acc.n + 1,
+        weighted: acc.weighted + (row.position || 0) * (row.impressions || 0),
       }),
-      { clicks: 0, impressions: 0, ctr: 0, position: 0, n: 0 },
+      { clicks: 0, impressions: 0, weighted: 0 },
     );
 
   const cur = sum((await gscQuery(token, GSC_SITE, { startDate: start, endDate: end, dimensions: ['date'] }, quotaProject)).rows || []);
   const prev = sum((await gscQuery(token, GSC_SITE, { startDate: prevStart, endDate: prevEnd, dimensions: ['date'] }, quotaProject)).rows || []);
   const ctr = (s) => (s.impressions ? (s.clicks / s.impressions) * 100 : 0);
-  const pos = (s) => (s.n ? s.position / s.n : 0);
+  const pos = (s) => (s.impressions ? s.weighted / s.impressions : 0);
 
   say('| 指标 | 本期 | 上期 | 变化 |');
   say('| --- | --- | --- | --- |');
   say(`| 点击 | ${cur.clicks} | ${prev.clicks} | ${pct(change(cur.clicks, prev.clicks))} |`);
   say(`| 曝光 | ${cur.impressions} | ${prev.impressions} | ${pct(change(cur.impressions, prev.impressions))} |`);
   say(`| 点击率 | ${ctr(cur).toFixed(2)}% | ${ctr(prev).toFixed(2)}% | — |`);
-  say(`| 平均排名 | ${pos(cur).toFixed(1)} | ${pos(prev).toFixed(1)} | — |`);
+  say(`| 平均排名（曝光加权） | ${pos(cur).toFixed(2)} | ${pos(prev).toFixed(2)} | ${pos(cur) - pos(prev) >= 0 ? '+' : ''}${(pos(cur) - pos(prev)).toFixed(2)} 位 |`);
   say('');
   if (cur.impressions === 0) flag('ALERT', `GSC 近 7 天 0 曝光（${start}~${end}）：页面可能尚未被索引`);
+  // 曝光低于阈值时排名波动没有统计意义，不判定趋势。
+  if (cur.impressions >= MIN_IMPRESSIONS_FOR_TREND && prev.impressions >= MIN_IMPRESSIONS_FOR_TREND && pos(prev) > 0) {
+    const worse = (pos(cur) - pos(prev)) / pos(prev);
+    if (worse > 0.2) {
+      flag('WARN', `平均排名劣化 ${pos(prev).toFixed(1)} → ${pos(cur).toFixed(1)}（曝光加权，下滑 ${(worse * 100).toFixed(0)}%）：见上方内容簇表，确认是哪个簇拖低`);
+    }
+  }
 
   const queries = (await gscQuery(token, GSC_SITE, { startDate: start, endDate: end, dimensions: ['query'], rowLimit: 15 }, quotaProject)).rows || [];
   if (queries.length) {
@@ -311,17 +372,46 @@ async function checkGsc() {
     say('');
   }
 
-  const pages = (await gscQuery(token, GSC_SITE, { startDate: start, endDate: end, dimensions: ['page'], rowLimit: 15 }, quotaProject)).rows || [];
+  // 分簇取全量页面（不只 Top 15），否则簇内曝光会被截断，排名均值失真。
+  const pageQuery = { dimensions: ['page'], rowLimit: 200 };
+  const pages = (await gscQuery(token, GSC_SITE, { startDate: start, endDate: end, ...pageQuery }, quotaProject)).rows || [];
+  const prevPages = (await gscQuery(token, GSC_SITE, { startDate: prevStart, endDate: prevEnd, ...pageQuery }, quotaProject)).rows || [];
   const forecast = pages.filter((p) => String(p.keys[0]).includes('/liunian/'));
   const guides = pages.filter((p) => String(p.keys[0]).includes('/guides'));
-  say('内容簇表现（本期曝光）：');
+
+  // 中文长尾页与新建的英文页竞争强度完全不同，混在一个均值里就看不出是谁在变。
+  const CLUSTERS = ['中文流年', '英文内容', '其他'];
+  const clusterOf = (url) => {
+    const path = String(url).replace(SITE_ORIGIN, '');
+    if (path.startsWith('/liunian/')) return '中文流年';
+    if (path === '/en' || path.startsWith('/en/')) return '英文内容';
+    return '其他';
+  };
+  const byCluster = (rows) => {
+    const map = new Map();
+    for (const row of rows) {
+      const key = clusterOf(row.keys[0]);
+      const acc = map.get(key) || { impressions: 0, weighted: 0 };
+      acc.impressions += row.impressions || 0;
+      acc.weighted += (row.position || 0) * (row.impressions || 0);
+      map.set(key, acc);
+    }
+    return map;
+  };
+  const curClusters = byCluster(pages);
+  const prevClusters = byCluster(prevPages);
+  const empty = { impressions: 0, weighted: 0 };
+  const cell = (s) => `${s.impressions} / ${s.impressions ? (s.weighted / s.impressions).toFixed(1) : '—'}`;
+
+  say('内容簇表现（曝光 / 排名，本期 vs 上期）：');
   say('');
-  say(`- 流年页（/liunian/*）：${forecast.reduce((a, p) => a + p.impressions, 0)}`);
-  say(`- 命理笔记（/guides*）：${guides.reduce((a, p) => a + p.impressions, 0)}`);
+  say('| 内容簇 | 本期曝光 / 排名 | 上期曝光 / 排名 |');
+  say('| --- | --- | --- |');
+  for (const key of CLUSTERS) say(`| ${key} | ${cell(curClusters.get(key) || empty)} | ${cell(prevClusters.get(key) || empty)} |`);
   say('');
   if (!forecast.length) flag('WARN', '流年页在 GSC 中无任何曝光记录：还没进索引，或上线不足一周');
   for (const row of [...forecast, ...guides].slice(0, 6)) {
-    say(`- \`${String(row.keys[0]).replace(SITE_ORIGIN, '')}\`：曝光 ${row.impressions}，点击 ${row.clicks}`);
+    say(`- \`${String(row.keys[0]).replace(SITE_ORIGIN, '')}\`：曝光 ${row.impressions}，点击 ${row.clicks}，排名 ${row.position.toFixed(1)}`);
   }
   say('');
 }
@@ -531,7 +621,9 @@ async function main() {
   say('');
   say('---');
   say('');
-  say('口径：GSC 取最近 7 个完整数据日（含 3 天延迟）并与前 7 日对比；Plausible 取 7d 与 previous_period 对比。');
+  say(
+    `口径：GSC 取最近 7 个完整数据日（含 3 天延迟）并与前 7 日对比；排名按曝光加权（Σ排名×曝光/Σ曝光），曝光低于 ${MIN_IMPRESSIONS_FOR_TREND} 不判定趋势；Plausible 取 7d 与 previous_period 对比。`,
+  );
   console.log(lines.join('\n'));
 }
 
