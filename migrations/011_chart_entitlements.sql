@@ -108,6 +108,8 @@ on conflict do nothing;
 
 -- 2.2 已存在的完整报告 → 补一条该命盘的永久权益（老用户已买的东西保持可读）。
 --     已退款的订单对应的命盘不补：避免把「退款收回」的东西重新送回去。
+--     同时要求该用户至少有一笔已付款的完整报告订单：历史上通过直接调 RPC
+--     绕过付费生成的报告不在此回填范围内（012 会再做一次幂等校验）。
 insert into public.chart_entitlements (user_id, chart_id, full_report_id, granted_at, bound_at)
 select r.user_id, r.chart_id, r.id, r.created_at, r.created_at
   from public.reports r
@@ -118,6 +120,12 @@ select r.user_id, r.chart_id, r.id, r.created_at, r.created_at
      select 1 from public.orders o
       where o.chart_id = r.chart_id
         and o.status = 'refunded'
+   )
+   and exists (
+     select 1 from public.orders o
+      where o.user_id = r.user_id
+        and o.product_code = 'full_report'
+        and o.status = 'paid'
    )
 on conflict do nothing;
 

@@ -100,7 +100,13 @@ export async function POST(request: Request) {
       })
       .select('id')
       .single();
-    if (error) throw error;
+    if (error) {
+      // 并发点击：同一用户同一命盘的 pending 订单唯一索引（migrations/012）兜底。
+      if ((error as { code?: string }).code === '23505') {
+        return NextResponse.json({ error: 'ALREADY_PENDING' }, { status: 409 });
+      }
+      throw error;
+    }
 
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '');
     const displayName = (user.user_metadata?.display_name as string | undefined) ?? null;

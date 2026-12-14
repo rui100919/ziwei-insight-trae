@@ -340,14 +340,17 @@ export default function AccountPage() {
       if (!user) { router.replace('/auth?next=/account'); return; }
       setEmail(user.email ?? '');
       setPhone((user.user_metadata?.phone as string) ?? '');
-      const [fullEnt, ords, prof, personsRes] = await Promise.all([
+      const [fullEnt, chartEnt, ords, prof, personsRes] = await Promise.all([
         supabase.from('user_entitlements').select('status').eq('benefit_code', 'full_report').eq('status', 'available').maybeSingle(),
+        // 011 起权益按命盘发放：有任何未撤销的命盘权益也算已购，
+        // 否则已付款用户在这里会被判成「未购买」。
+        supabase.from('chart_entitlements').select('id').eq('user_id', user.id).is('revoked_at', null).limit(1).maybeSingle(),
         supabase.from('orders').select('id, amount, currency, status, created_at').order('created_at', { ascending: false }),
         supabase.from('profiles').select('display_name, preferred_language, created_at').maybeSingle(),
         // 报告按「人」聚合：姓名 + 出生日期 + 地点相同的报告合成一个卡片。
         fetch('/api/account/persons').then((r) => (r.ok ? r.json() : { persons: [] })).catch(() => ({ persons: [] })),
       ]);
-      setFullUnlocked(Boolean(fullEnt.data));
+      setFullUnlocked(Boolean(fullEnt.data || chartEnt.data));
       setOrders((ords.data as Order[]) ?? []);
       setPersons(((personsRes as { persons?: Person[] }).persons ?? []) as Person[]);
       const pp = prof.data as { display_name?: string; preferred_language?: string; created_at?: string } | null;
