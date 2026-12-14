@@ -577,8 +577,12 @@ export default function AccountPage() {
                                 <Link href="/chart/new?v=3" className="link text-sm">{s.genBasic} →</Link>
                               ) : fullUnlocked ? (
                                 <Link href="/chart/new?full=1&v=3" className="link text-sm">{s.genFull} →</Link>
+                              ) : basic ? (
+                                // 购买必须指定命盘：直接进这份基础报告页，由该页带 reportId 下单。
+                                <Link href={`/report/${basic.id}?v=4`} className="link text-sm">{s.unlockFull} →</Link>
                               ) : (
-                                <Link href="/full-preview?v=3" className="link text-sm">{s.unlockFull} →</Link>
+                                // 还没有任何命盘：先免费排盘，不允许创建没有购买对象的订单。
+                                <Link href="/chart/new?v=3" className="link text-sm">{s.genBasic} →</Link>
                               )}
                             </div>
                           </div>

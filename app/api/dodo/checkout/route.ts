@@ -43,14 +43,49 @@ export async function POST(request: Request) {
 
     const admin = createAdmin();
     // 只认本人报告：否则宁可不关联，让成功页回退到账户页。
+    // 同时记下报告的命盘：付款后按命盘发放永久权益（migrations/011）。
+    let chartId: string | null = null;
     if (reportId) {
       const { data: rep } = await admin
         .from('reports')
-        .select('id, user_id')
+        .select('id, user_id, chart_id')
         .eq('id', reportId)
         .maybeSingle();
-      if (!rep || rep.user_id !== user.id) reportId = null;
+      if (!rep || rep.user_id !== user.id) {
+        reportId = null;
+      } else {
+        chartId = (rep.chart_id as string | null) ?? null;
+      }
     }
+
+    // 商品规则：$9.99 只解锁「指定的这一张命盘」，没有明确购买对象就不下单，
+    // 避免出现无法判定归属的订单（前端的选盘入口在 /account）。
+    if (productCode === 'full_report' && !chartId) {
+      return NextResponse.json({ error: 'CHART_REQUIRED' }, { status: 400 });
+    }
+
+    // 防重复收费：这张命盘已买断，或手里还有一次未绑定的购买时，不再新建订单。
+    if (productCode === 'full_report') {
+      if (chartId) {
+        const { data: chartEnt } = await admin
+          .from('chart_entitlements')
+          .select('id')
+          .eq('chart_id', chartId)
+          .eq('user_id', user.id)
+          .is('revoked_at', null)
+          .maybeSingle();
+        if (chartEnt) return NextResponse.json({ error: 'ALREADY_UNLOCKED' }, { status: 409 });
+      }
+      const { data: credit } = await admin
+        .from('chart_entitlements')
+        .select('id')
+        .eq('user_id', user.id)
+        .is('chart_id', null)
+        .is('revoked_at', null)
+        .maybeSingle();
+      if (credit) return NextResponse.json({ error: 'ALREADY_UNLOCKED' }, { status: 409 });
+    }
+
     const { data: order, error } = await admin
       .from('orders')
       .insert({
@@ -59,6 +94,7 @@ export async function POST(request: Request) {
         currency: FULL_REPORT_CURRENCY,
         product_code: productCode,
         report_id: reportId,
+        chart_id: productCode === 'full_report' ? chartId : null,
         payment_provider: 'dodo',
         status: 'pending',
       })

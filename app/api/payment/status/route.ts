@@ -113,10 +113,12 @@ export async function GET(request: Request) {
 
   return NextResponse.json({
     status: currentStatus,
-    // 合盘：已生成过报告（consumed）同样算已解锁；完整报告沿用原有 available 判定。
+    // 合盘：已生成过报告（consumed）同样算已解锁。
+    // 完整报告：011 起权益按命盘发放（chart_entitlements），不再写账户级额度，
+    // 因此以「订单已付款」为准——发货与发权益在同一事务内完成。
     unlocked: currentStatus === 'paid' && (isSynastry
       ? ent?.status === 'available' || ent?.status === 'consumed'
-      : ent?.status === 'available'),
+      : true),
     // 本次购买对应的报告（下单时写入）；缺失时前端回退到账户页，避免把已付款用户导向样品页。
     reportId: isSynastry ? null : (order.report_id ?? null),
   });

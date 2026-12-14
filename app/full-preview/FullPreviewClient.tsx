@@ -124,6 +124,10 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
   }, []);
 
   async function buy() {
+    // 这里是样品页，没有「这次买哪张命盘」的对象。已登录用户不再直接下单，
+    // 统一去账户页选一张自己的命盘（没有命盘则先免费排盘），
+    // 避免产生 chart_id 为空的订单（商品规则：一次付款只解锁指定命盘）。
+    if (pay?.loggedIn) { window.location.href = '/account?v=3'; return; }
     setBuying(true); setError('');
     trackEvent(E.CHECKOUT_STARTED, { provider: pay?.provider || 'unknown', from: 'full_preview' });
     try {

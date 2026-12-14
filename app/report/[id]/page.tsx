@@ -124,6 +124,8 @@ export default function ReportPage() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   /** 命盘是否完整版（服务端按权益裁剪，前端只读结果）。 */
   const [chartFull, setChartFull] = useState(false);
+  /** 本报告是否已可直接生成完整版：这张命盘已买断，或手里有一次未绑定的购买。 */
+  const [entitled, setEntitled] = useState(false);
   /** 报告因订单退款被关闭（区别于普通加载失败）。 */
   const [locked, setLocked] = useState(false);
   const [pay, setPay] = useState<{ isDemo: boolean; paymentsEnabled: boolean; provider?: string; loggedIn: boolean; unlocked: boolean } | null>(null);
@@ -197,6 +199,7 @@ export default function ReportPage() {
         // 基础解读仍按权益裁剪成预览盘。
         type ChartPayload = {
           full?: boolean;
+          entitled?: boolean;
           chart?: ChartView | null;
           profile?: {
             label?: string; birthDate?: string; birthTime?: string | null;
@@ -216,6 +219,7 @@ export default function ReportPage() {
         }
         const bp = payload?.profile ?? null;
         setChartFull(Boolean(payload?.full));
+        setEntitled(Boolean(payload?.entitled));
         setReport({
           id: String(raw.id),
           language: String(raw.language),
@@ -305,7 +309,7 @@ export default function ReportPage() {
    * sessionStorage 记账，避免刷新或重复进入 success 页在本地重复触发（权益与服务端均不受影响）。
    */
   useEffect(() => {
-    if (typeof window === 'undefined' || !pay?.unlocked || !report) return;
+    if (typeof window === 'undefined' || !entitled || !report) return;
     if (!new URLSearchParams(window.location.search).has('autofull')) return;
     if (report.report_type === 'full' || report.profile?.timeKnown === false) return;
     const key = `autofull:${id}`;
@@ -313,7 +317,7 @@ export default function ReportPage() {
     window.sessionStorage.setItem(key, '1');
     void upgradeToFull();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pay?.unlocked, report]);
+  }, [entitled, report]);
 
   // 打印/导出 PDF 前展开所有折叠宫位：浏览器只打印已展开的 details 正文，
   // 否则 PDF 里会只剩宫位标题、下面一片空白。
@@ -362,6 +366,11 @@ export default function ReportPage() {
       const data = await res.json();
       if (res.ok && data.url) {
         window.location.href = data.url;
+        return;
+      }
+      if (data.error === 'ALREADY_UNLOCKED') {
+        // 命盘已买断（或手里还有一次未绑定的购买）：刷新后展示「生成完整版」入口。
+        window.location.reload();
         return;
       }
       if (data.error === 'NEED_LOGIN') {
@@ -906,7 +915,7 @@ export default function ReportPage() {
                 {/* 基础报告：未拥有完整版 → 锁定区 + 真实支付 CTA；已拥有 → 完整版入口 */}
                 {!isFull &&
                   !timeUnknown &&
-                  (pay?.unlocked ? (
+                  (entitled ? (
                     <div className="unlock" data-reveal>
                       <p className="eyebrow">{t(lang, 'reportFullReadingLabel')}</p>
                       <h2>{t(lang, 'unlockedTitle')}</h2>

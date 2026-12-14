@@ -25,13 +25,26 @@ export async function GET() {
     return NextResponse.json({ isDemo: false, paymentsEnabled, loggedIn: false, unlocked: false, synastryUnlocked: false });
   }
 
-  const { data: ent } = await supabase
-    .from('user_entitlements')
-    .select('status')
-    .eq('user_id', user.id)
-    .eq('benefit_code', 'full_report')
-    .eq('status', 'available')
-    .maybeSingle();
+  // 011 起完整报告权益按命盘发放（chart_entitlements，写权限仅在 service_role）；
+  // 账户级 available 只剩「迁移前的历史购买」和「已付款未绑定」两种可能。
+  // 任一存在都算购买过完整报告——否则已付费用户在这些界面会看到「未购买」，
+  // 进而被引导重复付款。
+  const [{ data: ent }, { data: chartEnt }] = await Promise.all([
+    supabase
+      .from('user_entitlements')
+      .select('status')
+      .eq('user_id', user.id)
+      .eq('benefit_code', 'full_report')
+      .eq('status', 'available')
+      .maybeSingle(),
+    supabase
+      .from('chart_entitlements')
+      .select('id')
+      .eq('user_id', user.id)
+      .is('revoked_at', null)
+      .limit(1)
+      .maybeSingle(),
+  ]);
 
   const { data: synastryEnt } = await supabase
     .from('user_entitlements')
@@ -46,7 +59,7 @@ export async function GET() {
     paymentsEnabled,
     provider: getPaymentProvider(),
     loggedIn: true,
-    unlocked: Boolean(ent),
+    unlocked: Boolean(ent || chartEnt),
     synastryUnlocked: Boolean(synastryEnt),
   });
 }

@@ -17,8 +17,11 @@ export const runtime = 'nodejs';
  * 由已保存的基础报告升级为完整报告。
  *
  * 出生资料与盘面全部取自该报告自己的记录，不接受前端传入的出生字段；
- * 权益校验在 create_full_report 内完成（未购买返回 PAYMENT_REQUIRED），
- * 因此不能通过改参数绕过付费。
+ * 权益校验、命盘绑定与落库都在 create_full_report 内完成（未购买返回
+ * PAYMENT_REQUIRED），因此不能通过改参数绕过付费。
+ *
+ * 该函数只允许 service_role 执行（见 migrations/011），所以这里用 admin
+ * 客户端并显式传入用户 id；报告归属已在下方校验。
  */
 export async function POST(request: Request) {
   const rl = checkRateLimit(clientKey(request, 'report-full'), 6, 60_000);
@@ -102,7 +105,10 @@ export async function POST(request: Request) {
       hasDST: built.hasDST,
     });
 
-    const { data: reportId, error } = await supabase.rpc('create_full_report', {
+    const { data: reportId, error } = await admin.rpc('create_full_report', {
+      // 原地升级这份报告：复用它的命盘，不再新建命盘/报告（避免重复生成）。
+      p_target_report_id: row.id,
+      p_user_id: user.id,
       p_idempotency_key: `upgrade-${row.id}`,
       p_profile_label: profile.label,
       p_birth_date: profile.birth_date,
@@ -130,22 +136,14 @@ export async function POST(request: Request) {
       if (message.includes('IDEMPOTENCY_KEY_REUSED')) {
         return NextResponse.json({ error: 'IDEMPOTENCY_KEY_REUSED' }, { status: 409 });
       }
+      if (message.includes('REPORT_NOT_FOUND')) {
+        return NextResponse.json({ error: 'NOT_FOUND' }, { status: 404 });
+      }
       throw error;
     }
 
-    // 一人一份：生成成功即扣掉本次付费权益，第二个人需要再购买。
-    // 只扣 status='available' 的行；同一报告的重放（幂等命中）不会重复扣减。
-    await admin
-      .from('user_entitlements')
-      .update({
-        status: 'consumed',
-        consumed_at: new Date().toISOString(),
-        consumed_report_id: reportId,
-      })
-      .eq('user_id', user.id)
-      .eq('benefit_code', 'full_report')
-      .eq('status', 'available');
-
+    // 权益消耗与命盘绑定已由 create_full_report 在同一事务内完成：
+    // 已买断的命盘重复生成不再扣费，也不会产生第二份完整报告。
     return NextResponse.json({ reportId });
   } catch (error) {
     const detail = error instanceof Error ? error.message : 'UNKNOWN';

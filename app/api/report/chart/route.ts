@@ -10,10 +10,9 @@ export const dynamic = 'force-dynamic';
 /**
  * 取某份报告的盘面 + 出生档案（仅本人可见）。
  *
- * 为什么不用数据库里的 get_report_chart：那个函数按「full_report 权益是否可用」
- * 判断能否看完整盘面；而付费权益在生成成功后会置为已消耗，导致用户看自己的
- * 已购完整报告时被判成未付费、只拿到预览盘。这里改为按报告本身判断：
- * 已生成的完整解读就是已付款产物，本人查看始终返回完整盘面。
+ * 授权以「这份报告自己的命盘」为准（migrations/011 的 chart_entitlements）：
+ * 买断哪张盘就只解锁哪张盘；账户里其他未购买的命盘仍然只给预览盘。
+ * 已生成的完整报告本身就是已付款产物，本人查看始终返回完整盘面。
  */
 export async function GET(request: Request) {
   const reportId = new URL(request.url).searchParams.get('report');
@@ -49,21 +48,33 @@ export async function GET(request: Request) {
     .eq('id', chartRow.birth_profile_id)
     .maybeSingle();
 
-  // 完整解读：本人查看一律给完整盘面；基础解读：仍按未使用的完整报告权益判断。
-  let full = report.report_type === 'full';
-  if (!full) {
-    const { data: ent } = await admin
-      .from('user_entitlements')
-      .select('status')
+  // 完整盘面：这张命盘已买断（migrations/011 的 chart_entitlements），
+  // 或这份报告本身就是已付款生成的完整报告。
+  // 账户级 available 额度不再解锁任何命盘的盘面，只作为「待绑定的一次购买」，
+  // 所以它只影响能否升级本报告，不影响盘面裁剪。
+  const [{ data: chartEnt }, { data: unboundEnt }] = await Promise.all([
+    admin
+      .from('chart_entitlements')
+      .select('id')
+      .eq('chart_id', report.chart_id)
       .eq('user_id', user.id)
-      .eq('benefit_code', 'full_report')
-      .eq('status', 'available')
-      .maybeSingle();
-    full = Boolean(ent);
-  }
+      .is('revoked_at', null)
+      .maybeSingle(),
+    admin
+      .from('chart_entitlements')
+      .select('id')
+      .eq('user_id', user.id)
+      .is('chart_id', null)
+      .is('revoked_at', null)
+      .maybeSingle(),
+  ]);
+  const chartUnlocked = Boolean(chartEnt);
+  const full = report.report_type === 'full' || chartUnlocked;
 
   return NextResponse.json({
     full,
+    // 是否可以直接生成完整版（已买断本命盘，或手里有一次未绑定的购买）。
+    entitled: full || Boolean(unboundEnt),
     chart: full
       ? chartRow.chart_data
       : toPreviewChart(chartRow.chart_data as unknown as ZiweiChart),

@@ -85,16 +85,18 @@ export async function POST(request: Request) {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return NextResponse.json({ error: 'NEED_LOGIN' }, { status: 401 });
       userId = user.id;
-      const { data: ent } = await supabase
-        .from('user_entitlements')
-        .select('status')
-        .eq('user_id', user.id)
-        .eq('benefit_code', 'full_report')
-        // 已消耗也要放行到下面：同一人的重复请求会命中缓存直接返回；
-        // 不同的人则由 create_full_report 在数据库中拒绝并返回 PAYMENT_REQUIRED。
-        .in('status', ['available', 'consumed'])
-        .maybeSingle();
-      if (!ent) return NextResponse.json({ error: 'PAYMENT_REQUIRED' }, { status: 402 });
+      // 权益以「命盘」为单位（migrations/011）：
+      // - 有已付款未绑定的权益：可以为一个人建盘并绑定；
+      // - 有任意命盘权益：允许通过下面的缓存命中回到已买断的那张盘；
+      // - 老账户级 available 额度：兼容迁移前的购买，允许绑定一次。
+      const [unbound, anyChart, legacy] = await Promise.all([
+        supabase.from('chart_entitlements').select('id').eq('user_id', user.id).is('chart_id', null).is('revoked_at', null).limit(1).maybeSingle(),
+        supabase.from('chart_entitlements').select('id').eq('user_id', user.id).is('revoked_at', null).limit(1).maybeSingle(),
+        supabase.from('user_entitlements').select('status').eq('user_id', user.id).eq('benefit_code', 'full_report').maybeSingle(),
+      ]);
+      if (!unbound.data && !anyChart.data && !legacy.data) {
+        return NextResponse.json({ error: 'PAYMENT_REQUIRED' }, { status: 402 });
+      }
     }
 
     const birth = isSample
@@ -118,9 +120,10 @@ export async function POST(request: Request) {
 
     // 同一命盘 + 同一虚岁已有完整报告：直接复用，不重复落库、不重复生成。
     // 身份 = 姓名 + 出生资料（与网络/IP 无关）；只对「正式保存」请求生效，样品仍即时生成。
-    if (userId) {
+    const admin = demo ? null : createAdmin();
+    if (userId && admin) {
       const cachedReportId = await findCachedFullReportId(
-        createAdmin(),
+        admin,
         userId,
         { ...input, name: profileLabel },
         built.chart.currentAge,
@@ -175,7 +178,10 @@ export async function POST(request: Request) {
       });
     }
 
-    const { data: reportId, error: saveError } = await supabase!.rpc('create_full_report', {
+    const { data: reportId, error: saveError } = await admin!.rpc('create_full_report', {
+      // 以 service_role 调用：函数内完成「命盘授权 + 绑定 + 落库」，
+      // 未绑定权益的用户在这里被拒绝，无法用不同幂等键反复生成。
+      p_user_id: userId,
       p_idempotency_key: body.idempotencyKey,
       p_profile_label: profileLabel,
       p_birth_date: input.birthDate,
@@ -209,19 +215,8 @@ export async function POST(request: Request) {
       throw saveError;
     }
 
-    // 一人一份：这一份生成成功即扣掉本次付费权益，想给第二个人生成必须再买一次。
-    // 只扣 status='available' 的行，重放同一请求（幂等命中）不会重复扣减。
-    await createAdmin()
-      .from('user_entitlements')
-      .update({
-        status: 'consumed',
-        consumed_at: new Date().toISOString(),
-        consumed_report_id: reportId,
-      })
-      .eq('user_id', userId)
-      .eq('benefit_code', 'full_report')
-      .eq('status', 'available');
-
+    // 权益绑定已随生成在数据库内完成：本次命盘从此永久解锁，
+    // 同一命盘重复生成不再扣费；账户内其他命盘仍需单独购买。
     return NextResponse.json({ reportId });
   } catch (error) {
     const detail = error instanceof Error ? error.message : 'UNKNOWN';
