@@ -104,3 +104,6 @@ export function trackOnce(key: string, name: string, props?: TrackProps) {
   }
   trackEvent(name, props);
 }
+
+// 进入站内即落一次首访归因，保证后续任何事件（含无 utm 的页内跳转）都带得上来源。
+if (typeof window !== 'undefined') resolveNetwork();
