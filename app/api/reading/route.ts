@@ -140,12 +140,10 @@ export async function POST(request: Request) {
         language: lang,
         report_type: 'basic',
         created_at: new Date().toISOString(),
-        content: generateDemoReading(facts, lang, { variant: 'teaser' }),
+        content: generateDemoReading(facts, lang, { variant: 'preview' }),
         // 未付费访客只拿到预览盘：十二宫骨架 + 主星名，完整星曜/四化/大限不下发。
         chart: toPreviewChart(built.chart),
         cacheKey: chartCacheKey({ ...input, name: label }),
-        // 节选标记：报告页据此在正文后插入注册引导，注册回来再生成完整基础解读。
-        teaser: true,
         profile: {
           label,
           birthDate: input.birthDate,
