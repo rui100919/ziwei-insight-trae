@@ -14,7 +14,7 @@ import { ReportCoverMobile } from '@/components/report/ReportCoverMobile';
 import { Starfield } from '@/components/oriental/Starfield';
 import { WhatsAppShare } from '@/components/WhatsAppShare';
 import { trackEvent, E } from '@/lib/analytics';
-import { palaceChoices, buildPalaceTeaser } from '@/lib/full-report';
+import { palaceChoices, buildPalaceTeaser } from '@/lib/palace-teaser';
 import { composeCaveats, type CaveatTimeStatus } from '@/lib/caveats';
 import { isChinaDST } from '@/lib/ziwei/dst-cn';
 import type { ChartView } from '@/lib/chart-preview';
