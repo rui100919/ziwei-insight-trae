@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { normalizeLang, type Lang } from '@/lib/i18n';
 import { SYNASTRY_META } from '@/lib/synastry/ui-strings';
 import Client from './SynastryClient';
+import { isSynastryCheckoutEnabled } from '@/lib/dodo';
 
 /** 壳页：按请求渲染，避免静态缓存长期命中后仍展示旧版表单。 */
 export const dynamic = 'force-dynamic';
@@ -38,5 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <Client />;
+  // 收款开关在服务端读取（非 NEXT_PUBLIC），关闭时只展示「暂未开放」提示；
+  // 真正的拦截在 /api/dodo/checkout，前端隐藏按钮不构成防护。
+  return <Client checkoutOpen={isSynastryCheckoutEnabled()} />;
 }

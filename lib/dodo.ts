@@ -46,6 +46,15 @@ export function getDodo(): DodoPayments {
   return cached;
 }
 
+/**
+ * 合盘（第二批功能）收款开关。
+ * 默认关闭：只有显式设置 SYNASTRY_CHECKOUT_ENABLED=true 才允许创建新的合盘订单。
+ * 即使商品 ID 已经配置，也不会因为误配而开始收款。
+ */
+export function isSynastryCheckoutEnabled(): boolean {
+  return process.env.SYNASTRY_CHECKOUT_ENABLED === 'true';
+}
+
 /** 是否配置了 Dodo（API Key 与商品 ID 齐全即可购买）。 */
 export function isDodoConfigured(): boolean {
   return Boolean(process.env.DODO_PAYMENTS_API_KEY && process.env.DODO_PAYMENTS_PRODUCT_ID);

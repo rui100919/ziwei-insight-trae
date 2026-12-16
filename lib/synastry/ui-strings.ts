@@ -161,6 +161,7 @@ export type FormStrings = {
   unlockCta: string;
   needLogin: string;
   paymentsUnavailable: string;
+  checkoutClosed: string;
   generating: string;
   generatingNote: string;
   genRateLimited: string;
@@ -278,6 +279,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       unlockCta: '解锁完整合盘 · $14.99',
       needLogin: '需要先登录才能购买，登录后会回到本页。',
       paymentsUnavailable: '本站暂未开通支付，暂时无法购买。',
+      checkoutClosed: '合盘暂未开放购买，开放后这里会显示购买入口。',
       generating: '正在生成完整合盘…',
       generatingNote: '通常需要几秒钟，请不要关闭页面。',
       genRateLimited: '生成次数过多，请十分钟后再试。',
@@ -388,6 +390,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       unlockCta: 'Unlock the full synastry · $14.99',
       needLogin: 'Sign in to purchase. You will return to this page afterwards.',
       paymentsUnavailable: 'Payments are not enabled on this site yet, so the report cannot be purchased now.',
+      checkoutClosed: 'Synastry purchases are not open yet. The purchase option will appear here once they open.',
       generating: 'Generating the full synastry…',
       generatingNote: 'This usually takes a few seconds. Please keep this page open.',
       genRateLimited: 'Too many generations. Please try again in ten minutes.',
@@ -498,6 +501,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       unlockCta: 'Desbloquear la sinastría · 14,99 $',
       needLogin: 'Inicia sesión para comprar. Después volverás a esta página.',
       paymentsUnavailable: 'Este sitio aún no tiene pagos activos, así que ahora no se puede comprar.',
+      checkoutClosed: 'La compra de la sinastría aún no está disponible. Cuando se abra, la opción aparecerá aquí.',
       generating: 'Generando la sinastría completa…',
       generatingNote: 'Suele tardar unos segundos. No cierres esta página.',
       genRateLimited: 'Demasiadas generaciones. Vuelve a intentarlo en diez minutos.',
@@ -608,6 +612,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       unlockCta: 'Débloquer la synastrie · 14,99 $',
       needLogin: 'Connectez-vous pour acheter. Vous reviendrez ensuite sur cette page.',
       paymentsUnavailable: 'Les paiements ne sont pas encore activés sur ce site ; l’achat est impossible pour le moment.',
+      checkoutClosed: 'L’achat de la synastrie n’est pas encore ouvert. L’option apparaîtra ici dès l’ouverture.',
       generating: 'Génération de la synastrie complète…',
       generatingNote: 'Cela prend généralement quelques secondes. Gardez cette page ouverte.',
       genRateLimited: 'Trop de générations. Réessayez dans dix minutes.',
@@ -718,6 +723,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       unlockCta: 'Synastrie freischalten · 14,99 $',
       needLogin: 'Zum Kaufen bitte anmelden. Danach kehrst du auf diese Seite zurück.',
       paymentsUnavailable: 'Zahlungen sind auf dieser Seite noch nicht aktiv, ein Kauf ist derzeit nicht möglich.',
+      checkoutClosed: 'Der Kauf der Synastrie ist noch nicht freigegeben. Sobald er öffnet, erscheint die Option hier.',
       generating: 'Vollständige Synastrie wird erstellt…',
       generatingNote: 'Das dauert meist einige Sekunden. Bitte lass die Seite offen.',
       genRateLimited: 'Zu viele Erstellungen. Bitte in zehn Minuten erneut versuchen.',
@@ -827,6 +833,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       unlockCta: '完全版を解除 · 14.99ドル',
       needLogin: '購入にはログインが必要です。ログイン後このページに戻ります。',
       paymentsUnavailable: 'このサイトはまだ決済が有効でないため、現在は購入できません。',
+      checkoutClosed: '相性鑑定の販売はまだ開始していません。開始後にここへ購入ボタンが表示されます。',
       generating: '完全版を生成しています…',
       generatingNote: '通常数秒で完了します。ページを閉じないでください。',
       genRateLimited: '生成回数が多すぎます。10分後に再度お試しください。',
@@ -936,6 +943,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       unlockCta: '전체 궁합 잠금 해제 · 14.99달러',
       needLogin: '구매하려면 로그인이 필요합니다. 로그인 후 이 페이지로 돌아옵니다.',
       paymentsUnavailable: '이 사이트는 아직 결제가 활성화되지 않아 지금은 구매할 수 없습니다.',
+      checkoutClosed: '궁합 리포트 판매는 아직 열리지 않았습니다. 판매가 시작되면 여기에 구매 버튼이 표시됩니다.',
       generating: '전체 궁합을 생성하는 중…',
       generatingNote: '보통 몇 초 걸립니다. 페이지를 닫지 말아 주세요.',
       genRateLimited: '생성 횟수가 많습니다. 10분 후 다시 시도해 주세요.',

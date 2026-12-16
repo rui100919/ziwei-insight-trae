@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdmin } from '@/lib/supabase/admin';
 import { isDemoMode } from '@/lib/demo';
 import { getPaymentProvider, isPaymentsConfigured } from '@/lib/payments/config';
-import { createDodoCheckout, FULL_REPORT_CURRENCY, PRODUCT_AMOUNT, type ProductCode } from '@/lib/dodo';
+import { createDodoCheckout, FULL_REPORT_CURRENCY, PRODUCT_AMOUNT, isSynastryCheckoutEnabled, type ProductCode } from '@/lib/dodo';
 
 export const runtime = 'nodejs';
 
@@ -33,6 +33,11 @@ export async function POST(request: Request) {
     }
     // 可选：记录本次购买对应的报告，支付成功后把用户带回自己的报告页（而非样品页）。
     let reportId = isUuid(body.reportId) ? body.reportId : null;
+    // 合盘默认不开放：开关未显式打开时，在登录校验与任何写库、调用 Dodo 之前就拒绝，
+    // 直接把接口地址拿出来请求也拿不到结账链接。
+    if (productCode === 'synastry_report' && !isSynastryCheckoutEnabled()) {
+      return NextResponse.json({ error: 'SYNASTRY_CLOSED' }, { status: 503 });
+    }
     if (productCode === 'synastry_report' && !process.env.DODO_PAYMENTS_SYNASTRY_PRODUCT_ID) {
       return NextResponse.json({ error: 'PAYMENTS_NOT_CONFIGURED' }, { status: 503 });
     }

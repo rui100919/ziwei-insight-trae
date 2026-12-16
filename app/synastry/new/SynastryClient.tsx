@@ -295,7 +295,7 @@ function PersonCard({
   );
 }
 
-export default function SynastryClient() {
+export default function SynastryClient({ checkoutOpen = false }: { checkoutOpen?: boolean }) {
   const { lang } = useLang();
   const ui = SYNASTRY_UI[lang].form;
   const router = useRouter();
@@ -426,7 +426,8 @@ export default function SynastryClient() {
         router.push(`/auth?next=${encodeURIComponent('/synastry/new')}`);
         return;
       }
-      if (code === 'PAYMENTS_NOT_CONFIGURED' || code === 'DEMO_MODE') setActionErr(ui.paymentsUnavailable);
+      if (code === 'SYNASTRY_CLOSED') setActionErr(ui.checkoutClosed);
+      else if (code === 'PAYMENTS_NOT_CONFIGURED' || code === 'DEMO_MODE') setActionErr(ui.paymentsUnavailable);
       else setActionErr(ui.genError);
     } catch {
       setActionErr(ui.genError);
@@ -617,6 +618,8 @@ export default function SynastryClient() {
           <div className="unlock-actions">
             {paymentsOff ? (
               <p>{ui.paymentsUnavailable}</p>
+            ) : !unlocked && !checkoutOpen ? (
+              <p>{ui.checkoutClosed}</p>
             ) : unlocked ? (
               <button className="btn" disabled={generating || !bothTimeKnown} onClick={generate}>
                 {generating ? ui.generating : ui.generateNow}
@@ -635,7 +638,7 @@ export default function SynastryClient() {
             )}
           </div>
 
-          {!pay.loggedIn && !paymentsOff && (
+          {!pay.loggedIn && !paymentsOff && (unlocked || checkoutOpen) && (
             <p className="fine" style={{ marginTop: 14 }}>{ui.needLogin}</p>
           )}
           {generating && <p className="fine" style={{ marginTop: 18 }}>{ui.generatingNote}</p>}
