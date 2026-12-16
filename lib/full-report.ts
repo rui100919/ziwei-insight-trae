@@ -13,6 +13,7 @@ import { jiangQianShenName, suiQianShenName, shierShenLabel } from '@/lib/ziwei/
 import { type TimeStatus } from '@/lib/engine';
 import { composeCaveats } from '@/lib/caveats';
 import type { Lang } from '@/lib/i18n';
+import { palaceName } from '@/lib/i18n';
 
 /** 单宫解读：标题与正文都已是目标语言。 */
 export type PalaceSection = {
@@ -813,4 +814,54 @@ export function generateFullReading(
     topics,
     strength: { text: strengthText },
   };
+}
+
+// ===========================================================================
+// 免费版单宫解读（用户自选一宫）
+//
+// 作用：付费墙前先给一宫，让用户读到「和自己有关的一段」，再由他自己决定要不要看
+// 其余十一宫。转化动力来自信息缺口，不来自恐吓。
+//
+// 口径：复用付费完整报告里同一套模板（palaceIntro / starLine / palaceClosings），
+// 但只输出主星，不含辅星、四化、大限——免费与付费的边界保持不变。
+// 输入用 ChartView 的 palaces（免费预览盘本来就只带主星），所以不会泄露付费字段。
+// ===========================================================================
+
+/** 可自选的十二宫：排除「身宫」，它是标记而不是独立宫位。 */
+export const PALACE_PICK_ORDER = [
+  '命宫', '夫妻', '财帛', '官禄', '迁移', '福德',
+  '疾厄', '田宅', '父母', '兄弟', '子女', '仆役',
+] as const;
+
+/** 候选列表：label 用盘面上的宫名，与 ChartBoard 上的叫法逐字一致。 */
+export function palaceChoices(lang: Lang): { key: string; label: string }[] {
+  return PALACE_PICK_ORDER.map((key) => ({ key, label: palaceName(key, lang) }));
+}
+
+/** 生成单宫白话；宫位不存在或缺省文案时返回 null。 */
+export function buildPalaceTeaser(
+  palaces: { name: string; stars?: { name: string; type?: string }[] }[],
+  key: string,
+  lang: Lang,
+): { key: string; title: string; text: string } | null {
+  const meta = PALACE_META[key]?.[lang];
+  if (!meta) return null;
+  const palace = palaces.find((p) => p.name.includes(key));
+  if (!palace) return null;
+
+  const majors = (palace.stars ?? [])
+    .filter((s) => s.type === 'major')
+    .map((s) => s.name)
+    .filter((n) => Boolean(plainOf(n)));
+
+  if (!majors.length) {
+    return { key, title: meta.title, text: T.palaceEmpty[lang] };
+  }
+
+  const text =
+    T.palaceIntro[lang].replace('{area}', meta.area) +
+    `${SLOT.majors[lang].prefix}${starLine(majors, lang)}${SLOT.majors[lang].suffix}` +
+    T.palaceClosings[0][lang].replace('{title}', meta.title);
+
+  return { key, title: meta.title, text };
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
@@ -14,6 +14,7 @@ import { ReportCoverMobile } from '@/components/report/ReportCoverMobile';
 import { Starfield } from '@/components/oriental/Starfield';
 import { WhatsAppShare } from '@/components/WhatsAppShare';
 import { trackEvent, E } from '@/lib/analytics';
+import { palaceChoices, buildPalaceTeaser } from '@/lib/full-report';
 import { composeCaveats, type CaveatTimeStatus } from '@/lib/caveats';
 import { isChinaDST } from '@/lib/ziwei/dst-cn';
 import type { ChartView } from '@/lib/chart-preview';
@@ -114,6 +115,8 @@ export default function ReportPage() {
   const [entitled, setEntitled] = useState(false);
   /** 报告因订单退款被关闭（区别于普通加载失败）。 */
   const [locked, setLocked] = useState(false);
+  /** 免费自选一宫：用户在本页挑的那一宫（本地记住，刷新不丢）。 */
+  const [palacePick, setPalacePick] = useState<string | null>(null);
   const [pay, setPay] = useState<{ isDemo: boolean; paymentsEnabled: boolean; provider?: string; loggedIn: boolean; unlocked: boolean } | null>(null);
   // 排障用：地址带 ?diag=1 时在页面底部显示渲染自检信息（默认不显示）。
   const [diag, setDiag] = useState<string | null>(null);
@@ -122,6 +125,33 @@ export default function ReportPage() {
 
   // 内容语言以报告生成时的 report.language 为准——UI 切语言只换界面文案，不重建已付费报告。
   const rl: Lang = report && isLang(report.language) ? report.language : 'zh';
+
+  // 免费自选一宫：用本地记忆恢复上次选择；没有记录时默认先给命宫，让用户一进来就能读到一段。
+  useEffect(() => {
+    if (!id) return;
+    try {
+      const saved = window.localStorage.getItem(`ziwei.palacePick.${id}`);
+      setPalacePick(saved || '命宫');
+    } catch {
+      setPalacePick('命宫');
+    }
+  }, [id]);
+
+  const pickPalace = (key: string) => {
+    setPalacePick(key);
+    trackEvent(E.PALACE_PICK, { key, lang });
+    try {
+      window.localStorage.setItem(`ziwei.palacePick.${id}`, key);
+    } catch {
+      // 同上：存不下也不阻断阅读。
+    }
+  };
+
+  // 免费那一宫的正文：与付费完整报告同一套模板，只含主星，边界不变。
+  const palaceTeaser = useMemo(
+    () => (palacePick && report?.chart ? buildPalaceTeaser(report.chart.palaces, palacePick, lang) : null),
+    [palacePick, report?.chart, lang],
+  );
   const L = (k: keyof ReportStrings) => S[lang][k];
 
   useEffect(() => {
@@ -575,6 +605,34 @@ export default function ReportPage() {
                       <p className="eyebrow">{t(lang, 'chartPreviewLocked')}</p>
                       <h3>{t(lang, 'chartPaywallTitle')}</h3>
                       <p>{t(lang, 'chartPaywallDesc')}</p>
+                    </div>
+                    {/* 付费墙前先让用户选一宫读完：转化来自「还想看其余十一宫」，
+                        不是来自制造焦虑，所以只给信息，不加任何吓人的措辞。 */}
+                    <div className="mt-6">
+                      <p className="font-medium">{t(lang, 'palacePickTitle')}</p>
+                      <div className="mt-3 flex flex-wrap justify-center gap-2">
+                        {palaceChoices(lang).map((c) => (
+                          <button
+                            key={c.key}
+                            type="button"
+                            onClick={() => pickPalace(c.key)}
+                            className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+                              palacePick === c.key
+                                ? 'border-gold text-gold'
+                                : 'border-[rgba(244,238,225,.28)] text-[rgba(244,238,225,.82)] hover:border-gold hover:text-gold'
+                            }`}
+                          >
+                            {c.label}
+                          </button>
+                        ))}
+                      </div>
+                      {palaceTeaser && (
+                        <div className="mt-5 text-left">
+                          <p className="text-xs uppercase tracking-[0.12em] text-[rgba(244,238,225,.6)]">{palaceTeaser.title}</p>
+                          <p className="mt-2 whitespace-pre-wrap leading-relaxed">{palaceTeaser.text}</p>
+                        </div>
+                      )}
+                      <p className="fine">{t(lang, 'palacePickHint')}</p>
                     </div>
                     <div className="locked-actions">
                       <button className="btn" onClick={buy} disabled={buying}>
