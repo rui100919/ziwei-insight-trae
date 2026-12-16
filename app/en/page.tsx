@@ -88,13 +88,13 @@ export default function EnglishHome() {
 
           {/* 桌面端保持「标题 → 导语 → CTA」；小屏由 .guide-hero 的 flex order 把这段提到导语之前。 */}
           <div className="guide-screen-cta">
-            <Link href="/chart/new" className="btn">
+            <Link href="/chart/new?lang=en" className="btn">
               Get your free chart
               <span className="arw" aria-hidden="true">
                 →
               </span>
             </Link>
-            <Link className="btn-ghost" href="/full-preview">
+            <Link className="btn-ghost" href="/full-preview?lang=en">
               See a sample reading
             </Link>
           </div>

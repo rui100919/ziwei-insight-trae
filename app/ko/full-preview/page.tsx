@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { LangProvider } from '@/components/LangProvider';
 import Client from '@/app/full-preview/FullPreviewClient';
-import SampleDigestKo from '@/components/sample/SampleDigestKo';
+import SampleDigestLang from '@/components/sample/SampleDigestLang';
 
 /**
  * 韩语样品页的独立路径。
@@ -42,7 +42,7 @@ export const dynamic = 'force-dynamic';
 export default function KoreanFullPreviewPage() {
   return (
     <LangProvider initial="ko">
-      <Client digest={<SampleDigestKo />} />
+      <Client digest={<SampleDigestLang lang="ko" />} />
     </LangProvider>
   );
 }

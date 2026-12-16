@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { LANG_META, SUPPORTED_LANGS, type Lang } from '@/lib/i18n';
 import { useLang } from './LangProvider';
 
@@ -10,10 +11,24 @@ import { useLang } from './LangProvider';
  */
 export function LanguageSwitcher({ className = '', compact = false }: { className?: string; compact?: boolean }) {
   const { lang, setLang } = useLang();
+  const router = useRouter();
+
+  function change(next: Lang) {
+    setLang(next);
+    // 服务端样例按 ?lang= 输出（如 /full-preview?lang=fr）。地址里带了这个参数时，
+    // 同步改掉并刷新一次服务端内容，避免正文已经换了语言、样例还停在上一种。
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('lang')) return;
+    url.searchParams.set('lang', next);
+    window.history.replaceState(null, '', url.toString());
+    router.refresh();
+  }
+
   return (
     <select
       value={lang}
-      onChange={(event) => setLang(event.target.value as Lang)}
+      onChange={(event) => change(event.target.value as Lang)}
       aria-label="Language"
       className={`cursor-pointer rounded-lg bg-transparent px-2 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:bg-ink/5 hover:text-ink ${className}`}
     >

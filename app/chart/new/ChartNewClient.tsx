@@ -194,7 +194,8 @@ export default function NewChartPage() {
 
   const [profiles, setProfiles] = useState<DemoBirthProfile[]>([]);
   const [selectedId, setSelectedId] = useState<string>('');
-  const [mode, setMode] = useState<'select' | 'new'>('select');
+  // 默认空白表单：只有确认存在「用户自己的」档案时才切到档案模式。
+  const [mode, setMode] = useState<'select' | 'new'>('new');
 
   // 新建档案的表单字段
   const [label, setLabel] = useState('');
@@ -262,7 +263,7 @@ export default function NewChartPage() {
       if (!demoStore.getUser()) demoStore.setUser({ id: 'demo-user', email: 'demo@example.com' });
       const list = demoStore.getBirthProfiles();
       setProfiles(list);
-      if (list.length) setSelectedId(list[0].id);
+      if (list.length) { setSelectedId(list[0].id); setMode('select'); }
       else setMode('new');
       setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai');
       return;
@@ -270,12 +271,13 @@ export default function NewChartPage() {
     const supabase = createClient();
     supabase.auth.getUser().then(async ({ data }) => {
       if (!data.user) {
-        // 未登录：不拦登录，直接用本地保存的出生资料排盘，先生成基础解读。
+        // 未登录：不拦登录，直接排盘拿基础解读。
+        // 默认必须是空白表单——不预选任何档案，也不显示未标注来源的出生资料；
+        // 用户自己存过的本机档案仍列在下方，需要时再点选。
         setAnonymous(true);
-        const list = demoStore.getBirthProfiles();
-        setProfiles(list);
-        if (list.length) setSelectedId(list[0].id);
-        else setMode('new');
+        setProfiles(demoStore.getBirthProfiles());
+        setSelectedId('');
+        setMode('new');
         setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai');
         return;
       }
@@ -299,7 +301,7 @@ export default function NewChartPage() {
         };
       }) as DemoBirthProfile[];
       setProfiles(list);
-      if (list.length) setSelectedId(list[0].id);
+      if (list.length) { setSelectedId(list[0].id); setMode('select'); }
       else setMode('new');
       setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai');
 

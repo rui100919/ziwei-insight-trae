@@ -14,6 +14,13 @@ import { demoStore, isDemoMode } from '@/lib/demo';
 /** 三步段的中文序号（艺术类标签，跨语言保留中文）。 */
 const STEP_NUMS = ['壹', '贰', '叁'] as const;
 
+/**
+ * 英文首屏标题：结果导向。
+ * 原来 H1 只写品牌名，英文访客第一眼看不到「这是什么、对我有什么用」；
+ * 品牌移到上方小字，H1 直接说清能读到什么。
+ */
+const HERO_TITLE_EN = 'See what your birth hour says about work, money and relationships.';
+
 /** 十二宫段落底部的内链：把首页权重导给内容页。 */
 const GUIDES_LINK: Record<Lang, string> = {
   zh: '十二宫与主星，逐条读法',
@@ -75,27 +82,35 @@ export function Home() {
           <div className="hero-copy">
             <p className="eyebrow" data-reveal>
               <span className="dot" />
-              {t(lang, 'heroEyebrow')}
+              {lang === 'en' ? 'Zi Wei Insight · Zi Wei Dou Shu' : t(lang, 'heroEyebrow')}
             </p>
             <h1 className="hero-title" data-reveal style={revealDelay('.1s')}>
-              {t(lang, 'brand')}
+              {lang === 'en' ? HERO_TITLE_EN : t(lang, 'brand')}
             </h1>
             <p className="hero-sub" data-reveal style={revealDelay('.22s')}>
               {t(lang, 'heroSub')}
             </p>
+            {/* 英文把「免费 / 不用注册」提到按钮之前，先给条件再给动作。 */}
+            {lang === 'en' && (
+              <p className="mt-4 text-[13px] tracking-[0.05em] text-[rgba(244,238,225,0.72)]" data-reveal style={revealDelay('.3s')}>
+                {t(lang, 'heroReassure')}
+              </p>
+            )}
             <div className="hero-actions" data-reveal style={revealDelay('.34s')}>
-              <Link href={signedIn ? '/account?v=3' : '/chart/new'} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: signedIn ? 'hero_account' : 'hero_free_chart' })}>
+              <Link href={signedIn ? '/account?v=3' : `/chart/new?lang=${lang}`} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: signedIn ? 'hero_account' : 'hero_free_chart' })}>
                 {signedIn ? t(lang, 'account') : t(lang, 'ctaFreeChart')}
                 <span className="arw" aria-hidden="true">→</span>
               </Link>
-              <Link href="/full-preview?v=3" className="btn-ghost" onClick={() => trackEvent(E.CTA_CLICK, { button: 'hero_full_sample' })}>
+              <Link href={`/full-preview?v=3&lang=${lang}`} className="btn-ghost" onClick={() => trackEvent(E.CTA_CLICK, { button: 'hero_full_sample' })}>
                 {t(lang, 'heroCtaFullSample')}
               </Link>
             </div>
-            <p className="mt-5 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.42)]" data-reveal style={revealDelay('.52s')}>
-              {t(lang, 'heroReassure')}
-            </p>
-            <p className="mt-2 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.34)]" data-reveal style={revealDelay('.56s')}>
+            {lang !== 'en' && (
+              <p className="mt-5 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.7)]" data-reveal style={revealDelay('.52s')}>
+                {t(lang, 'heroReassure')}
+              </p>
+            )}
+            <p className="mt-2 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.6)]" data-reveal style={revealDelay('.56s')}>
               {t(lang, 'engineTrust')}
             </p>
             <p className="hero-note" data-reveal style={revealDelay('.46s')}>
@@ -230,7 +245,7 @@ export function Home() {
               <SampleExcerpts lang={lang} />
 
               <Link
-                href="/full-preview?v=3"
+                href={`/full-preview?v=3&lang=${lang}`}
                 className="excerpt-more"
                 onClick={() => trackEvent(E.CTA_CLICK, { button: 'sample_full' })}
               >
@@ -281,11 +296,11 @@ export function Home() {
             <h2>{t(lang, 'finalTitle')}</h2>
             <p>{t(lang, 'finalBody')}</p>
             <div className="final-actions">
-              <Link href={signedIn ? '/account?v=3' : '/chart/new'} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: signedIn ? 'final_account' : 'final_free_chart' })}>
+              <Link href={signedIn ? '/account?v=3' : `/chart/new?lang=${lang}`} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: signedIn ? 'final_account' : 'final_free_chart' })}>
                 {signedIn ? t(lang, 'account') : t(lang, 'ctaFreeChart')}
                 <span className="arw" aria-hidden="true">→</span>
               </Link>
-              <Link href="/full-preview?v=3" className="btn-ghost" onClick={() => trackEvent(E.CTA_CLICK, { button: 'final_sample' })}>
+              <Link href={`/full-preview?v=3&lang=${lang}`} className="btn-ghost" onClick={() => trackEvent(E.CTA_CLICK, { button: 'final_sample' })}>
                 {t(lang, 'finalCtaSample')}
               </Link>
             </div>

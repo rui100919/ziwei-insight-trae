@@ -27,7 +27,8 @@
   --cinnabar: #9e3b2b;
   --cream: #f4eee1;
   --muted: rgba(244, 238, 225, 0.58);
-  --muted-2: rgba(244, 238, 225, 0.34);
+  /* 夜间背景上的小字：0.34 在手机上几乎看不清，提到 0.52 仍在「次要」一档。 */
+  --muted-2: rgba(244, 238, 225, 0.52);
   --line: rgba(244, 238, 225, 0.13);
   --ink-line: rgba(var(--ink-rgb), 0.15);
   --ink-muted: rgba(var(--ink-rgb), 0.62);
