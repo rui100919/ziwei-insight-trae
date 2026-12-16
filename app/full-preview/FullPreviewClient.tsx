@@ -178,33 +178,13 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
           <h1 data-reveal>{t(lang, 'previewTitle')}</h1>
           <p className="intro" data-reveal>{t(lang, 'previewIntro')}</p>
 
-          <div className="cover-meta" data-reveal>
-            {meta ? (
-              <>
-                <span>{L('sampleChart')}</span>
-                <i aria-hidden="true" />
-                <span>{meta.birthInfo.year}-{String(meta.birthInfo.month).padStart(2, '0')}-{String(meta.birthInfo.day).padStart(2, '0')}</span>
-                <i aria-hidden="true" />
-                <span>{meta.birthInfo.city}</span>
-                <i aria-hidden="true" />
-                <span>{L('age')} {meta.currentAge}</span>
-                <i aria-hidden="true" />
-                <span>{meta.palaceCount} {L('palaces')}</span>
-                <i aria-hidden="true" />
-                <span>{meta.daXianCount} {L('phases')}</span>
-              </>
-            ) : busy ? (
-              <span>{t(lang, 'fullSampleGenerating')}</span>
-            ) : null}
-          </div>
-
           <div className="cover-actions" data-reveal>
             <a href="#unlock" className="btn">{t(lang, 'previewUnlock')}<span className="arw" aria-hidden="true">→</span></a>
             <a href="/chart/new?v=3" className="btn-ghost">{t(lang, 'start')}</a>
             <WhatsAppShare className="btn-ghost" />
           </div>
 
-          <p className="cover-note" data-reveal>{t(lang, 'fullSampleHint')}</p>
+          <p className="cover-note" data-reveal>{busy ? t(lang, 'fullSampleGenerating') : t(lang, 'fullSampleHint')}</p>
         </div>
       </section>
 
