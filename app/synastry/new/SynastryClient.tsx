@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { CityPicker } from '@/components/CityPicker';
 import { Starfield } from '@/components/oriental/Starfield';
 import { useLang } from '@/components/LangProvider';
-import type { City } from '@/lib/cities';
+import { cityName, type City } from '@/lib/cities';
 import type { Lang } from '@/lib/i18n';
 import { SYNASTRY_UI, type FormStrings } from '@/lib/synastry/ui-strings';
 import { trackEvent, E } from '@/lib/analytics';
@@ -144,7 +144,7 @@ function PersonCard({
     picked.current = true;
     onChange({
       ...person,
-      birthPlace: city.n,
+      birthPlace: cityName(city, lang),
       timezone: city.tz,
       longitude: String(city.lon),
     });
