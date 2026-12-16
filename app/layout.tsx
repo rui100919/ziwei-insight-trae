@@ -1,6 +1,9 @@
 import Script from 'next/script';
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import './globals.css';
+import { LANG_META, isLang, type Lang } from '@/lib/i18n';
+import { SITE_URL, seoRobots } from '@/lib/seo';
 // 手机端样式单独一份，必须在 globals.css 之后引入（同为媒体查询，后者覆盖前者）
 import './styles/mobile.css';
 import { LangProvider } from '@/components/LangProvider';
@@ -10,7 +13,7 @@ import { DemoBanner, SiteFooter } from '@/components/SiteChrome';
 import { ScrollProgress } from '@/components/oriental/ScrollProgress';
 import { RevealController } from '@/components/oriental/RevealController';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+const siteUrl = SITE_URL;
 
 /**
  * 全站禁用静态预渲染缓存。
@@ -44,7 +47,7 @@ export const metadata: Metadata = {
     title: 'Zi Wei Insight · 紫微光年',
     description: '精准紫微斗数排盘，克制的白话解读。',
   },
-  robots: { index: true, follow: true },
+  robots: seoRobots(),
   // 在 Railway 配好 NEXT_PUBLIC_GOOGLE_VERIFICATION 后自动输出 GSC 验证 meta，
   // 无需改代码即可在 Search Console 完成域名验证。
   verification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION
@@ -56,10 +59,15 @@ export const viewport: Viewport = {
   themeColor: '#07080A',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+  // 首屏语言：中间件已从 ?lang= 或 /en、/es、/ko 路径解析出显式语言。
+  // 没有显式信号时保持 zh，客户端仍按 localStorage / 浏览器语言接管（不改变原有行为）。
+  const explicit = (await headers()).get('x-lang');
+  const initialLang: Lang | undefined = isLang(explicit) ? explicit : undefined;
+  const htmlLang = LANG_META[initialLang ?? 'zh'].htmlLang;
   return (
-    <html lang="zh" data-scroll-behavior="smooth">
+    <html lang={htmlLang} data-scroll-behavior="smooth">
       <body className="min-h-dvh bg-paper text-ink antialiased">
         {/* Plausible 埋点：仅当 NEXT_PUBLIC_PLAUSIBLE_DOMAIN 已配置时注入。
             隐私友好，无需 GDPR 弹窗；出站链接追踪自动内置。 */}
@@ -98,7 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }),
           }}
         />
-        <LangProvider>
+        <LangProvider initial={initialLang}>
           <div className="grain" aria-hidden="true" />
           <div className="vignette" aria-hidden="true" />
           <ScrollProgress />
