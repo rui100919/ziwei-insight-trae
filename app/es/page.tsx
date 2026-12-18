@@ -94,13 +94,13 @@ export default function SpanishHome() {
 
           {/* 桌面端保持「标题 → 导语 → CTA」；小屏由 .guide-hero 的 flex order 把这段提到导语之前。 */}
           <div className="guide-screen-cta">
-            <Link href="/chart/new" className="btn">
+            <Link href="/chart/new?lang=es" className="btn">
               Ver mi carta gratis
               <span className="arw" aria-hidden="true">
                 →
               </span>
             </Link>
-            <Link className="btn-ghost" href="/full-preview">
+            <Link className="btn-ghost" href="/full-preview?lang=es">
               Ver una lectura de ejemplo
             </Link>
             <WhatsAppShare path="/es" className="btn-ghost" />

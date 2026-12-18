@@ -35,7 +35,7 @@ export function DesktopNav({ lang, accountLink, authHref, onSignOut }: Props) {
         <Link href="/" className="nav-link">
           {t(lang, 'navHome')}
         </Link>
-        <Link href="/full-preview?v=3" className="nav-link">
+        <Link href={`/full-preview?v=3&lang=${lang}`} className="nav-link">
           {t(lang, 'navSample')}
         </Link>
         {accountLink ? (
@@ -53,8 +53,9 @@ export function DesktopNav({ lang, accountLink, authHref, onSignOut }: Props) {
           </button>
         )}
         <LanguageSwitcher className="nav-lang" />
-        <Link href={accountLink ? '/chart/new' : authHref} className="nav-cta">
-          {accountLink ? t(lang, 'navChart') : t(lang, 'signUp')}
+        {/* 未登录也能直接排盘并读基础解读，所以这里的 CTA 不再把人送去注册页。 */}
+        <Link href={accountLink ? '/chart/new' : `/chart/new?lang=${lang}`} className="nav-cta">
+          {accountLink ? t(lang, 'navChart') : t(lang, 'ctaFreeChart')}
           <span className="nav-arrow">→</span>
         </Link>
       </div>

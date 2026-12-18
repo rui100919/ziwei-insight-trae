@@ -72,36 +72,6 @@ export type DemoReport = {
   teaser?: boolean;
 };
 
-/** 演示账号预置的两份出生档案，对应参考产品的 My Chart / Mum。 */
-function seedBirthProfiles(): DemoBirthProfile[] {
-  return [
-    {
-      id: 'demo-profile-chart',
-      label: 'My Chart',
-      birthDate: '1990-05-17',
-      birthTime: '14:30',
-      timeKnown: true,
-      birthPlace: 'Kuala Lumpur',
-      timezone: 'Asia/Kuala_Lumpur',
-      longitude: '101.69',
-      gender: 'female',
-      createdAt: '2026-11-17T00:00:00.000Z',
-    },
-    {
-      id: 'demo-profile-mum',
-      label: 'Mum',
-      birthDate: '1962-08-03',
-      birthTime: '12:00',
-      timeKnown: false,
-      birthPlace: 'London',
-      timezone: 'Europe/London',
-      longitude: '-0.13',
-      gender: 'female',
-      createdAt: '2026-11-17T00:00:01.000Z',
-    },
-  ];
-}
-
 function read<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback;
   try {
@@ -145,16 +115,17 @@ export const demoStore = {
   consumeEntitlement: () => write(K_ENTITLEMENT, { status: 'consumed' }),
   resetEntitlement: () => write(K_ENTITLEMENT, { status: 'available' }),
 
-  // 出生档案：首次访问时写入两份预置资料，之后完全由用户增删改。
+  // 出生档案：只返回用户自己保存过的资料。
+  // 以前首次访问会写入两份虚构档案（My Chart / Mum），未登录访客进排盘页会看到
+  // 一份没标注来源的预填出生信息，容易被当成自己的资料直接提交，已移除预置。
   getBirthProfiles: (): DemoBirthProfile[] => {
-    if (typeof window === 'undefined') return seedBirthProfiles();
+    if (typeof window === 'undefined') return [];
     const raw = window.localStorage.getItem(K_PROFILES);
-    if (raw === null) {
-      const seeded = seedBirthProfiles();
-      write(K_PROFILES, seeded);
-      return seeded;
-    }
-    try { return JSON.parse(raw) as DemoBirthProfile[]; } catch { return seedBirthProfiles(); }
+    if (raw === null) return [];
+    try {
+      const parsed = JSON.parse(raw) as DemoBirthProfile[];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch { return []; }
   },
   addBirthProfile: (profile: DemoBirthProfile) => {
     write(K_PROFILES, [...demoStore.getBirthProfiles(), profile]);

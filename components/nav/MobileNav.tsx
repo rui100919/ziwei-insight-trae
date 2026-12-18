@@ -42,8 +42,9 @@ export function MobileNav({ lang, accountLink, authHref }: Props) {
           </svg>
         </Link>
         <LanguageSwitcher className="nav-lang" compact />
-        <Link href={accountLink ? '/chart/new' : authHref} className="nav-cta">
-          {accountLink ? t(lang, 'navChart') : t(lang, 'signUp')}
+        {/* 与桌面端一致：未登录也能直接排盘，CTA 不再指向注册页。 */}
+        <Link href={accountLink ? '/chart/new' : `/chart/new?lang=${lang}`} className="nav-cta">
+          {accountLink ? t(lang, 'navChart') : t(lang, 'ctaFreeChart')}
           <span className="nav-arrow">→</span>
         </Link>
       </div>

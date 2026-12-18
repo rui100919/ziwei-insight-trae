@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { CityPicker } from '@/components/CityPicker';
 import { useLang } from '@/components/LangProvider';
-import type { City } from '@/lib/cities';
+import { cityName, type City } from '@/lib/cities';
 import { SYNASTRY_UI } from '@/lib/synastry/ui-strings';
 import { ME_UI } from '@/lib/synastry/ui-me';
 
@@ -181,7 +181,7 @@ export function MeClient() {
                 value={p.birthPlace}
                 onChange={(value) => setP({ ...p, birthPlace: value, longitude: '' })}
                 onSelect={(city: City) =>
-                  setP({ ...p, birthPlace: city.n, timezone: city.tz, longitude: String(city.lon) })
+                  setP({ ...p, birthPlace: cityName(city, lang), timezone: city.tz, longitude: String(city.lon) })
                 }
                 sheet
               />

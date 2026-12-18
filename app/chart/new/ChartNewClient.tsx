@@ -58,7 +58,7 @@ const S: Record<Lang, {
     timeUnknownNote: '时辰未定：这份资料暂不出解读，补上出生时间后即可排盘。',
     profileNameLabel: '资料名称（选填）', profileNamePlaceholder: '例如：我的命盘 / 孩子',
     saveProfileHint: '保存这份资料，方便下次直接选用',
-    freeNote: '每个账号有一次免费解读，生成通常需要一分钟。',
+    freeNote: '不用注册即可生成基础解读，通常需要一分钟；登录后可保存并解锁完整版。',
     tzCityMismatch: '所选时区与出生城市不一致，真太阳时可能偏差数小时，建议重新选择城市。',
   },
   en: {
@@ -68,7 +68,7 @@ const S: Record<Lang, {
     timeUnknownNote: 'Hour not set: no reading for this profile until the birth time is added.',
     profileNameLabel: 'Profile name (optional)', profileNamePlaceholder: 'e.g. My Chart / My child',
     saveProfileHint: 'Save these details for next time',
-    freeNote: 'One complimentary basic reading per account. Generation usually takes about a minute.',
+    freeNote: 'No account needed to generate the basic reading, which usually takes a minute. Sign in to save it or unlock the full report.',
     tzCityMismatch: 'The timezone differs from the birth city you picked — the true solar time could be off by hours. Please pick the city again.',
   },
   es: {
@@ -78,7 +78,7 @@ const S: Record<Lang, {
     timeUnknownNote: 'Hora sin definir: este perfil no tendrá lectura hasta añadir la hora de nacimiento.',
     profileNameLabel: 'Nombre del perfil (opcional)', profileNamePlaceholder: 'p. ej. Mi carta / Mi hijo',
     saveProfileHint: 'Guarda estos datos para usarlos directamente la próxima vez',
-    freeNote: 'Cada cuenta tiene una lectura gratuita; la generación suele tardar un minuto.',
+    freeNote: 'La lectura básica no necesita cuenta y suele tardar un minuto. Regístrate para guardarla o desbloquear el informe completo.',
     tzCityMismatch: 'La zona horaria no coincide con la ciudad elegida: el tiempo solar verdadero podría desviarse varias horas. Vuelve a elegir la ciudad.',
   },
   fr: {
@@ -88,7 +88,7 @@ const S: Record<Lang, {
     timeUnknownNote: 'Heure non définie : pas de lecture pour ce profil tant que l’heure de naissance n’est pas ajoutée.',
     profileNameLabel: 'Nom du profil (facultatif)', profileNamePlaceholder: 'ex. Mon thème / Mon enfant',
     saveProfileHint: 'Enregistrez ces données pour les réutiliser la prochaine fois',
-    freeNote: 'Chaque compte a droit à une lecture gratuite ; la génération prend généralement une minute.',
+    freeNote: 'La lecture de base ne demande aucun compte et prend environ une minute. Inscrivez-vous pour l’enregistrer ou débloquer le rapport complet.',
     tzCityMismatch: 'Le fuseau horaire ne correspond pas à la ville choisie : l’heure solaire vraie peut dériver de plusieurs heures. Choisissez à nouveau la ville.',
   },
   de: {
@@ -98,7 +98,7 @@ const S: Record<Lang, {
     timeUnknownNote: 'Stunde fehlt: Für dieses Profil gibt es keine Deutung, bis die Geburtszeit ergänzt ist.',
     profileNameLabel: 'Profilname (optional)', profileNamePlaceholder: 'z. B. Mein Horoskop / Mein Kind',
     saveProfileHint: 'Diese Daten speichern, um sie beim nächsten Mal direkt auszuwählen',
-    freeNote: 'Jedes Konto erhält eine kostenlose Deutung; die Erstellung dauert in der Regel etwa eine Minute.',
+    freeNote: 'Die Basisdeutung braucht kein Konto und dauert etwa eine Minute. Melde dich an, um sie zu speichern oder den Vollbericht freizuschalten.',
     tzCityMismatch: 'Die Zeitzone passt nicht zur gewählten Geburtsstadt – die wahre Sonnenzeit kann um Stunden abweichen. Bitte wähle die Stadt erneut.',
   },
   ja: {
@@ -108,7 +108,7 @@ const S: Record<Lang, {
     timeUnknownNote: '時刻が未定のため、出生時刻を補うまでこのプロフィールの解読は行いません。',
     profileNameLabel: 'プロフィール名（任意）', profileNamePlaceholder: '例：マイ命盤 / 子ども',
     saveProfileHint: '次回そのまま使えるよう、この情報を保存する',
-    freeNote: 'アカウントごとに無料解読を1回利用できます。生成には通常1分ほどかかります。',
+    freeNote: '基礎解読は登録なしで生成でき、通常1分ほどかかります。保存や完全版の解除には登録が必要です。',
     tzCityMismatch: '選択したタイムゾーンが出生都市と一致していません。真太陽時が数時間ずれる可能性があるため、都市を選び直してください。',
   },
   ko: {
@@ -118,7 +118,7 @@ const S: Record<Lang, {
     timeUnknownNote: '시간 미정: 출생 시간을 추가하기 전까지는 이 정보로 해석을 생성하지 않습니다.',
     profileNameLabel: '정보 이름 (선택)', profileNamePlaceholder: '예: 내 명반 / 자녀',
     saveProfileHint: '다음에 바로 쓸 수 있도록 이 정보 저장',
-    freeNote: '계정당 무료 해석 1회가 제공됩니다. 생성은 보통 1분가량 걸립니다.',
+    freeNote: '기본 해석은 가입 없이 생성할 수 있고 보통 1분가량 걸립니다. 저장하거나 전체 해석을 잠금 해제하려면 가입이 필요합니다.',
     tzCityMismatch: '선택한 시간대가 출생 도시와 일치하지 않아 진태양시가 몇 시간 어긋날 수 있습니다. 도시를 다시 선택해 주세요.',
   },
 };
@@ -194,7 +194,8 @@ export default function NewChartPage() {
 
   const [profiles, setProfiles] = useState<DemoBirthProfile[]>([]);
   const [selectedId, setSelectedId] = useState<string>('');
-  const [mode, setMode] = useState<'select' | 'new'>('select');
+  // 默认空白表单：只有确认存在「用户自己的」档案时才切到档案模式。
+  const [mode, setMode] = useState<'select' | 'new'>('new');
 
   // 新建档案的表单字段
   const [label, setLabel] = useState('');
@@ -262,7 +263,7 @@ export default function NewChartPage() {
       if (!demoStore.getUser()) demoStore.setUser({ id: 'demo-user', email: 'demo@example.com' });
       const list = demoStore.getBirthProfiles();
       setProfiles(list);
-      if (list.length) setSelectedId(list[0].id);
+      if (list.length) { setSelectedId(list[0].id); setMode('select'); }
       else setMode('new');
       setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai');
       return;
@@ -270,12 +271,13 @@ export default function NewChartPage() {
     const supabase = createClient();
     supabase.auth.getUser().then(async ({ data }) => {
       if (!data.user) {
-        // 未登录：不拦登录，直接用本地保存的出生资料排盘，先生成基础解读。
+        // 未登录：不拦登录，直接排盘拿基础解读。
+        // 默认必须是空白表单——不预选任何档案，也不显示未标注来源的出生资料；
+        // 用户自己存过的本机档案仍列在下方，需要时再点选。
         setAnonymous(true);
-        const list = demoStore.getBirthProfiles();
-        setProfiles(list);
-        if (list.length) setSelectedId(list[0].id);
-        else setMode('new');
+        setProfiles(demoStore.getBirthProfiles());
+        setSelectedId('');
+        setMode('new');
         setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai');
         return;
       }
@@ -299,7 +301,7 @@ export default function NewChartPage() {
         };
       }) as DemoBirthProfile[];
       setProfiles(list);
-      if (list.length) setSelectedId(list[0].id);
+      if (list.length) { setSelectedId(list[0].id); setMode('select'); }
       else setMode('new');
       setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai');
 

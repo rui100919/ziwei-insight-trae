@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { loadCities, loadFullCities, searchCities, formatCity, type City } from '@/lib/cities';
+import { loadCities, loadFullCities, searchCities, formatCity, cityName, type City } from '@/lib/cities';
 import type { Lang } from '@/lib/i18n';
 
 const UI: Record<Lang, { placeholder: string; loading: string; expanding: string }> = {
@@ -75,8 +75,10 @@ export function CityPicker({ lang, value, onChange, onSelect, placeholder, sheet
 
   const choose = (city: City) => {
     justSelected.current = true;
+    // 先回填当前语言的展示名（英文界面不该出现「上海」），再交给 onSelect 写入坐标；
+    // onSelect 后执行，保证最终值以调用方为准，也不会被 onChange 的「改字即清空坐标」覆盖掉。
+    onChange(cityName(city, lang));
     onSelect(city);
-    onChange(city.n);
     setOpen(false);
     setResults([]);
   };

@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'"><title>免费解盘｜紫微光年</title>
+<link rel="stylesheet" href="./reader.css">
+
+<main class="layout">
+<section class="card"><h2>选择命盘截图</h2><p class="muted">如果截的是整张盘，先圈出命宫，保留宫名和星名。支持 PNG、JPG、WebP，最大 10 MB。</p>
+<div class="field"><label for="image">命盘图片</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="field"><label for="ocr-language">截图文字</label><select id="ocr-language"><option value="eng">English</option><option value="chi_sim" selected>简体中文</option><option value="chi_tra">繁體中文</option></select></div>
+<div class="actions"><button id="sample" type="button">试用虚构命盘</button><button id="crop" type="button" disabled>圈选命宫</button><button id="restore" type="button" hidden>恢复原图</button><button id="scan" type="button" disabled>识别截图</button><button id="clear" type="button">清除</button></div>
+<canvas id="preview" role="img" aria-label="所选命盘截图预览" hidden></canvas>
+<p class="muted" id="status" role="status" tabindex="-1">尚未选择图片。图片留在此页面，首次识别时会加载对应语言的识别文件。</p>
+</section>
+<section class="card"><h2>核对主星，再看释义</h2><p class="muted">请对照截图核对星名。如果看不清或称呼不同，可以手动选。只选命宫里的主星。</p>
+<div class="field"><label for="star">确认命宫主星</label><select id="star"><option value="">请选择主星</option></select></div>
+<button id="explain" class="primary" type="button" disabled>查看白话释义</button>
+<div id="answer" class="answer" aria-live="polite" hidden><p><strong id="subject"></strong></p><p id="reading"></p><p id="question"></p><p class="muted">这只是单颗星落在命宫的参考读法，不是完整解盘。其他星曜和宫位会改变解读。</p></div>
+</section>
+</main>
+<script src="./reader.js" defer></script></html>

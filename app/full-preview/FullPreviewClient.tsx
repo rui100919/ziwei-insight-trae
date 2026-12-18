@@ -180,7 +180,7 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
 
           <div className="cover-actions" data-reveal>
             <a href="#unlock" className="btn">{t(lang, 'previewUnlock')}<span className="arw" aria-hidden="true">→</span></a>
-            <a href="/chart/new?v=3" className="btn-ghost">{t(lang, 'start')}</a>
+            <a href={`/chart/new?v=3&lang=${lang}`} className="btn-ghost">{t(lang, 'start')}</a>
             <WhatsAppShare className="btn-ghost" />
           </div>
 

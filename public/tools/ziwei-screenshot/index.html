@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'"><title>Read a Zi Wei screenshot | Zi Wei Insight prototype</title>
+<link rel="stylesheet" href="./reader.css">
+
+<main class="layout">
+<section class="card"><h2>1. Choose an image</h2><p class="muted">Choose a screenshot, then select just the Life Palace (Core Self) box if the image shows the whole chart. Keep its title and star names visible. Use PNG, JPG or WebP (up to 10 MB).</p>
+<div class="field"><label for="image">Chart crop</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<div class="field"><label for="ocr-language">Screenshot text</label><select id="ocr-language"><option value="eng">English</option><option value="chi_sim">简体中文</option><option value="chi_tra">繁體中文</option></select></div>
+<div class="actions"><button id="sample" type="button">Load the fictional sample</button><button id="crop" type="button" disabled>Select the Life box</button><button id="restore" type="button" hidden>Show original</button><button id="scan" type="button" disabled>Read the image</button><button id="clear" type="button">Clear</button></div>
+<canvas id="preview" role="img" aria-label="Preview of the selected chart box" hidden></canvas>
+<p class="muted" id="status" role="status" tabindex="-1">Nothing selected. The image stays in this tab; text-recognition files download on first use.</p>
+</section>
+<section class="card"><h2>2. Check before reading</h2><p class="muted">Compare the suggestion against the image. If the image is unclear or uses different star names, choose the star yourself. Do not select a star from another box.</p>
+<div class="field"><label for="star">Confirmed major star in Life</label><select id="star"><option value="">Choose a star</option></select></div>
+<button id="explain" class="primary" type="button" disabled>Explain this placement</button>
+<div id="answer" class="answer" aria-live="polite" hidden><p><strong id="subject"></strong></p><p id="reading"></p><p id="question"></p><p class="muted">A reflection prompt based on one placement, not a complete reading. Other stars and palaces change the context.</p></div>
+</section>
+</main>
+<script src="./reader.js" defer></script></html>

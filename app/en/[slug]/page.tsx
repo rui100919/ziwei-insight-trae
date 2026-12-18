@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { FirstChartExample } from '@/components/FirstChartExample';
 import { EN_ARTICLES, articleJsonLd, articleMetadata, articlePath, getEnArticle } from '@/lib/en';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
@@ -22,6 +23,7 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
   if (!article) notFound();
 
   const path = articlePath(article);
+  const isFirstChart = slug === 'how-to-read-a-zi-wei-chart';
   const related = article.related
     .map((slug) => getEnArticle(slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
@@ -52,6 +54,15 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
               {text}
             </p>
           ))}
+
+          {isFirstChart && (
+            <>
+              <FirstChartExample />
+              <div className="guide-screen-cta">
+                <Link className="btn-ghost" href="/en/read-chart-screenshot">Use your own chart screenshot</Link>
+              </div>
+            </>
+          )}
 
           {article.sections.map((section) => (
             <section className="guide-section" key={section.heading}>
@@ -84,11 +95,10 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
               <p className="eyebrow">Next</p>
               <h2>Read it against your own chart</h2>
               <p>
-                Enter your birth date, time and place. The chart is calculated by an open-source engine and shown
-                without an account.
+                Enter your birth date, time and place for a free chart and basic preview. No account is needed to start.
               </p>
             </div>
-            <Link href="/chart/new" className="btn">
+            <Link href="/chart/new?lang=en" className="btn">
               Get your free chart
               <span className="arw" aria-hidden="true">
                 →

@@ -68,34 +68,28 @@ export default function EnglishHome() {
           </nav>
 
           <p className="eyebrow">Zi Wei Dou Shu · Purple Star Astrology</p>
-          <h1>See what your birth hour reveals about your work, money, and relationships.</h1>
+          <h1>Your Zi Wei Dou Shu chart, explained in plain English.</h1>
           <div className="guide-meta">
             <span>Under a minute · free · no sign-up</span>
             <span>Tendencies only, no predictions</span>
           </div>
 
           <p className="guide-lead">
-            Get your chart in under a minute, without an account, and read what it says about how you work, decide and
-            recover. Zi Wei Dou Shu is a Chinese system of reading character and timing from the moment and place you
-            were born: it draws a chart of twelve palaces and places stars inside them, and the reading explains what
-            those placements suggest.
-          </p>
-          <p className="guide-lead">
-            This site does one thing: it calculates that chart accurately, then explains it in plain language. The
-            calculation is done by an open-source engine, so you can check it. The reading only refers to stars and
-            palaces that are actually in your chart — no filler, no fortune-telling.
+            Enter your birth date, time and place to get a free chart and a short reading. No account needed to start.
           </p>
 
-          {/* 桌面端保持「标题 → 导语 → CTA」；小屏由 .guide-hero 的 flex order 把这段提到导语之前。 */}
-          <div className="guide-screen-cta">
-            <Link href="/chart/new" className="btn">
-              Get your free chart
-              <span className="arw" aria-hidden="true">
-                →
-              </span>
-            </Link>
-            <Link className="btn-ghost" href="/full-preview">
-              See a sample reading
+          <div className="guide-screen-cta !block" aria-label="Start with Zi Wei Insight">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <Link href="/chart/new?lang=en" className="btn !px-3 sm:!px-5">
+                Free chart
+              </Link>
+              <Link href="/en/read-chart-screenshot" className="btn-ghost !px-3 sm:!px-5" aria-describedby="screenshot-note">
+                Free chart reading
+              </Link>
+            </div>
+            <p id="screenshot-note" className="mt-2 text-sm text-[#b9c4d6]">Already have a chart? Use a screenshot to read one palace.</p>
+            <Link href="/full-preview?lang=en" className="mt-2 inline-block text-sm text-gold underline underline-offset-4">
+              Preview a full report
             </Link>
           </div>
 

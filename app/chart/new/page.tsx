@@ -1,25 +1,10 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
-import { normalizeLang, type Lang } from '@/lib/i18n';
+import type { Lang } from '@/lib/i18n';
+import { langAlternates, langUrl, resolveLang, seoRobots } from '@/lib/seo';
 import Client from './ChartNewClient';
 
 /** 壳页：强制按请求渲染，避免静态预渲染被缓存长期命中后仍展示旧版表单。 */
 export const dynamic = 'force-dynamic';
-
-/**
- * 语言按请求头猜测（用户选择保存在 localStorage，服务端读不到），
- * 只用于生成静态 <title>/<description>；正文多语言由客户端 useLang() 渲染。
- */
-async function detectLang(): Promise<Lang> {
-  try {
-    const h = await headers();
-    const accept = h.get('accept-language');
-    if (accept) return normalizeLang(accept.split(',')[0]);
-  } catch {
-    // headers() 在部分渲染上下文不可用，回退默认语言。
-  }
-  return 'en';
-}
 
 /** 排盘页是自然搜索的主要落地页，标题直接对准「free chart / 免费排盘」这类词。 */
 const META: Record<Lang, { title: string; description: string }> = {
@@ -59,17 +44,26 @@ const META: Record<Lang, { title: string; description: string }> = {
   },
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const lang = await detectLang();
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string | string[] }>;
+}): Promise<Metadata> {
+  // 语言：?lang= 优先（站内链接、外链分享都带它），其次 Accept-Language。
+  // 这样 /chart/new?lang=en 的首个 HTML 就是英文标题与英文 canonical，而不是中文版加一堆 hreflang。
+  const sp = await searchParams;
+  // 不用 Accept-Language 兜底：服务端不猜语言，保证 <html lang>、标题与正文口径一致。
+  const lang = resolveLang(sp.lang, null);
   const meta = META[lang];
+  const url = langUrl('/chart/new', lang);
   return {
     title: meta.title,
     description: meta.description,
-    alternates: { canonical: '/chart/new', languages: { ko: '/ko/chart/new', 'x-default': '/chart/new' } },
-    robots: { index: true, follow: true },
+    alternates: { canonical: url, languages: langAlternates('/chart/new') },
+    robots: seoRobots(),
     openGraph: {
       type: 'website',
-      url: '/chart/new',
+      url,
       siteName: 'Zi Wei Insight',
       title: meta.title,
       description: meta.description,
