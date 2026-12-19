@@ -1,5 +1,6 @@
 import DodoPayments from 'dodopayments';
 import { createAdmin } from '@/lib/supabase/admin';
+import { FX_FEE_POLICY, matchesDodoAmount } from './dodo-amount';
 
 /**
  * Dodo Payments 服务端客户端（通过环境变量选择测试或正式模式）。
@@ -81,10 +82,12 @@ export async function createDodoCheckout(params: {
   }
 
   const email = params.email ?? null;
+  const merchantPaysFx = productCode === 'full_report' && process.env.DODO_FX_FEES_INCLUSIVE === 'true';
   const session = await getDodo().checkoutSessions.create({
     product_cart: [{ product_id: productId, quantity: 1 }],
     // 不指定 billing_currency：Dodo 自适应定价会按账单国家展示当地币种（CN→CNY、DE→EUR…），
     // 商户结算仍为 USD，发货金额核验不受影响。
+    ...(merchantPaysFx ? { feature_flags: { allow_discount_code: false } } : {}),
     customer: email
       ? { email, name: params.customerName?.trim() || email.split('@')[0] }
       : undefined,
@@ -93,7 +96,12 @@ export async function createDodoCheckout(params: {
       productCode === 'synastry_report'
         ? `${params.siteUrl}/synastry/new?canceled=1`
         : `${params.siteUrl}/full-preview?canceled=1`,
-    metadata: { order_id: params.orderId, user_id: params.userId, product_code: productCode },
+    metadata: {
+      order_id: params.orderId,
+      user_id: params.userId,
+      product_code: productCode,
+      ...(merchantPaysFx ? { fx_fee_policy: FX_FEE_POLICY } : {}),
+    },
   });
 
   if (!session.checkout_url) throw new Error('DODO_CHECKOUT_URL_MISSING');
@@ -112,6 +120,9 @@ export type DodoPaymentLike = {
   settlement_currency?: string | null;
   settlement_amount?: number | null;
   settlement_tax?: number | null;
+  product_cart?: ReadonlyArray<{ product_id?: string; quantity?: number; addons?: readonly unknown[] | null }> | null;
+  discount_id?: string | null;
+  discounts?: readonly unknown[] | null;
 };
 
 /**
@@ -131,7 +142,7 @@ export async function fulfillDodoPayment(
   const admin = createAdmin();
   const { data: order, error } = await admin
     .from('orders')
-    .select('id, user_id, amount, status, currency, payment_provider')
+    .select('id, user_id, amount, status, currency, payment_provider, product_code')
     .eq('checkout_session_id', sessionId)
     .maybeSingle();
   if (error) throw error;
@@ -165,10 +176,14 @@ export async function fulfillDodoPayment(
   if (!Number.isFinite(expectedCents) || expectedCents <= 0) {
     throw new DodoValidationError('DODO_AMOUNT_INVALID');
   }
-  // 税额含在结算总价内时用净额比对，税额另计时用总额比对；两者都不符则不发货。
-  const netMatches = Math.abs(total - tax - expectedCents) <= 1;
-  const grossMatches = Math.abs(total - expectedCents) <= 1;
-  if (!netMatches && !grossMatches) throw new DodoValidationError('DODO_AMOUNT_MISMATCH');
+  if (!matchesDodoAmount(payment, {
+    id: order.id,
+    userId: order.user_id,
+    currency: order.currency.toUpperCase(),
+    productCode: order.product_code,
+    productId: process.env.DODO_PAYMENTS_PRODUCT_ID,
+    expectedCents,
+  }, total, tax)) throw new DodoValidationError('DODO_AMOUNT_MISMATCH');
 
   if (order.status === 'paid') return { orderId: order.id, alreadyPaid: true };
 

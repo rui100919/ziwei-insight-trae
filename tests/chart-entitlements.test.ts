@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
+import { FX_FEE_POLICY, matchesDodoAmount } from '../lib/dodo-amount';
 
 /**
  * 011 单命盘永久解锁的数据库层验收（本地临时 Postgres，不连接生产库）。
@@ -165,11 +166,11 @@ async function asAdmin(db: PGlite) {
   await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
 }
 
-async function fulfill(db: PGlite, orderId: string, paymentId: string) {
+async function fulfill(db: PGlite, orderId: string, paymentId: string, tax = 0) {
   await asRole(db, 'service_role');
   const res = await db.query<{ status: string }>(
     `select public.fulfill_checkout($1::uuid, $2::text, $3::numeric, $4::text, $5::numeric) as status`,
-    [orderId, paymentId, 9.99, 'USD', 0],
+    [orderId, paymentId, 9.99, 'USD', tax],
   );
   return res.rows[0].status;
 }
@@ -457,4 +458,24 @@ test('011 回滚脚本：可执行并恢复到账户级口径', async () => {
   );
   assert.equal(Number(fn.rows[0].n), 1);
   await db.close();
+});
+
+test('商家承担换汇费：韩元测试回调金额通过后仅解锁已购买的命盘', async () => {
+  const { db, buyerA, buyerB } = await boot();
+  try {
+    const orderId = await seedOrder(db, { userId: U_BUYER, chartId: buyerA.chart, reportId: buyerA.report });
+    const order = { id: orderId, userId: U_BUYER, currency: 'USD', productCode: 'full_report', productId: 'pdt_fx_test', expectedCents: 999 };
+    const callback = {
+      currency: 'KRW', total_amount: 14775, tax: 1343, settlement_currency: 'USD',
+      settlement_amount: 1057, settlement_tax: 96, discount_id: null, discounts: null,
+      metadata: { fx_fee_policy: FX_FEE_POLICY, order_id: orderId, user_id: U_BUYER, product_code: 'full_report' },
+      product_cart: [{ product_id: 'pdt_fx_test', quantity: 1, addons: [] }],
+    };
+    assert.equal(matchesDodoAmount(callback, order, 1057, 96), true);
+    assert.equal(await fulfill(db, orderId, 'pay_fx_krw_sandbox_fixture', 0.96), 'paid');
+    assert.equal((await chartView(db, U_BUYER, buyerA.report))?.full, true);
+    assert.equal((await chartView(db, U_BUYER, buyerB.report))?.full, false);
+  } finally {
+    await db.close();
+  }
 });
