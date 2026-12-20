@@ -2,6 +2,7 @@ import DodoPayments from 'dodopayments';
 import { createAdmin } from '@/lib/supabase/admin';
 import { FX_FEE_POLICY, matchesDodoAmount } from './dodo-amount';
 import { dodoCheckoutFlags } from './dodo-checkout-flags';
+import { isLocalFxSandbox, localFxFixtureSku, matchesLocalFxFixture, QA_LOCAL_FX } from './dodo-fixed-fx-sandbox';
 import { shouldRevokeDodoRefund, type DodoRefundLike } from './dodo-refund';
 export type { DodoRefundLike } from './dodo-refund';
 
@@ -76,7 +77,12 @@ export async function createDodoCheckout(params: {
   productCode?: ProductCode;
 }): Promise<DodoCheckoutSession> {
   const productCode: ProductCode = params.productCode ?? 'full_report';
-  const productId =
+  const fixedQa = productCode === 'full_report' &&
+    isLocalFxSandbox(process.env.DODO_PAYMENTS_ENVIRONMENT, params.siteUrl) &&
+    Boolean(params.email && params.email === process.env.DODO_FIXED_FX_QA_EMAIL);
+  const productId = fixedQa
+    ? localFxFixtureSku(process.env.DODO_PAYMENTS_ENVIRONMENT, params.siteUrl)
+    :
     productCode === 'synastry_report'
       ? process.env.DODO_PAYMENTS_SYNASTRY_PRODUCT_ID
       : process.env.DODO_PAYMENTS_PRODUCT_ID;
@@ -92,7 +98,9 @@ export async function createDodoCheckout(params: {
     product_cart: [{ product_id: productId, quantity: 1 }],
     // 不指定 billing_currency：Dodo 自适应定价会按账单国家展示当地币种（CN→CNY、DE→EUR…），
     // 结算币种不一定是 USD；发货前仍须核对结算币种及金额。
-    feature_flags: dodoCheckoutFlags({ automaticCurrencyOnly, merchantPaysFx }),
+    feature_flags: fixedQa
+      ? { allow_currency_selection: false, allow_discount_code: false, allow_editing_addons: false }
+      : dodoCheckoutFlags({ automaticCurrencyOnly, merchantPaysFx }),
     customer: email
       ? { email, name: params.customerName?.trim() || email.split('@')[0] }
       : undefined,
@@ -105,7 +113,7 @@ export async function createDodoCheckout(params: {
       order_id: params.orderId,
       user_id: params.userId,
       product_code: productCode,
-      ...(merchantPaysFx ? { fx_fee_policy: FX_FEE_POLICY } : {}),
+      ...(fixedQa ? { fx_fee_policy: QA_LOCAL_FX } : merchantPaysFx ? { fx_fee_policy: FX_FEE_POLICY } : {}),
     },
   });
 
@@ -166,7 +174,8 @@ export async function fulfillDodoPayment(
 
   // 自适应定价下，客户支付币种（如 CNY）可能不同于本地订单；商户结算字段才与订单计价一致。
   const settlementCurrency = payment.settlement_currency ?? payment.currency;
-  if (settlementCurrency.toUpperCase() !== order.currency.toUpperCase()) {
+  const fixedQa = metadata.fx_fee_policy === QA_LOCAL_FX;
+  if (!fixedQa && settlementCurrency.toUpperCase() !== order.currency.toUpperCase()) {
     throw new DodoValidationError('DODO_CURRENCY_MISMATCH');
   }
 
@@ -181,7 +190,16 @@ export async function fulfillDodoPayment(
   if (!Number.isFinite(expectedCents) || expectedCents <= 0) {
     throw new DodoValidationError('DODO_AMOUNT_INVALID');
   }
-  if (!matchesDodoAmount(payment, {
+  if (fixedQa) {
+    const env = process.env.DODO_PAYMENTS_ENVIRONMENT;
+    const site = process.env.NEXT_PUBLIC_SITE_URL;
+    if (!isLocalFxSandbox(env, site)) throw new DodoValidationError('DODO_SANDBOX_GUARD');
+    const session = await getDodo().checkoutSessions.retrieve(sessionId);
+    if (!matchesLocalFxFixture(payment, {
+      id: order.id, userId: order.user_id, checkoutId: sessionId, product: order.product_code,
+      currency: order.currency.toUpperCase(), cents: expectedCents,
+    }, session, env, site)) throw new DodoValidationError('DODO_SANDBOX_LOCAL_AMOUNT_MISMATCH');
+  } else if (!matchesDodoAmount(payment, {
     id: order.id,
     userId: order.user_id,
     currency: order.currency.toUpperCase(),
