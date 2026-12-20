@@ -1,4 +1,5 @@
 import { REALTIME_QUOTE_POLICY } from '@/lib/dodo-realtime-quote';
+import { normalizeDodoPostalCode } from '@/lib/dodo-billing-postal';
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createAdmin } from '@/lib/supabase/admin';
@@ -46,11 +47,12 @@ export async function POST(request: Request) {
     let billing: DodoBilling | undefined;
     if (usesDodoRealtimeCheckout()) {
       if (!user.email) return NextResponse.json({ error: 'BILLING_EMAIL_REQUIRED' }, { status: 400 });
-      if (typeof body.country !== 'string' || !/^[A-Z]{2}$/.test(body.country) ||
-          typeof body.postalCode !== 'string' || !/^[A-Z0-9][A-Z0-9 -]{0,15}$/i.test(body.postalCode.trim())) {
+      const country = typeof body.country === 'string' ? body.country : '';
+      const zipcode = normalizeDodoPostalCode(country, body.postalCode);
+      if (zipcode === null) {
         return NextResponse.json({ error: 'BILLING_REQUIRED' }, { status: 400 });
       }
-      billing = { country: body.country as DodoBilling['country'], zipcode: body.postalCode.trim() };
+      billing = { country: country as DodoBilling['country'], zipcode };
     }
 
     const admin = createAdmin();

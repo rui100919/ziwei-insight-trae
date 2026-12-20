@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANG_META, type Lang } from '@/lib/i18n';
+import { normalizeDodoPostalCode, requiresDodoPostalCode } from '@/lib/dodo-billing-postal';
 
 export type CheckoutBillingFields = { country: string; postalCode: string };
 
@@ -31,6 +32,7 @@ export function CheckoutBillingDialog({ lang, busy, error, onClose, onContinue }
   const ref = useRef<HTMLDialogElement>(null);
   const [country, setCountry] = useState('');
   const [postalCode, setPostalCode] = useState('');
+  const normalizedPostalCode = normalizeDodoPostalCode(country, postalCode);
   const [title, intro, countryLabel, postalLabel, choose, send, back] = labels[lang];
   const options = useMemo(() => {
     const display = new Intl.DisplayNames(LANG_META[lang].locale, { type: 'region' });
@@ -54,25 +56,25 @@ export function CheckoutBillingDialog({ lang, busy, error, onClose, onContinue }
       <p className="mt-2 text-sm leading-relaxed">{intro}</p>
       <form className="mt-4 grid gap-4" onSubmit={event => {
         event.preventDefault();
-        if (!busy) onContinue({ country, postalCode: postalCode.trim() });
+        if (!busy && normalizedPostalCode !== null) onContinue({ country, postalCode: normalizedPostalCode });
       }}>
         <label className="grid gap-1 text-sm">
           {countryLabel}
-          <select required autoComplete="billing country" value={country} disabled={busy} onChange={event => setCountry(event.target.value)}
+          <select required autoComplete="billing country" value={country} disabled={busy} onChange={event => { setCountry(event.target.value); setPostalCode(''); }}
             className="rounded border border-[#786143] bg-[#1f1c2d] p-2">
             <option value="">{choose}</option>
             {options.map(({ code, name }) => <option key={code} value={code}>{name}</option>)}
           </select>
         </label>
-        <label className="grid gap-1 text-sm">
+        {requiresDodoPostalCode(country) && <label className="grid gap-1 text-sm">
           {postalLabel}
           <input required maxLength={16} autoComplete="billing postal-code" value={postalCode} disabled={busy}
             onChange={event => setPostalCode(event.target.value)} className="rounded border border-[#786143] bg-[#1f1c2d] p-2" />
-        </label>
+        </label>}
         {error && <p role="alert" className="text-sm text-red-200">{error}</p>}
         <div className="flex flex-wrap justify-end gap-3">
           <button type="button" onClick={onClose} disabled={busy} className="px-2 text-sm underline">{back}</button>
-          <button type="submit" className="btn" disabled={busy || !country || !postalCode.trim()} aria-busy={busy}>{send}</button>
+          <button type="submit" className="btn" disabled={busy || normalizedPostalCode === null} aria-busy={busy}>{send}</button>
         </div>
       </form>
     </dialog>
