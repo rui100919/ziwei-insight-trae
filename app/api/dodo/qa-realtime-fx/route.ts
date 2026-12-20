@@ -119,11 +119,12 @@ export async function POST(request: Request) {
       ? total - tax : null;
     const link = session.checkout_url ? new URL(session.checkout_url) : null;
     const testHostedCheckout = !!link && link.protocol === 'https:' && link.hostname === 'test.checkout.dodopayments.com' &&
-      !link.username && !link.password && link.pathname.startsWith('/session/');
+      !link.username && !link.password && !link.port;
     const data = {
       phase: 'before',
       country,
       testHostedCheckout,
+      hostedPathType: testHostedCheckout ? link?.pathname.split('/')[1] : null,
       paymentId: payment?.payment_id ?? null,
       sessionId: session.session_id,
       hasEmbeddedClientSecret: Boolean(session.client_secret),
