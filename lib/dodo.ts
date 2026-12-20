@@ -1,6 +1,9 @@
 import DodoPayments from 'dodopayments';
 import { createAdmin } from '@/lib/supabase/admin';
 import { FX_FEE_POLICY, matchesDodoAmount } from './dodo-amount';
+import { dodoCheckoutFlags } from './dodo-checkout-flags';
+import { shouldRevokeDodoRefund, type DodoRefundLike } from './dodo-refund';
+export type { DodoRefundLike } from './dodo-refund';
 
 /**
  * Dodo Payments 服务端客户端（通过环境变量选择测试或正式模式）。
@@ -83,11 +86,13 @@ export async function createDodoCheckout(params: {
 
   const email = params.email ?? null;
   const merchantPaysFx = productCode === 'full_report' && process.env.DODO_FX_FEES_INCLUSIVE === 'true';
+  const automaticCurrencyOnly = process.env.DODO_AUTO_CURRENCY_ONLY === 'true' ||
+    (process.env.DODO_AUTO_CURRENCY_ONLY === undefined && dodoEnvironment() === 'test_mode' && merchantPaysFx);
   const session = await getDodo().checkoutSessions.create({
     product_cart: [{ product_id: productId, quantity: 1 }],
     // 不指定 billing_currency：Dodo 自适应定价会按账单国家展示当地币种（CN→CNY、DE→EUR…），
-    // 商户结算仍为 USD，发货金额核验不受影响。
-    ...(merchantPaysFx ? { feature_flags: { allow_discount_code: false } } : {}),
+    // 结算币种不一定是 USD；发货前仍须核对结算币种及金额。
+    feature_flags: dodoCheckoutFlags({ automaticCurrencyOnly, merchantPaysFx }),
     customer: email
       ? { email, name: params.customerName?.trim() || email.split('@')[0] }
       : undefined,
@@ -199,13 +204,6 @@ export async function fulfillDodoPayment(
   return { orderId: order.id, alreadyPaid: false };
 }
 
-/** 退款事件里用于回收权益的字段。 */
-export type DodoRefundLike = {
-  refund_id?: string | null;
-  payment_id: string;
-  status?: string | null;
-};
-
 /**
  * 退款成功 → 订单置 refunded 并回收 full_report 权益。
  *
@@ -215,6 +213,9 @@ export type DodoRefundLike = {
 export async function revokeDodoRefund(refund: DodoRefundLike): Promise<{ status: string }> {
   if (refund.status !== 'succeeded') throw new DodoValidationError('DODO_REFUND_NOT_SUCCEEDED');
   if (!refund.payment_id) throw new DodoValidationError('DODO_PAYMENT_ID_MISSING');
+  if (!(await shouldRevokeDodoRefund(refund, async paymentId =>
+    (await getDodo().payments.retrieve(paymentId)).refund_status,
+  ))) return { status: 'not_fully_refunded' };
 
   const admin = createAdmin();
   const { data, error } = await admin.rpc('refund_checkout', {
