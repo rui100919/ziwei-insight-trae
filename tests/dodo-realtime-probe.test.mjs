@@ -28,7 +28,7 @@ Object.assign(process.env,env);
 let actor = env.DODO_REALTIME_FX_QA_EMAIL;
 let count = 0;
 let last;
-globalThis.probeAuth = {auth:{getUser:async()=>({data:{user:{email:actor}}})}};
+globalThis.probeAuth = {auth:{getUser:async()=>({data:{user:{email:actor,id:'qa-id'}}})}};
 globalThis.probeDodo = {
   checkoutSessions:{
     create:async arg=>{
@@ -89,6 +89,6 @@ test('EU and UK create only unpaid sandbox intent; retain automatic FX, never ex
     assert.equal(j.bound,true);
     assert.equal(j.subtotalMinor,937);
     assert.equal(j.hasEmbeddedClientSecret,true);
-    assert.doesNotMatch(JSON.stringify(j),/must-not-be-returned|pay_fake|cks_fake/);
+    assert.doesNotMatch(JSON.stringify(j),/must-not-be-returned/);
   }
 });

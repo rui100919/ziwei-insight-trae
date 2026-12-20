@@ -23,8 +23,51 @@ async function isAuthorized(): Promise<boolean> {
   return user?.email === process.env.DODO_REALTIME_FX_QA_EMAIL;
 }
 
-export async function GET() {
+function safeHtml(data: Record<string, unknown>, link?: URL): Response {
+  const escape = (value: string) => value.replace(/[&<>"]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[ch]!);
+  const box = '<!doctype html><html lang="en"><title>Realtime FX sandbox only</title><h1>Realtime FX sandbox only</h1><pre>' +
+    escape(JSON.stringify(data, null, 2)) + '</pre>';
+  const next = link ? '<a href="' + escape(link.href) + '">Open Dodo test checkout</a>' :
+    '<a href="/api/dodo/qa-realtime-fx">Back to sandbox cases</a>';
+  return new Response(box + next + '</html>', {
+    headers: { ...noCache, 'Content-Type': 'text/html; charset=utf-8',
+      'Content-Security-Policy': "default-src 'none'; base-uri 'none'; frame-ancestors 'none'" },
+  });
+}
+
+export async function GET(request: Request) {
   if (!await isAuthorized()) return new Response(null, { status: 404, headers: noCache });
+  const query = new URL(request.url).searchParams;
+  if (query.get('phase') === 'test-return') {
+    const id = query.get('payment_id');
+    if (!id || !/^pay_[A-Za-z0-9]+$/.test(id)) {
+      return NextResponse.json({ error: 'MISSING_TEST_PAYMENT' }, { status: 400, headers: noCache });
+    }
+    try {
+      const who = (await (await createClient()).auth.getUser()).data.user;
+      const dodo = getDodo();
+      const payment = await dodo.payments.retrieve(id);
+      if (!who || payment.metadata?.purpose !== policy || payment.metadata?.qa_user !== who.id ||
+          !payment.checkout_session_id || payment.payment_id !== id) {
+        return new Response(null, { status: 404, headers: noCache });
+      }
+      const session = await dodo.checkoutSessions.retrieve(payment.checkout_session_id);
+      return safeHtml({
+        phase: 'after',
+        paymentId: payment.payment_id,
+        sessionId: payment.checkout_session_id,
+        bound: session.id === payment.checkout_session_id && session.payment_id === payment.payment_id,
+        currency: payment.currency,
+        status: payment.status,
+        totalMinor: payment.total_amount,
+        taxMinor: payment.tax ?? null,
+        returnedCartMatches: payment.product_cart?.length === 1 &&
+          payment.product_cart[0].product_id === sku && payment.product_cart[0].quantity === 1,
+      });
+    } catch {
+      return NextResponse.json({ error: 'TEST_PAYMENT_QUERY_FAILED' }, { status: 502, headers: noCache });
+    }
+  }
   const html = '<!doctype html><html lang="en"><title>Realtime FX sandbox only</title>' +
     '<h1>Realtime FX sandbox only</h1><p>No card, live charge, or website order.</p>' +
     '<form method="post"><button name="country" value="DE">Probe EUR quote</button>' +
@@ -45,6 +88,8 @@ export async function POST(request: Request) {
   try {
     // A new synthetic customer; no payment method, existing customer ID or charge.
     const dodo = getDodo();
+    const who = (await (await createClient()).auth.getUser()).data.user;
+    if (!who) return new Response(null, { status: 404, headers: noCache });
     const session = await dodo.checkoutSessions.create({
       confirm: true,
       minimal_address: true,
@@ -58,8 +103,8 @@ export async function POST(request: Request) {
         allow_customer_editing_country: false,
         allow_customer_editing_zipcode: false,
       },
-      return_url: site,
-      metadata: { purpose: policy },
+      return_url: site + '/api/dodo/qa-realtime-fx?phase=test-return',
+      metadata: { purpose: policy, qa_user: who.id },
     });
     const payment = session.payment_id ? await dodo.payments.retrieve(session.payment_id) : null;
     const sessionStatus = await dodo.checkoutSessions.retrieve(session.session_id);
@@ -73,9 +118,14 @@ export async function POST(request: Request) {
       Number.isSafeInteger(total) && Number.isSafeInteger(tax) && tax >= 0 && total > tax
       ? total - tax : null;
     const link = session.checkout_url ? new URL(session.checkout_url) : null;
-    return NextResponse.json({
+    const testHostedCheckout = !!link && link.protocol === 'https:' && link.hostname === 'test.checkout.dodopayments.com' &&
+      !link.username && !link.password && link.pathname.startsWith('/session/');
+    const data = {
+      phase: 'before',
       country,
-      testHostedCheckout: link?.protocol === 'https:' && link.hostname === 'test.checkout.dodopayments.com',
+      testHostedCheckout,
+      paymentId: payment?.payment_id ?? null,
+      sessionId: session.session_id,
       hasEmbeddedClientSecret: Boolean(session.client_secret),
       bound,
       currency: payment?.currency ?? null,
@@ -83,7 +133,11 @@ export async function POST(request: Request) {
       totalMinor: total ?? null,
       taxMinor: tax ?? null,
       subtotalMinor: subtotal,
-    }, { headers: noCache });
+    };
+    if (request.headers.get('accept')?.includes('text/html')) {
+      return safeHtml(data, testHostedCheckout && bound && payment?.status === 'requires_payment_method' ? link! : undefined);
+    }
+    return NextResponse.json(data, { headers: noCache });
   } catch (error) {
     const status = typeof error === 'object' && error && 'status' in error ? error.status : null;
     return NextResponse.json({ providerStatus: typeof status === 'number' ? status : null },
