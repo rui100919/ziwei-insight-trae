@@ -12,20 +12,19 @@ const choices = { DE: '10115', GB: 'SW1A 1AA' } as const;
 const policy = 'qa_realtime_fx_no_charge_v1';
 const noCache = { 'Cache-Control': 'no-store, private', 'X-Robots-Tag': 'noindex' };
 
-async function isAuthorized(request: Request): Promise<boolean> {
+async function isAuthorized(): Promise<boolean> {
   if (process.env.DODO_PAYMENTS_ENVIRONMENT !== 'test_mode' ||
       process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') !== site ||
       process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, '') !== auth ||
       process.env.DODO_PAYMENTS_PRODUCT_ID !== sku ||
-      new URL(request.url).origin !== site ||
       !process.env.DODO_REALTIME_FX_QA_EMAIL) return false;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   return user?.email === process.env.DODO_REALTIME_FX_QA_EMAIL;
 }
 
-export async function GET(request: Request) {
-  if (!await isAuthorized(request)) return new Response(null, { status: 404, headers: noCache });
+export async function GET() {
+  if (!await isAuthorized()) return new Response(null, { status: 404, headers: noCache });
   const html = '<!doctype html><html lang="en"><title>Realtime FX sandbox only</title>' +
     '<h1>Realtime FX sandbox only</h1><p>No card, live charge, or website order.</p>' +
     '<form method="post"><button name="country" value="DE">Probe EUR quote</button>' +
@@ -34,7 +33,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (request.headers.get('origin') !== site || !await isAuthorized(request)) {
+  if (request.headers.get('origin') !== site || !await isAuthorized()) {
     return new Response(null, { status: 404, headers: noCache });
   }
   const fields = await request.formData();
