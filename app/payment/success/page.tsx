@@ -134,7 +134,7 @@ function PaymentSuccessContent() {
             setStatus('unlocked');
             return;
           }
-          if (data.status === 'refunded') { setStatus('failed'); return; }
+          if (data.status === 'refunded' || data.status === 'expired') { setStatus('failed'); return; }
         }
       } catch { /* 网络抖动，继续重试 */ }
 

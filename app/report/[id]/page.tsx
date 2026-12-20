@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { demoStore, isDemoMode } from '@/lib/demo';
 import { t, LANG_META, PALACE_LABELS, palaceName, isLang, type Lang } from '@/lib/i18n';
 import { useLang } from '@/components/LangProvider';
+import { CheckoutBillingDialog, pendingCheckoutMessage, type CheckoutBillingFields } from '@/components/CheckoutBillingDialog';
 import { StatusBadge } from '@/components/StatusBadge';
 import { ChartBoard } from '@/components/ChartBoard';
 import { ReportCoverDesktop, type CoverProps, type CoverText } from '@/components/report/ReportCoverDesktop';
@@ -121,6 +122,7 @@ export default function ReportPage() {
   // 排障用：地址带 ?diag=1 时在页面底部显示渲染自检信息（默认不显示）。
   const [diag, setDiag] = useState<string | null>(null);
   const [buying, setBuying] = useState(false);
+  const [billingOpen, setBillingOpen] = useState(false);
   const [upgrading, setUpgrading] = useState(false);
 
   // 内容语言以报告生成时的 report.language 为准——UI 切语言只换界面文案，不重建已付费报告。
@@ -363,20 +365,29 @@ export default function ReportPage() {
   }
 
   // 解锁 CTA 走真实支付：复用现有结账发起逻辑（Dodo / 默认 checkout），不使用原型假解锁。
-  async function buy() {
+  async function buy(billing?: CheckoutBillingFields) {
     setBuying(true);
     setError('');
-    trackEvent(E.CHECKOUT_STARTED, { provider: pay?.provider || 'unknown' });
+    if (!billing) trackEvent(E.CHECKOUT_STARTED, { provider: pay?.provider || 'unknown' });
     try {
       const endpoint = pay?.provider === 'dodo' ? '/api/dodo/checkout' : '/api/checkout';
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId: 'full_report', reportId: id }),
+        body: JSON.stringify({ productId: 'full_report', reportId: id, ...billing }),
       });
       const data = await res.json();
+      if (data?.error === 'BILLING_REQUIRED' && !billing) {
+        setBillingOpen(true);
+        return;
+      }
+
       if (res.ok && data.url) {
         window.location.href = data.url;
+        return;
+      }
+      if (data.error === 'ALREADY_PENDING') {
+        setError(pendingCheckoutMessage[lang]);
         return;
       }
       if (data.error === 'ALREADY_UNLOCKED') {
@@ -495,6 +506,7 @@ export default function ReportPage() {
 
   return (
     <>
+      {billingOpen && <CheckoutBillingDialog lang={lang} busy={buying} error={error} onClose={() => setBillingOpen(false)} onContinue={billing => void buy(billing)} />}
       {diag && (
         <div
           style={{
@@ -635,7 +647,7 @@ export default function ReportPage() {
                       <p className="fine">{t(lang, 'palacePickHint')}</p>
                     </div>
                     <div className="locked-actions">
-                      <button className="btn" onClick={buy} disabled={buying}>
+                      <button className="btn" onClick={() => void buy()} disabled={buying}>
                         {buying ? t(lang, 'payOverlaySub') : t(lang, 'chartPaywallCta')}
                       </button>
                       <Link className="btn-ghost" href="/full-preview?v=3">{t(lang, 'lockedCtaSample')}</Link>
@@ -959,7 +971,7 @@ export default function ReportPage() {
                         <li>{t(lang, 'buyInc4')}</li>
                       </ul>
                       <div className="locked-actions">
-                        <button className="btn" onClick={buy} disabled={buying}>
+                        <button className="btn" onClick={() => void buy()} disabled={buying}>
                           {buying ? t(lang, 'payOverlaySub') : t(lang, 'readingUnlock')}
                         </button>
                         <Link className="btn-ghost" href="/full-preview?v=3">{t(lang, 'lockedCtaSample')}</Link>

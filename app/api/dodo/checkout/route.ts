@@ -1,9 +1,10 @@
+import { REALTIME_QUOTE_POLICY } from '@/lib/dodo-realtime-quote';
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createAdmin } from '@/lib/supabase/admin';
 import { isDemoMode } from '@/lib/demo';
 import { getPaymentProvider, isPaymentsConfigured } from '@/lib/payments/config';
-import { createDodoCheckout, FULL_REPORT_CURRENCY, PRODUCT_AMOUNT, type ProductCode } from '@/lib/dodo';
+import { createDodoCheckout, FULL_REPORT_CURRENCY, PRODUCT_AMOUNT, resolveDodoRealtimePending, usesDodoRealtimeCheckout, type DodoBilling } from '@/lib/dodo';
 
 export const runtime = 'nodejs';
 
@@ -25,8 +26,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'PAYMENTS_NOT_CONFIGURED' }, { status: 503 });
   }
 
+  let unpublishedOrderId: string | null = null;
   try {
-    const body = await request.json() as { productId?: string; reportId?: string };
+    const body = await request.json() as { productId?: string; reportId?: string; country?: unknown; postalCode?: unknown };
     const productCode = body.productId;
     if (productCode !== 'full_report' && productCode !== 'synastry_report') {
       return NextResponse.json({ error: 'INVALID_PRODUCT' }, { status: 400 });
@@ -40,6 +42,16 @@ export async function POST(request: Request) {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: 'NEED_LOGIN' }, { status: 401 });
+
+    let billing: DodoBilling | undefined;
+    if (usesDodoRealtimeCheckout()) {
+      if (!user.email) return NextResponse.json({ error: 'BILLING_EMAIL_REQUIRED' }, { status: 400 });
+      if (typeof body.country !== 'string' || !/^[A-Z]{2}$/.test(body.country) ||
+          typeof body.postalCode !== 'string' || !/^[A-Z0-9][A-Z0-9 -]{0,15}$/i.test(body.postalCode.trim())) {
+        return NextResponse.json({ error: 'BILLING_REQUIRED' }, { status: 400 });
+      }
+      billing = { country: body.country as DodoBilling['country'], zipcode: body.postalCode.trim() };
+    }
 
     const admin = createAdmin();
     // 只认本人报告：否则宁可不关联，让成功页回退到账户页。
@@ -84,19 +96,31 @@ export async function POST(request: Request) {
         .is('revoked_at', null)
         .maybeSingle();
       if (credit) return NextResponse.json({ error: 'ALREADY_UNLOCKED' }, { status: 409 });
+      if (billing) {
+        const { data: pending, error: pendingError } = await admin.from('orders')
+          .select('id').eq('user_id', user.id).eq('chart_id', chartId)
+          .eq('product_code', productCode).eq('status', 'pending').maybeSingle();
+        if (pendingError) throw pendingError;
+        if (pending) {
+          const result = await resolveDodoRealtimePending(pending.id);
+          if (result === 'paid') return NextResponse.json({ error: 'ALREADY_UNLOCKED' }, { status: 409 });
+          if (result === 'pending') return NextResponse.json({ error: 'ALREADY_PENDING' }, { status: 409 });
+        }
+      }
     }
 
     const { data: order, error } = await admin
       .from('orders')
       .insert({
         user_id: user.id,
-        amount: PRODUCT_AMOUNT[productCode as ProductCode],
+        amount: PRODUCT_AMOUNT[productCode],
         currency: FULL_REPORT_CURRENCY,
         product_code: productCode,
         report_id: reportId,
         chart_id: productCode === 'full_report' ? chartId : null,
         payment_provider: 'dodo',
         status: 'pending',
+        ...(billing ? { price_id: REALTIME_QUOTE_POLICY } : {}),
       })
       .select('id')
       .single();
@@ -108,6 +132,22 @@ export async function POST(request: Request) {
       throw error;
     }
 
+    unpublishedOrderId = order.id;
+    if (billing && productCode === 'full_report') {
+      // An earlier payment may have succeeded between eligibility and INSERT.
+      // Check again while this attempt holds the pending-only unique constraint.
+      const { data: existing, error: checkError } = await admin.from('chart_entitlements')
+        .select('id').eq('user_id', user.id).is('revoked_at', null)
+        .or(`chart_id.eq.${chartId},chart_id.is.null`).limit(1).maybeSingle();
+      if (checkError) throw checkError;
+      if (existing) {
+        const { error: cleanupError } = await admin.from('orders').delete()
+          .eq('id', order.id).eq('status', 'pending').is('checkout_session_id', null);
+        if (cleanupError) throw cleanupError;
+        unpublishedOrderId = null;
+        return NextResponse.json({ error: 'ALREADY_UNLOCKED' }, { status: 409 });
+      }
+    }
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '');
     const displayName = (user.user_metadata?.display_name as string | undefined) ?? null;
     const session = await createDodoCheckout({
@@ -116,19 +156,31 @@ export async function POST(request: Request) {
       email: user.email,
       customerName: displayName,
       siteUrl,
-      productCode: productCode as ProductCode,
+      productCode,
+      billing,
     });
 
     // 先落库再返回跳转地址，Webhook 才能按 session 找回订单。
-    const { error: updErr } = await admin
+    const { data: published, error: updErr } = await admin
       .from('orders')
-      .update({ checkout_session_id: session.sessionId })
-      .eq('id', order.id);
-    if (updErr) throw updErr;
+      .update({
+        checkout_session_id: session.sessionId,
+        ...(session.quote ? { dodo_realtime_quote: session.quote, provider_order_id: session.quote.paymentId } : {}),
+      })
+      .eq('id', order.id).eq('status', 'pending').is('checkout_session_id', null)
+      .select('id').single();
+    if (updErr || !published) throw updErr ?? new Error('DODO_ORDER_BIND_FAILED');
+    unpublishedOrderId = null;
 
     return NextResponse.json({ url: session.url });
   } catch (error) {
-    const detail = error instanceof Error ? error.message : 'UNKNOWN';
-    return NextResponse.json({ error: 'CHECKOUT_FAILED', detail }, { status: 500 });
+    if (unpublishedOrderId) {
+      const { error: cleanupError } = await createAdmin().from('orders').delete()
+        .eq('id', unpublishedOrderId).eq('status', 'pending').is('checkout_session_id', null);
+      if (cleanupError) console.error('dodo unpublished checkout cleanup failed', cleanupError.code);
+    }
+    // Provider errors may contain billing and customer details; do not expose the provider body.
+    console.error('dodo checkout failed', error instanceof Error ? error.name : 'unknown');
+    return NextResponse.json({ error: 'CHECKOUT_FAILED' }, { status: 500 });
   }
 }

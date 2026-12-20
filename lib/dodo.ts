@@ -1,4 +1,5 @@
 import DodoPayments from 'dodopayments';
+import { canExpireRealtimeCheckout, matchesDodoRealtimeQuote, recordDodoRealtimeQuote, REALTIME_QUOTE_POLICY, type DodoRealtimeQuote } from './dodo-realtime-quote';
 import { createAdmin } from '@/lib/supabase/admin';
 import { FX_FEE_POLICY, matchesDodoAmount } from './dodo-amount';
 import { dodoCheckoutFlags } from './dodo-checkout-flags';
@@ -61,7 +62,14 @@ export class DodoValidationError extends Error {}
 export type DodoCheckoutSession = {
   sessionId: string;
   url: string;
+  quote: DodoRealtimeQuote | null;
 };
+
+export type DodoBilling = { country: NonNullable<Parameters<DodoPayments['checkoutSessions']['create']>[0]['billing_address']>['country']; zipcode: string };
+
+export function usesDodoRealtimeCheckout() {
+  return process.env.DODO_REALTIME_CHECKOUT === 'true';
+}
 
 /**
  * 创建一次性托管 Checkout。
@@ -74,6 +82,7 @@ export async function createDodoCheckout(params: {
   customerName?: string | null;
   siteUrl: string;
   productCode?: ProductCode;
+  billing?: DodoBilling;
 }): Promise<DodoCheckoutSession> {
   const productCode: ProductCode = params.productCode ?? 'full_report';
   const productId =
@@ -88,11 +97,33 @@ export async function createDodoCheckout(params: {
   const merchantPaysFx = productCode === 'full_report' && process.env.DODO_FX_FEES_INCLUSIVE === 'true';
   const automaticCurrencyOnly = process.env.DODO_AUTO_CURRENCY_ONLY === 'true' ||
     (process.env.DODO_AUTO_CURRENCY_ONLY === undefined && dodoEnvironment() === 'test_mode' && merchantPaysFx);
-  const session = await getDodo().checkoutSessions.create({
+  const dodo = getDodo();
+  if (params.billing) {
+    // Never open an adaptive quote for a product with a different catalog base.
+    const [product, localized] = await Promise.all([
+      dodo.products.retrieve(productId), dodo.products.localizedPrices.list(productId),
+    ]);
+    const price = product.price;
+    if (product.product_id !== productId || price.type !== 'one_time_price' ||
+        price.currency !== FULL_REPORT_CURRENCY || price.price !== Math.round(PRODUCT_AMOUNT[productCode] * 100) ||
+        price.pay_what_you_want || price.purchasing_power_parity ||
+        (price.discount_bps ?? price.discount ?? 0) !== 0 || localized.items.length !== 0) {
+      throw new Error('DODO_CATALOG_PRICE_MISMATCH');
+    }
+    if (!email) throw new Error('DODO_EMAIL_REQUIRED');
+  }
+  const session = await dodo.checkoutSessions.create({
     product_cart: [{ product_id: productId, quantity: 1 }],
     // 不指定 billing_currency：Dodo 自适应定价会按账单国家展示当地币种（CN→CNY、DE→EUR…），
     // 结算币种不一定是 USD；发货前仍须核对结算币种及金额。
-    feature_flags: dodoCheckoutFlags({ automaticCurrencyOnly, merchantPaysFx }),
+    ...(params.billing ? { confirm: true, minimal_address: true, billing_address: params.billing } : {}),
+    feature_flags: params.billing ? {
+      allow_currency_selection: false,
+      allow_discount_code: false,
+      allow_editing_addons: false,
+      allow_customer_editing_country: false,
+      allow_customer_editing_zipcode: false,
+    } : dodoCheckoutFlags({ automaticCurrencyOnly, merchantPaysFx }),
     customer: email
       ? { email, name: params.customerName?.trim() || email.split('@')[0] }
       : undefined,
@@ -105,12 +136,26 @@ export async function createDodoCheckout(params: {
       order_id: params.orderId,
       user_id: params.userId,
       product_code: productCode,
-      ...(merchantPaysFx ? { fx_fee_policy: FX_FEE_POLICY } : {}),
+      ...(params.billing ? { fx_fee_policy: REALTIME_QUOTE_POLICY } : merchantPaysFx ? { fx_fee_policy: FX_FEE_POLICY } : {}),
     },
   });
 
   if (!session.checkout_url) throw new Error('DODO_CHECKOUT_URL_MISSING');
-  return { sessionId: session.session_id, url: session.checkout_url };
+  if (!params.billing) return { sessionId: session.session_id, url: session.checkout_url, quote: null };
+  const hosted = new URL(session.checkout_url);
+  const expectedHost = dodoEnvironment() === 'test_mode' ? 'test.checkout.dodopayments.com' : 'checkout.dodopayments.com';
+  if (hosted.protocol !== 'https:' || hosted.host !== expectedHost || hosted.username || hosted.password || !session.payment_id) {
+    throw new Error('DODO_UNEXPECTED_CHECKOUT_TARGET');
+  }
+  const [payment, checkout] = await Promise.all([
+    dodo.payments.retrieve(session.payment_id), dodo.checkoutSessions.retrieve(session.session_id),
+  ]);
+  const quote = recordDodoRealtimeQuote({
+    id: params.orderId, userId: params.userId, productId, productCode,
+    currency: FULL_REPORT_CURRENCY, cents: Math.round(PRODUCT_AMOUNT[productCode] * 100),
+  }, checkout, payment);
+  if (!quote) throw new Error('DODO_INVALID_INITIAL_QUOTE');
+  return { sessionId: session.session_id, url: session.checkout_url, quote };
 }
 
 /** 发货所需的 Dodo 支付字段；Webhook 与主动查询返回的结构一致。 */
@@ -147,7 +192,7 @@ export async function fulfillDodoPayment(
   const admin = createAdmin();
   const { data: order, error } = await admin
     .from('orders')
-    .select('id, user_id, amount, status, currency, payment_provider, product_code')
+    .select('id, user_id, amount, status, currency, payment_provider, product_code, price_id, provider_order_id')
     .eq('checkout_session_id', sessionId)
     .maybeSingle();
   if (error) throw error;
@@ -162,6 +207,38 @@ export async function fulfillDodoPayment(
   }
   if (metadata.user_id && String(metadata.user_id) !== String(order.user_id)) {
     throw new DodoValidationError('DODO_ORDER_MISMATCH');
+  }
+
+  if (order.price_id === REALTIME_QUOTE_POLICY || metadata.fx_fee_policy === REALTIME_QUOTE_POLICY) {
+    if (order.price_id !== REALTIME_QUOTE_POLICY) throw new DodoValidationError('DODO_QUOTE_ORDER_MISMATCH');
+    const { data: row, error: quoteError } = await admin.from('orders')
+      .select('dodo_realtime_quote').eq('id', order.id).single();
+    if (quoteError) throw quoteError;
+    const quote = row.dodo_realtime_quote as DodoRealtimeQuote | null;
+    if (!quote || quote.paymentId !== payment.payment_id) throw new DodoValidationError('DODO_BOUND_QUOTE_MISSING');
+    if (order.status === 'paid' && order.provider_order_id === quote.paymentId) return { orderId: order.id, alreadyPaid: true };
+    const [verified, checkout] = await Promise.all([
+      getDodo().payments.retrieve(quote.paymentId),
+      getDodo().checkoutSessions.retrieve(sessionId),
+    ]);
+    // The API can lag behind the signed webhook. Allow provider redelivery.
+    if (verified.status !== 'succeeded' || checkout.payment_status !== 'succeeded') {
+      throw new Error('DODO_SUCCESS_NOT_YET_CONFIRMED');
+    }
+    if (!matchesDodoRealtimeQuote({
+      id: order.id, userId: order.user_id, productId: quote.productId, productCode: order.product_code,
+      currency: order.currency, cents: Math.round(Number(order.amount) * 100),
+    }, quote, checkout, verified)) throw new DodoValidationError('DODO_BOUND_QUOTE_MISMATCH');
+    const digits = new Intl.NumberFormat('en', { style: 'currency', currency: verified.currency }).resolvedOptions().maximumFractionDigits ?? 2;
+    const { data: result, error: rpcError } = await admin.rpc('fulfill_checkout', {
+      p_order_id: order.id,
+      p_provider_order_id: quote.paymentId,
+      p_amount_total: order.amount, // Ledger remains USD; local charged amount lives in the snapshot.
+      p_currency_display: verified.currency,
+      p_amount_tax: quote.chargeTaxMinor / (10 ** digits),
+    });
+    if (rpcError) throw rpcError;
+    return { orderId: order.id, alreadyPaid: result === 'already_paid' };
   }
 
   // 自适应定价下，客户支付币种（如 CNY）可能不同于本地订单；商户结算字段才与订单计价一致。
@@ -202,6 +279,36 @@ export async function fulfillDodoPayment(
   if (rpcError) throw rpcError;
 
   return { orderId: order.id, alreadyPaid: false };
+}
+
+
+/** Before opening a new checkout, resolve the previous attempt without allowing simultaneous charges. */
+export async function resolveDodoRealtimePending(orderId: string): Promise<'expired' | 'paid' | 'pending'> {
+  const admin = createAdmin();
+  const { data: order, error } = await admin.from('orders')
+    .select('id, status, price_id, dodo_realtime_quote, checkout_session_id, provider_order_id')
+    .eq('id', orderId).single();
+  if (error) throw error;
+  if (order.status === 'paid') return 'paid';
+  if (order.status === 'expired' || order.status === 'refunded') return 'expired';
+  const quote = order.dodo_realtime_quote as DodoRealtimeQuote | null;
+  if (order.price_id !== REALTIME_QUOTE_POLICY || !quote ||
+      order.checkout_session_id !== quote.checkoutSessionId ||
+      order.provider_order_id !== quote.paymentId) return 'pending';
+  const dodo = getDodo();
+  const [session, payment] = await Promise.all([
+    dodo.checkoutSessions.retrieve(quote.checkoutSessionId), dodo.payments.retrieve(quote.paymentId),
+  ]);
+  if (session.payment_status === 'succeeded' && payment.status === 'succeeded') {
+    await fulfillDodoPayment(payment, order.id);
+    return 'paid';
+  }
+  if (!canExpireRealtimeCheckout(Date.now(), quote, session, payment)) return 'pending';
+  const { data: closed, error: closeError } = await admin.from('orders').update({ status: 'expired' })
+    .eq('id', order.id).eq('status', 'pending').eq('checkout_session_id', quote.checkoutSessionId)
+    .select('id').maybeSingle();
+  if (closeError) throw closeError;
+  return closed ? 'expired' : 'pending';
 }
 
 /**

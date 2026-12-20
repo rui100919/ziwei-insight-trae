@@ -25,6 +25,7 @@ type ProviderPayment = {
   product_cart?: ReadonlyArray<{product_id?: string; quantity?: number; addons?: readonly unknown[] | null}> | null;
   metadata?: Record<string, unknown> | null;
   discount_id?: string | null;
+  discount_ids?: readonly string[] | null;
   discounts?: readonly unknown[] | null;
   refund_status?: string | null;
 };
@@ -39,7 +40,7 @@ export type DodoRealtimeQuote = {
   baseCurrency: 'USD';
   paymentId: string;
   checkoutSessionId: string;
-  chargeCurrency: 'EUR' | 'GBP';
+  chargeCurrency: string;
   chargeTotalMinor: number;
   chargeTaxMinor: number;
 };
@@ -54,7 +55,8 @@ function commonCheck(order: Order, session: ProviderSession, payment: ProviderPa
     meta.user_id === order.userId && meta.product_code === order.productCode &&
     payment.product_cart?.length === 1 && item?.product_id === order.productId &&
     item?.quantity === 1 && (item.addons == null || (Array.isArray(item.addons) && item.addons.length === 0)) &&
-    payment.discount_id === null &&
+    payment.discount_id == null &&
+    (payment.discount_ids == null || (Array.isArray(payment.discount_ids) && payment.discount_ids.length === 0)) &&
     (payment.discounts == null || (Array.isArray(payment.discounts) && payment.discounts.length === 0)) &&
     isMinor(payment.total_amount) && isMinor(payment.tax) && payment.total_amount > payment.tax;
 }
@@ -64,7 +66,7 @@ export function recordDodoRealtimeQuote(
   order: Order, session: ProviderSession, payment: ProviderPayment,
 ): DodoRealtimeQuote | null {
   if (session.payment_status !== 'requires_payment_method' || payment.status !== 'requires_payment_method' ||
-      (payment.currency !== 'EUR' && payment.currency !== 'GBP') ||
+      !/^[A-Z]{3}$/.test(payment.currency) ||
       !commonCheck(order, session, payment)) return null;
   return {
     policy: REALTIME_QUOTE_POLICY, orderId: order.id, userId: order.userId,
@@ -83,9 +85,24 @@ export function matchesDodoRealtimeQuote(
     quote.userId === order.userId && quote.productId === order.productId && quote.productCode === order.productCode &&
     quote.baseCents === order.cents && quote.baseCurrency === order.currency &&
     quote.paymentId === payment.payment_id && quote.checkoutSessionId === session.id &&
-    (quote.chargeCurrency === 'EUR' || quote.chargeCurrency === 'GBP') &&
+    /^[A-Z]{3}$/.test(quote.chargeCurrency) &&
     quote.chargeCurrency === payment.currency && quote.chargeTotalMinor === payment.total_amount &&
     quote.chargeTaxMinor === payment.tax && payment.status === 'succeeded' &&
-    session.payment_status === 'succeeded' && payment.refund_status == null &&
+    session.payment_status === 'succeeded' && (payment.refund_status == null || payment.refund_status === 'partial') &&
     commonCheck(order, session, payment);
+}
+
+/** Preconfirmed sessions are documented to expire after 15 minutes. Wait a
+ * further five minutes and never close one that may have entered processing. */
+export function canExpireRealtimeCheckout(
+  now: number, quote: DodoRealtimeQuote,
+  session: ProviderSession & { created_at: string }, payment: ProviderPayment,
+): boolean {
+  const created = Date.parse(session.created_at);
+  const status = payment.status;
+  return Number.isFinite(created) && now - created >= 20 * 60 * 1000 &&
+    session.id === quote.checkoutSessionId && session.payment_id === quote.paymentId &&
+    payment.checkout_session_id === session.id && payment.payment_id === quote.paymentId &&
+    session.payment_status === status &&
+    (status === 'requires_payment_method' || status === 'cancelled' || status === 'failed');
 }
