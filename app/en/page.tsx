@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EN_ARTICLES, articlePath } from '@/lib/en';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
+import { WealthPalaceSampleZh } from '@/components/WealthPalaceSampleZh';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -58,7 +59,7 @@ export default function EnglishHome() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="guide">
+      <div className="guide guide-en">
         <div className="guide-inner">
           <div className="guide-hero">
           <nav className="guide-crumb" aria-label="Breadcrumb">
@@ -68,38 +69,42 @@ export default function EnglishHome() {
           </nav>
 
           <p className="eyebrow">Zi Wei Dou Shu · Purple Star Astrology</p>
-          <h1>See what your birth hour reveals about your work, money, and relationships.</h1>
+          <h1>Your Zi Wei Dou Shu chart, explained in plain English.</h1>
           <div className="guide-meta">
             <span>Under a minute · free · no sign-up</span>
             <span>Tendencies only, no predictions</span>
           </div>
 
-          <p className="guide-lead">
-            Get your chart in under a minute, without an account, and read what it says about how you work, decide and
-            recover. Zi Wei Dou Shu is a Chinese system of reading character and timing from the moment and place you
-            were born: it draws a chart of twelve palaces and places stars inside them, and the reading explains what
-            those placements suggest.
-          </p>
-          <p className="guide-lead">
-            This site does one thing: it calculates that chart accurately, then explains it in plain language. The
-            calculation is done by an open-source engine, so you can check it. The reading only refers to stars and
-            palaces that are actually in your chart — no filler, no fortune-telling.
+          <p className="guide-lead hidden sm:block">
+            Enter your birth date, time and place to get a free chart and a short reading. No account needed to start.
           </p>
 
-          {/* 桌面端保持「标题 → 导语 → CTA」；小屏由 .guide-hero 的 flex order 把这段提到导语之前。 */}
-          <div className="guide-screen-cta">
-            <Link href="/chart/new?lang=en" className="btn">
-              Get your free chart
-              <span className="arw" aria-hidden="true">
-                →
-              </span>
-            </Link>
-            <Link className="btn-ghost" href="/full-preview?lang=en">
-              See a sample reading
+
+          <div className="guide-screen-cta !block" aria-label="Start with Zi Wei Insight">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <Link href="/chart/new?lang=en" className="btn !px-3 sm:!px-5">
+                Get my free chart
+              </Link>
+              <Link href="/en/read-chart-screenshot" className="btn-ghost !px-3 sm:!px-5" aria-describedby="screenshot-note">
+                Read a chart screenshot
+              </Link>
+            </div>
+            <p id="screenshot-note" className="mt-2 text-sm text-[#b9c4d6]">
+              New here? Get a free chart from your birth details. Already have one? Read a screenshot — Chinese or
+              English.
+            </p>
+            <Link href="/full-preview?lang=en" className="mt-1 inline-block text-sm text-gold underline underline-offset-4">
+              Preview a full report
             </Link>
           </div>
 
-          <div className="guide-meta hero-meta-tail">
+          {/* 先给一张虚构样例：看得懂再往下走。
+              小屏用 flex order 排在按钮之后，避免把主入口挤下去。 */}
+          <div className="guide-hero-sample mt-4 sm:mt-7">
+            <WealthPalaceSampleZh lang="en" />
+          </div>
+
+          <div className="guide-meta hero-meta-tail hidden sm:flex">
             <span>Open-source engine</span>
             <span>Cities worldwide</span>
             <span>One-time $9.99 · no subscription</span>

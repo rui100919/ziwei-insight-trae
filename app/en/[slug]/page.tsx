@@ -1,6 +1,49 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { FirstChartExample } from '@/components/FirstChartExample';
 import { EN_ARTICLES, articleJsonLd, articleMetadata, articlePath, getEnArticle } from '@/lib/en';
+
+/** 文末 CTA 按主题直达对应功能页，避免所有英文稿都回到首页。 */
+const CTA_BY_SLUG: Record<string, { title: string; body: string; label: string; href: string }> = {
+  'twelve-palaces': {
+    title: 'See your own twelve palaces',
+    body: 'Enter your birth date, time and place for a free chart. One palace is free to read in full — no account needed.',
+    label: 'Get your free chart',
+    href: '/chart/new?lang=en',
+  },
+  'four-transformations': {
+    title: 'Find your four transformations',
+    body: 'Your birth details produce a free chart with the four transformations marked, palace by palace.',
+    label: 'Get your free chart',
+    href: '/chart/new?lang=en',
+  },
+  'how-to-read-a-zi-wei-chart': {
+    title: 'Read a chart you already have',
+    body: 'Upload a screenshot of a Zi Wei Dou Shu chart — Chinese or English — and read it palace by palace.',
+    label: 'Read a chart screenshot',
+    href: '/en/read-chart-screenshot',
+  },
+  'zi-wei-vs-bazi': {
+    title: 'Compare on your own chart',
+    body: 'Enter your birth details for a free Zi Wei chart, then see where the four pillars differ.',
+    label: 'Get your free chart',
+    href: '/chart/new?lang=en',
+  },
+  '2027-zi-wei-forecast': {
+    title: 'See 2027 on your own chart',
+    body: 'Preview a full sample report first, or generate your own chart and read the 2027 year palace.',
+    label: 'Preview a full report',
+    href: '/full-preview?lang=en',
+  },
+};
+
+const DEFAULT_CTA = {
+  title: 'Read it against your own chart',
+  body: 'Enter your birth date, time and place for a free chart and basic preview. No account is needed to start.',
+  label: 'Get your free chart',
+  href: '/chart/new?lang=en',
+};
+
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -22,6 +65,8 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
   if (!article) notFound();
 
   const path = articlePath(article);
+  const cta = CTA_BY_SLUG[article.slug] ?? DEFAULT_CTA;
+  const isFirstChart = slug === 'how-to-read-a-zi-wei-chart';
   const related = article.related
     .map((slug) => getEnArticle(slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
@@ -53,6 +98,15 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
             </p>
           ))}
 
+          {isFirstChart && (
+            <>
+              <FirstChartExample />
+              <div className="guide-screen-cta">
+                <Link className="btn-ghost" href="/en/read-chart-screenshot">Use your own chart screenshot</Link>
+              </div>
+            </>
+          )}
+
           {article.sections.map((section) => (
             <section className="guide-section" key={section.heading}>
               <h2>{section.heading}</h2>
@@ -82,14 +136,11 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
           <div className="guide-cta">
             <div>
               <p className="eyebrow">Next</p>
-              <h2>Read it against your own chart</h2>
-              <p>
-                Enter your birth date, time and place. The chart is calculated by an open-source engine and shown
-                without an account.
-              </p>
+              <h2>{cta.title}</h2>
+              <p>{cta.body}</p>
             </div>
-            <Link href="/chart/new" className="btn">
-              Get your free chart
+            <Link href={cta.href} className="btn">
+              {cta.label}
               <span className="arw" aria-hidden="true">
                 →
               </span>

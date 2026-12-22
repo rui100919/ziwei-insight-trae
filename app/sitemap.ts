@@ -61,6 +61,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/liunian/2029`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/en/what-is-zi-wei-dou-shu`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/en/free-zi-wei-chart`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/en/read-chart-screenshot`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/read-chart-screenshot`, changeFrequency: 'monthly', priority: 0.8 },
     ...EN_ARTICLES.map((article) => ({
       url: `${base}${articlePath(article)}`,
       lastModified: now,

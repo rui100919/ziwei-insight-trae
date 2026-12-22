@@ -4,6 +4,8 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { HOME_SAMPLE_LABELS, PALACE_LABELS, t, type Lang } from '@/lib/i18n';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
+import { WealthPalaceSampleZh } from '@/components/WealthPalaceSampleZh';
+import sampleLayout from './home-sample.module.css';
 import { useLang } from '@/components/LangProvider';
 import { Starfield } from '@/components/oriental/Starfield';
 import { trackEvent, E } from '@/lib/analytics';
@@ -73,12 +75,12 @@ export function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="hero" id="top">
+      <section className={`${lang === 'zh' || lang === 'en' ? `hero ${sampleLayout.readingHero}` : 'hero'}${lang === 'en' ? ' en-hero' : ''}`} id="top">
         <div className="hero-media" aria-hidden="true" />
         <div className="hero-veil" aria-hidden="true" />
         <Starfield />
 
-        <div className="hero-inner">
+        <div className={lang === 'zh' || lang === 'en' ? `hero-inner ${sampleLayout.readingInner}` : 'hero-inner'}>
           <div className="hero-copy">
             <p className="eyebrow" data-reveal>
               <span className="dot" />
@@ -87,9 +89,19 @@ export function Home() {
             <h1 className="hero-title" data-reveal style={revealDelay('.1s')}>
               {lang === 'en' ? HERO_TITLE_EN : t(lang, 'brand')}
             </h1>
-            <p className="hero-sub" data-reveal style={revealDelay('.22s')}>
-              {t(lang, 'heroSub')}
-            </p>
+            {lang === 'en' ? (
+              <>
+                {/* 手机端用短导语，把样例卡的第一句白话提进首屏；桌面仍用完整导语。 */}
+                <p className="hero-sub hidden sm:block" data-reveal style={revealDelay('.22s')}>{t(lang, 'heroSub')}</p>
+                <p className="hero-sub sm:hidden" data-reveal style={revealDelay('.22s')}>
+                  Free chart in about a minute, no sign-up.
+                </p>
+              </>
+            ) : (
+              <p className="hero-sub" data-reveal style={revealDelay('.22s')}>
+                {lang === 'zh' ? '免费排出自己的命盘，先看基础解读。不用注册，也可以先看看我们怎么读。' : t(lang, 'heroSub')}
+              </p>
+            )}
             {/* 英文把「免费 / 不用注册」提到按钮之前，先给条件再给动作。 */}
             {lang === 'en' && (
               <p className="mt-4 text-[13px] tracking-[0.05em] text-[rgba(244,238,225,0.72)]" data-reveal style={revealDelay('.3s')}>
@@ -101,25 +113,48 @@ export function Home() {
                 {signedIn ? t(lang, 'account') : t(lang, 'ctaFreeChart')}
                 <span className="arw" aria-hidden="true">→</span>
               </Link>
-              <Link href={`/full-preview?v=3&lang=${lang}`} className="btn-ghost" onClick={() => trackEvent(E.CTA_CLICK, { button: 'hero_full_sample' })}>
-                {t(lang, 'heroCtaFullSample')}
+              <Link
+                href={
+                  lang === 'zh'
+                    ? '/read-chart-screenshot?lang=zh'
+                    : lang === 'en'
+                      ? '/en/read-chart-screenshot'
+                      : `/full-preview?v=3&lang=${lang}`
+                }
+                className="btn-ghost"
+                aria-describedby={lang === 'zh' || lang === 'en' ? 'hero-screenshot-note' : undefined}
+                onClick={() => trackEvent(E.CTA_CLICK, { button: lang === 'zh' || lang === 'en' ? 'hero_screenshot_reading' : 'hero_full_sample' })}
+              >
+                {lang === 'zh' ? '免费解盘' : lang === 'en' ? 'Read a chart screenshot' : t(lang, 'heroCtaFullSample')}
               </Link>
             </div>
-            {lang !== 'en' && (
+            {lang === 'zh' && (
+              <p id="hero-screenshot-note" className="mt-2 text-xs text-[#c8bba9]">目前支持中英文命盘截图解读。</p>
+            )}
+            {lang === 'en' && (
+              <p id="hero-screenshot-note" className="mt-2 text-xs text-[#c8bba9]">
+                No chart yet? Get one free from your birth details. Already have one? Read a screenshot of your Zi Wei
+                chart — Chinese or English.
+              </p>
+            )}
+            {lang !== 'en' && lang !== 'zh' && (
               <p className="mt-5 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.7)]" data-reveal style={revealDelay('.52s')}>
                 {t(lang, 'heroReassure')}
               </p>
             )}
-            <p className="mt-2 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.6)]" data-reveal style={revealDelay('.56s')}>
+            {lang !== 'zh' && (<>
+            <p className="hidden sm:block mt-2 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.6)]" data-reveal style={revealDelay('.56s')}>
               {t(lang, 'engineTrust')}
             </p>
-            <p className="hero-note" data-reveal style={revealDelay('.46s')}>
+            <p className="hero-note hidden sm:flex" data-reveal style={revealDelay('.46s')}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
                 <path d="M12 2.6l2.2 6.1 6.1 2.2-6.1 2.2L12 19.2l-2.2-6.1L3.7 10.9l6.1-2.2z" />
               </svg>
               {t(lang, 'tagline')}
             </p>
+            </>)}
           </div>
+          {(lang === 'zh' || lang === 'en') && <WealthPalaceSampleZh lang={lang} />}
         </div>
 
         <div className="hero-edge" aria-hidden="true">

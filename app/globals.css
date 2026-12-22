@@ -4890,9 +4890,50 @@ footer {
   display: flex;
   flex-direction: column;
 }
+/* 英文手机首屏：只压缩留白，不缩小字号与点击区 */
 @media (max-width: 600px) {
+  .guide.guide-en {
+    padding-top: 104px;
+  }
+  /* 首页装饰行在手机上不参与首屏，给样例让位 */
+  .guide-hero .hero-meta-tail {
+    display: none;
+  }
+  .hero.en-hero .hero-inner {
+    padding-top: 46px;
+    gap: 8px;
+  }
+  .hero.en-hero .hero-sub {
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+  .hero.en-hero .hero-actions {
+    margin-top: 10px;
+  }
+  .hero.en-hero .eyebrow {
+    margin-bottom: 6px;
+  }
+  .wealth-card {
+    display: flex;
+    flex-direction: column;
+  }
+  /* 英文卡片：先标题、再第一句白话，盘面排到后面，保证首屏读得到含义 */
+  .wealth-card--en {
+    padding: 12px 14px;
+  }
+  .wealth-card--en h2 {
+    margin-bottom: 8px;
+  }
+  .wealth-card--en .wealth-plain { order: 1; }
+  .wealth-card--en .wealth-chart { order: 2; margin-top: 10px; }
+  .wealth-card--en .wealth-details { order: 3; }
+  .wealth-card--en .wealth-more { order: 4; }
+
   .guide-hero .guide-crumb {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+  }
+  .guide-hero .guide-screen-cta {
+    margin: 12px 0 2px;
   }
   .guide-hero .guide-screen-cta {
     order: 1;
@@ -4904,8 +4945,15 @@ footer {
   .guide-hero .hero-meta-tail {
     order: 3;
   }
+  .guide-hero .guide-hero-sample {
+    order: 4;
+    margin-top: 14px !important;
+  }
+  .guide-hero .guide-lead {
+    margin: 8px 0 0;
+  }
   .guide-hero .guide-meta {
-    margin-top: 12px;
+    margin-top: 8px;
     gap: 8px 16px;
   }
   .guide-hero h1 {

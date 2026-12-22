@@ -133,61 +133,53 @@ export const CORE_ARTICLES: EnArticle[] = [
   {
     slug: 'how-to-read-a-zi-wei-chart',
     name: 'How to read a chart',
-    eyebrow: 'Method',
-    title: 'How to read a Zi Wei Dou Shu chart, step by step',
-    metaTitle: 'How to read a Zi Wei Dou Shu chart, step by step',
+    eyebrow: 'First chart · Worked example',
+    title: 'How to read a Zi Wei Dou Shu chart',
+    metaTitle: 'How to Read a Zi Wei Dou Shu Chart: First Example',
     description:
-      'A practical order for reading a Zi Wei Dou Shu chart: start with the self palace, check the opposite palace, locate the annual transformations, and translate each finding into something you can act on this month.',
-    readMinutes: 5,
+      'Follow a fictional twelve-palace chart, find the Life Palace, and see how one star becomes a plain-English reading. No birth details needed for the example.',
+    readMinutes: 3,
     lead: [
-      'A chart contains more statements than anyone can use at once. The skill is not reading everything; it is choosing an order.',
-      'This is the order this site uses, and it is deliberately short: three passes, then stop.',
+      'Twelve boxes on your chart? Start with the one marked Life. It is the Life Palace (命宮); the reading calls it Core Self.',
+      'In the example below, find Life, notice the star Ju Men, and read one sentence before you look anywhere else.',
     ],
     sections: [
       {
-        heading: 'Pass one: the self palace',
+        heading: '1. Find Life, then name the star',
         paragraphs: [
-          'Read the core self palace and its opposite together. Ask two questions: how does this person decide, and where do they get stuck?',
-          'Write the answers as behaviour, not adjectives. “Prefers to open new routes and loses interest once a route is established” is usable. “Creative” is not.',
+          'A palace is a topic; a star is a symbol interpreted within that topic. Life asks how someone tends to approach situations. The box will not always sit in the same corner on other charts.',
+          'The fictional chart above has Ju Men (巨門) in Life. Read that as a placement before you read any interpretation: Life is the topic, Ju Men is the symbol.',
         ],
       },
       {
-        heading: 'Pass two: work, money, partnership',
+        heading: '2. Turn the placement into something you can picture',
         paragraphs: [
-          'Read three palaces in this order: career, money, partnership. For each, name the strength and the cost that comes with it. Every pattern that is an advantage somewhere is a liability somewhere else, and a reading that only lists advantages is advertising.',
-          'Check the opposite palace for each. If career reads strong and home reads unstable, that pairing is the actual finding, not two separate statements.',
+          'Imagine being handed an unclear task. This example reading suggests that you may ask two or three questions before agreeing to it. That can uncover assumptions others missed; it can also slow down a quick decision.',
+          'Ask whether that trade-off fits a real situation. If it does not, leave it there. A single star is not a verdict about someone’s personality or future.',
         ],
       },
       {
-        heading: 'Pass three: the annual layer',
+        heading: '3. Pick one more box, not all eleven',
         paragraphs: [
-          'Only now look at the current year’s four transformations. Locate each in a palace and ask what it would mean in practice this month.',
-          'Keep this pass short. Two or three observations are enough. The annual layer is a lens on timing, not a second chart.',
-        ],
-      },
-      {
-        heading: 'What to ignore',
-        paragraphs: [
-          'Ignore any claim that cannot be traced to a star in a palace. Ignore dates for events. Ignore statements about other people’s behaviour, which the chart does not contain.',
-          'And ignore the impulse to read all twelve palaces. A reading that covers everything says nothing, because nothing has priority.',
+          'If your question is about work, find Career. For relationships, look for Partner. Read the palace name first, then its stars. Do not carry the Ju Men example across to a different box or a different chart.',
         ],
       },
     ],
     faq: [
       {
-        question: 'How long does it take to read a chart properly?',
+        question: 'Are Life Palace and Core Self the same thing?',
         answer:
-          'A focused reading of the self, career, money and partnership palaces, plus the current year, takes about ten minutes once the chart is calculated. The long part is learning what each star does in each room.',
+          'Yes. The chart grid labels this palace Life and the reading calls it Core Self. Other sites may use Life Palace or Ming Gong.',
       },
       {
-        question: 'Do I need to memorise all fourteen main stars?',
+        question: 'What if my birth time is missing?',
         answer:
-          'Not at first. Start with four or five that appear in your own chart, learn how they behave in two or three palaces, and expand from there.',
+          'Use the fictional chart to learn the layout. Your birth hour can change the palace positions; Zi Wei Insight does not guess a time or give a personal reading without one.',
       },
       {
-        question: 'Where should a beginner start?',
+        question: 'What if there is no major star in my Life Palace?',
         answer:
-          'With the chart calculation itself. If the input is wrong — especially the birth time — every later reading is built on a shifted grid, and no amount of interpretation fixes that.',
+          'An empty box is not a bad sign or a missing life area. Traditional readings look to the opposite palace for context. Leave that for a second pass rather than guessing.',
       },
     ],
     related: ['twelve-palaces', 'four-transformations'],

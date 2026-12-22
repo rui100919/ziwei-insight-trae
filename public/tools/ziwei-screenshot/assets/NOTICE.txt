@@ -1,0 +1,2 @@
+Tesseract.js 6.0.1; tesseract.js-core 6.0.0; English 4.0.0_best_int traineddata from @tesseract.js-data/eng 1.0.0. Distributed with the accompanying licenses. https://github.com/naptha/tesseract.js
+Chinese Simplified and Traditional 4.0.0_best_int models from @tesseract.js-data/chi_sim and @tesseract.js-data/chi_tra 1.0.0; same accompanying traineddata license.

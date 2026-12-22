@@ -1,0 +1,26 @@
+.readingHero { min-height: 100svh; }
+.readingInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(26px, 5vw, 78px);
+  padding-top: clamp(90px, 12vh, 160px);
+  padding-bottom: clamp(55px, 8vh, 106px);
+}
+.readingHero :global(.hero-sub) { margin-top: 20px; }
+.readingHero :global(.hero-actions) { margin-top: 24px; }
+@media (max-width: 850px) {
+  .readingHero { align-items: flex-start; min-height: 0; }
+  .readingInner { grid-template-columns: minmax(0,1fr); padding-top: 80px; padding-bottom: 38px; gap: 20px; }
+}
+@media (max-width: 600px) {
+  .readingInner { padding-top: 68px; padding-bottom: 26px; gap: 14px; }
+  .readingHero :global(.hero-title) { font-size: 30px; }
+  .readingHero :global(.hero-sub) { margin-top: 9px; }
+  .readingHero :global(.hero-actions) { margin-top: 12px; flex-direction: row; gap: 8px; }
+  .readingHero :global(.hero-actions .btn), .readingHero :global(.hero-actions .btn-ghost) {
+    width: auto; padding: 11px 13px; min-height: 44px;
+  }
+  .readingHero :global(.hero-copy > .eyebrow) { margin-bottom: 7px; }
+  .readingHero :global(.scroll-cue) { display: none; }
+}
