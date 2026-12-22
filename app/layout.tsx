@@ -70,13 +70,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={htmlLang} data-scroll-behavior="smooth">
       <body className="min-h-dvh bg-paper text-ink antialiased">
         {/* Plausible 埋点：仅当 NEXT_PUBLIC_PLAUSIBLE_DOMAIN 已配置时注入。
-            隐私友好，无需 GDPR 弹窗；出站链接追踪自动内置。 */}
+            隐私友好，无需 GDPR 弹窗；出站链接追踪自动内置。
+            用 lazyOnload 而非 afterInteractive：后者会让 Next 在 head 里插入
+            <link rel="preload" href="https://plausible.io/js/script.js">，
+            国内网络下这个跨域请求最慢可达 1s+，直接压住首屏。埋点不该抢 LCP。 */}
         {plausibleDomain && (
           <Script
             defer
             data-domain={plausibleDomain}
             src="https://plausible.io/js/script.js"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
         )}
         {/* 结构化数据：告诉搜索引擎这是一个站点与一个品牌实体，而不是无名新域。 */}

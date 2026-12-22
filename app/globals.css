@@ -1363,6 +1363,35 @@ footer {
   opacity: 1;
   transform: none;
 }
+/*
+ * 首屏（hero）例外：入场动效改由 CSS 直接播放，不再等 IntersectionObserver。
+ * 原来的 [data-reveal] 初始 opacity:0，要等 JS 下载、hydration、观察器回调、
+ * 再加 1s 过渡才可见；而 LCP 只统计「可见」的元素，首屏标题因此被推迟到
+ * hydration 之后，实测 P75 LCP 7.1s。改成 CSS 动画后，样式表就绪即开始绘制。
+ */
+.hero [data-reveal] {
+  opacity: 1;
+  transform: none;
+  animation: heroReveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero [data-reveal] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
 .hero-anim {
   opacity: 0;
   transform: translateY(24px);
