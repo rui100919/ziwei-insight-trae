@@ -31,7 +31,7 @@ export async function GET(request: Request) {
   const admin = createAdmin();
 
   // 定位本地订单
-  let orderQuery = admin.from('orders').select('id, status, user_id, checkout_session_id, amount, payment_provider, product_code, report_id');
+  let orderQuery = admin.from('orders').select('id, status, user_id, checkout_session_id, amount, payment_provider, product_code, report_id, provider_order_id');
   if (orderIdParam) orderQuery = orderQuery.eq('id', orderIdParam);
   else if (sessionId) orderQuery = orderQuery.eq('checkout_session_id', sessionId);
   const { data: order } = await orderQuery.maybeSingle();
@@ -83,10 +83,11 @@ export async function GET(request: Request) {
   }
 
   // Dodo 分支：Webhook 可能晚到或未配置，pending 时用 payment_id 主动核实并走同一发货校验。
+  const dodoPaymentId = order.provider_order_id || paymentId;
   if (provider === 'dodo' && order.status === 'pending' && order.payment_provider === 'dodo'
-      && paymentId && orderIdParam && isPaymentsConfigured()) {
+      && dodoPaymentId && orderIdParam && isPaymentsConfigured()) {
     try {
-      const payment = await getDodo().payments.retrieve(paymentId);
+      const payment = await getDodo().payments.retrieve(dodoPaymentId);
       await fulfillDodoPayment(payment, order.id);
       order.status = 'paid';
     } catch (err) {

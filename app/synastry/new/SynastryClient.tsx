@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { CityPicker } from '@/components/CityPicker';
 import { Starfield } from '@/components/oriental/Starfield';
 import { useLang } from '@/components/LangProvider';
+import { CheckoutBillingDialog, type CheckoutBillingFields } from '@/components/CheckoutBillingDialog';
 import { cityName, type City } from '@/lib/cities';
 import type { Lang } from '@/lib/i18n';
 import { SYNASTRY_UI, type FormStrings } from '@/lib/synastry/ui-strings';
@@ -310,6 +311,7 @@ export default function SynastryClient({ checkoutOpen = false }: { checkoutOpen?
 
   const [pay, setPay] = useState<Pay | null>(null);
   const [buying, setBuying] = useState(false);
+  const [billingOpen, setBillingOpen] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [actionErr, setActionErr] = useState('');
 
@@ -405,18 +407,23 @@ export default function SynastryClient({ checkoutOpen = false }: { checkoutOpen?
     router.push(`/auth?next=${encodeURIComponent('/synastry/new')}`);
   }
 
-  async function startCheckout() {
+  async function startCheckout(billing?: CheckoutBillingFields) {
     saveDraft();
     setBuying(true);
     setActionErr('');
-    trackEvent(E.CHECKOUT_STARTED, { provider: 'dodo', from: 'synastry' });
+    if (!billing) trackEvent(E.CHECKOUT_STARTED, { provider: 'dodo', from: 'synastry' });
     try {
       const res = await fetch('/api/dodo/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId: 'synastry_report' }),
+        body: JSON.stringify({ productId: 'synastry_report', ...billing }),
       });
       const data = await res.json().catch(() => null);
+      if (data?.error === 'BILLING_REQUIRED' && !billing) {
+        setBillingOpen(true);
+        return;
+      }
+
       if (res.ok && data?.url) {
         window.location.href = data.url as string;
         return;
@@ -486,6 +493,7 @@ export default function SynastryClient({ checkoutOpen = false }: { checkoutOpen?
 
   return (
     <div className="page">
+      {billingOpen && <CheckoutBillingDialog lang={lang} busy={buying} error={actionErr} onClose={() => setBillingOpen(false)} onContinue={billing => void startCheckout(billing)} />}
       <div className="page-bg" aria-hidden="true" />
       <Starfield />
 
@@ -626,7 +634,7 @@ export default function SynastryClient({ checkoutOpen = false }: { checkoutOpen?
                 {!generating && <span className="arw" aria-hidden="true">→</span>}
               </button>
             ) : pay.loggedIn ? (
-              <button className="btn" disabled={buying || !bothTimeKnown} onClick={startCheckout}>
+              <button className="btn" disabled={buying || !bothTimeKnown} onClick={() => void startCheckout()}>
                 {buying ? ui.generating : ui.unlockCta}
                 {!buying && <span className="arw" aria-hidden="true">→</span>}
               </button>

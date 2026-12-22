@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { demoStore, isDemoMode, type DemoUserProfile } from '@/lib/demo';
 import { t, normalizeLang, LANG_META, SUPPORTED_LANGS, type Lang } from '@/lib/i18n';
+import { formatChargedTotal } from '@/lib/checkout-receipt';
 import { useLang } from '@/components/LangProvider';
 import { StatusBadge } from '@/components/StatusBadge';
 import { PersonTabsDesktop } from '@/components/account/PersonTabsDesktop';
@@ -42,7 +43,11 @@ type Person = {
 };
 
 type Entitlement = { status: string };
-type Order = { id: string; amount: number; currency: string; status: string; created_at: string };
+type Order = { id: string; amount: number; currency: string; status: string; created_at: string; dodo_realtime_quote?: unknown };
+
+const orderExpired: Record<Lang, string> = {
+  zh: '已过期', en: 'Expired', es: 'Caducado', fr: 'Expiré', de: 'Abgelaufen', ja: '期限切れ', ko: '만료됨',
+};
 
 type AccountStrings = {
   welcomeBack: string; subtitle: string;
@@ -345,7 +350,10 @@ export default function AccountPage() {
         // 011 起权益按命盘发放：有任何未撤销的命盘权益也算已购，
         // 否则已付款用户在这里会被判成「未购买」。
         supabase.from('chart_entitlements').select('id').eq('user_id', user.id).is('revoked_at', null).limit(1).maybeSingle(),
-        supabase.from('orders').select('id, amount, currency, status, created_at').order('created_at', { ascending: false }),
+        supabase.from('orders').select('id, amount, currency, status, created_at, dodo_realtime_quote').order('created_at', { ascending: false })
+          .then(result => result.error?.code === '42703'
+            ? supabase.from('orders').select('id, amount, currency, status, created_at').order('created_at', { ascending: false })
+            : result),
         supabase.from('profiles').select('display_name, preferred_language, created_at').maybeSingle(),
         // 报告按「人」聚合：姓名 + 出生日期 + 地点相同的报告合成一个卡片。
         fetch('/api/account/persons').then((r) => (r.ok ? r.json() : { persons: [] })).catch(() => ({ persons: [] })),
@@ -490,10 +498,12 @@ export default function AccountPage() {
                     <div key={o.id} className="flex items-center justify-between gap-3 text-xs">
                       <span className="text-ink-muted">
                         {fmtDate(o.created_at, lang)}
-                        {' · '}{o.currency} {(o.amount).toFixed(2)}
+                        {' · '}{((o.status === 'paid' || o.status === 'refunded')
+                          ? formatChargedTotal(o.dodo_realtime_quote, LANG_META[lang].locale)
+                          : null) ?? `${o.currency} ${Number(o.amount).toFixed(2)}`}
                       </span>
                       <StatusBadge
-                        label={o.status === 'paid' ? s.orderPaid : o.status === 'refunded' ? s.orderRefunded : s.orderPending}
+                        label={o.status === 'paid' ? s.orderPaid : o.status === 'refunded' ? s.orderRefunded : o.status === 'expired' ? orderExpired[lang] : s.orderPending}
                         tone={o.status === 'paid' ? 'completed' : o.status === 'refunded' ? 'consumed' : 'reserved'}
                       />
                     </div>

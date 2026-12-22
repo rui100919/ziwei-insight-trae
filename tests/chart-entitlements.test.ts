@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
+import { FX_FEE_POLICY, matchesDodoAmount } from '../lib/dodo-amount';
 
 /**
  * 011 单命盘永久解锁的数据库层验收（本地临时 Postgres，不连接生产库）。
@@ -165,11 +166,11 @@ async function asAdmin(db: PGlite) {
   await db.exec(`select set_config('request.jwt.claim.sub', '', false)`);
 }
 
-async function fulfill(db: PGlite, orderId: string, paymentId: string) {
+async function fulfill(db: PGlite, orderId: string, paymentId: string, tax = 0) {
   await asRole(db, 'service_role');
   const res = await db.query<{ status: string }>(
     `select public.fulfill_checkout($1::uuid, $2::text, $3::numeric, $4::text, $5::numeric) as status`,
-    [orderId, paymentId, 9.99, 'USD', 0],
+    [orderId, paymentId, 9.99, 'USD', tax],
   );
   return res.rows[0].status;
 }
@@ -457,4 +458,65 @@ test('011 回滚脚本：可执行并恢复到账户级口径', async () => {
   );
   assert.equal(Number(fn.rows[0].n), 1);
   await db.close();
+});
+
+test('商家承担换汇费：韩元测试回调金额通过后仅解锁已购买的命盘', async () => {
+  const { db, buyerA, buyerB } = await boot();
+  try {
+    const orderId = await seedOrder(db, { userId: U_BUYER, chartId: buyerA.chart, reportId: buyerA.report });
+    const order = { id: orderId, userId: U_BUYER, currency: 'USD', productCode: 'full_report', productId: 'pdt_fx_test', expectedCents: 999 };
+    const callback = {
+      currency: 'KRW', total_amount: 14775, tax: 1343, settlement_currency: 'USD',
+      settlement_amount: 1057, settlement_tax: 96, discount_id: null, discounts: null,
+      metadata: { fx_fee_policy: FX_FEE_POLICY, order_id: orderId, user_id: U_BUYER, product_code: 'full_report' },
+      product_cart: [{ product_id: 'pdt_fx_test', quantity: 1, addons: [] }],
+    };
+    assert.equal(matchesDodoAmount(callback, order, 1057, 96), true);
+    assert.equal(await fulfill(db, orderId, 'pay_fx_krw_sandbox_fixture', 0.96), 'paid');
+    assert.equal((await chartView(db, U_BUYER, buyerA.report))?.full, true);
+    assert.equal((await chartView(db, U_BUYER, buyerB.report))?.full, false);
+  } finally {
+    await db.close();
+  }
+});
+
+test('bound EUR checkout: atomic order quote, one report grant, early refund and expired retry', async () => {
+  const { db, buyerA, buyerB } = await boot();
+  try {
+    for (const migration of ['012_legacy_credit.sql', '014_dodo_realtime_quotes.sql']) {
+      await db.exec(readFileSync('migrations/' + migration, 'utf8'));
+    }
+    const orderA = await seedOrder(db, { userId: U_BUYER, chartId: buyerA.chart, reportId: buyerA.report });
+    const orderB = await seedOrder(db, { userId: U_BUYER, chartId: buyerB.chart, reportId: buyerB.report });
+    for (const [order, suffix] of [[orderA, 'a'], [orderB, 'b']]) {
+      await db.query(
+        `update public.orders set checkout_session_id = $2, provider_order_id = $3, dodo_realtime_quote = $4::jsonb
+          where id = $1`, [order, 'cks_test_' + suffix, 'pay_test_' + suffix, JSON.stringify({ chargeCurrency: 'EUR', chargeTotalMinor: 1115 })],
+      );
+    }
+
+    // Refund arriving before the success event must block delivery.
+    await refund(db, 'pay_test_b');
+    await assert.rejects(() => fulfill(db, orderB, 'pay_test_b'), /ORDER_REFUNDED/);
+    await asRole(db, 'service_role');
+    const fulfillA = () => db.query<{ status: string }>(
+      `select public.fulfill_checkout($1::uuid, 'pay_test_a', 9.99, 'EUR', 1.78) as status`, [orderA],
+    );
+    assert.equal((await fulfillA()).rows[0].status, 'paid');
+    assert.equal((await fulfillA()).rows[0].status, 'already_paid');
+    await asAdmin(db);
+    assert.deepEqual((await db.query(`select chart_id from public.chart_entitlements where user_id = $1 and revoked_at is null`, [U_BUYER])).rows,
+      [{ chart_id: buyerA.chart }]);
+    await refund(db, 'pay_test_a');
+    await asAdmin(db);
+    assert.equal((await db.query(`select id from public.chart_entitlements where order_id = $1 and revoked_at is null`, [orderA])).rows.length, 0);
+
+    const expired = await seedOrder(db, { userId: U_BUYER, chartId: buyerB.chart, reportId: buyerB.report });
+    await assert.rejects(() => seedOrder(db, { userId: U_BUYER, chartId: buyerB.chart }), /orders_pending_chart_uidx/);
+    await db.query(`update public.orders set status = 'expired' where id = $1`, [expired]);
+    const retry = await seedOrder(db, { userId: U_BUYER, chartId: buyerB.chart, reportId: buyerB.report });
+    assert.notEqual(expired, retry);
+  } finally {
+    await db.close();
+  }
 });
