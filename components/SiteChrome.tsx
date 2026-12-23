@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { isDemoMode } from '@/lib/demo';
-import type { Lang } from '@/lib/i18n';
+import { t, type Lang } from '@/lib/i18n';
 import { useLang } from './LangProvider';
 import { WhatsAppConsult } from './WhatsAppShare';
 
@@ -51,6 +51,11 @@ export function SiteFooter() {
       <p>
         <Link href="/guides" className="underline decoration-line hover:text-gold">
           {f.guides}
+        </Link>
+        <span className="mx-2 text-line-strong">|</span>
+        {/* 合盘落地页此前没有站内入口（孤儿页），固定在页脚给一个入口 */}
+        <Link href="/synastry" className="underline decoration-line hover:text-gold">
+          {t(lang, 'navSynastry')}
         </Link>
         <span className="mx-2 text-line-strong">|</span>
         <Link href="/legal" className="underline decoration-line hover:text-gold">

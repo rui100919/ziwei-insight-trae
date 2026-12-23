@@ -1010,6 +1010,14 @@ export default function ReportPage() {
                 )}
               </article>
 
+              {/* 出盘结果页是「看完自己、再想看关系」的语义位置，给合盘落地页一个正文内链 */}
+              <p className="mt-8 text-center text-[12px] tracking-[0.04em]" style={{ color: 'var(--muted)' }}>
+                {t(lang, 'synastryFromReport')}{' '}
+                <Link href="/synastry" className="text-gold underline decoration-line hover:text-gold-soft">
+                  {t(lang, 'navSynastry')} →
+                </Link>
+              </p>
+
               <p className="fineprint report-foot">{isFull ? t(lang, 'disclaimer') : L('entitlement')}</p>
             </div>
           </section>
