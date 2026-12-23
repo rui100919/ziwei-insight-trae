@@ -549,6 +549,15 @@ section {
   inset: -10% 0 -10% 0;
   z-index: -3;
   background: url("/oriental/hero.jpg") center 40% / cover no-repeat;
+  /*
+   * 优先 AVIF（94KB，比 306KB 的 JPEG 小 69%）；不支持 image-set 或 AVIF 的
+   * 浏览器自动回落到上一行的 JPEG，不改变任何布局。
+   * 这层图叠了 0.78 透明度和暗化滤镜，画质余量充足。
+   */
+  background-image: image-set(
+    url("/oriental/hero.avif") type("image/avif"),
+    url("/oriental/hero.jpg") type("image/jpeg")
+  );
   opacity: 0.78;
   filter: saturate(0.68) contrast(1.08) brightness(0.66);
   will-change: transform;
