@@ -22,7 +22,7 @@ export async function GET() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) {
-    return NextResponse.json({ isDemo: false, paymentsEnabled, loggedIn: false, unlocked: false, synastryUnlocked: false });
+    return NextResponse.json({ isDemo: false, paymentsEnabled, provider: getPaymentProvider(), loggedIn: false, unlocked: false, synastryUnlocked: false });
   }
 
   // 011 起完整报告权益按命盘发放（chart_entitlements，写权限仅在 service_role）；

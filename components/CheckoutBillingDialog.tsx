@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { PaymentMethodBadges } from '@/components/PaymentMethodBadges';
 import { LANG_META, type Lang } from '@/lib/i18n';
 import { normalizeDodoPostalCode, requiresDodoPostalCode } from '@/lib/dodo-billing-postal';
 
@@ -77,6 +78,7 @@ export function CheckoutBillingDialog({ lang, busy, error, onClose, onContinue }
           <button type="submit" className="btn" disabled={busy || normalizedPostalCode === null} aria-busy={busy}>{send}</button>
         </div>
       </form>
+      <PaymentMethodBadges lang={lang} />
     </dialog>
   );
 }

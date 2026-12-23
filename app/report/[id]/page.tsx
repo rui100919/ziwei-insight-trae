@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { demoStore, isDemoMode } from '@/lib/demo';
 import { t, LANG_META, PALACE_LABELS, palaceName, isLang, type Lang } from '@/lib/i18n';
 import { useLang } from '@/components/LangProvider';
+import { PaymentMethodBadges } from '@/components/PaymentMethodBadges';
 import { CheckoutBillingDialog, pendingCheckoutMessage, type CheckoutBillingFields } from '@/components/CheckoutBillingDialog';
 import { StatusBadge } from '@/components/StatusBadge';
 import { ChartBoard } from '@/components/ChartBoard';
@@ -985,6 +986,7 @@ export default function ReportPage() {
                         </button>
                         <Link className="btn-ghost" href="/full-preview?v=3">{t(lang, 'lockedCtaSample')}</Link>
                       </div>
+                      {pay?.paymentsEnabled && pay.provider === 'dodo' && <PaymentMethodBadges lang={lang} />}
                       <p className="fine">{t(lang, 'buyPrice')}</p>
                       {!pay?.loggedIn && <p className="fine">{t(lang, 'lockedAnonHint')}</p>}
                       <p className="fine">{t(lang, 'buyTrust')}</p>

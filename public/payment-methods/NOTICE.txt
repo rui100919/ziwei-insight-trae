@@ -1,0 +1,9 @@
+Source: https://github.com/activemerchant/payment_icons/tree/3a96c594e626ae9f39d5656a23ed4c6afaa6782c
+Unmodified MIT-licensed SVG files; see LICENSE.txt. Payment marks are trademarks of their respective owners and identify configured payment methods, not endorsements.
+visa.svg: app/assets/images/payment_icons/visa.svg
+mastercard.svg: app/assets/images/payment_icons/master.svg
+apple-pay.svg: app/assets/images/payment_icons/apple_pay.svg
+google-pay.svg: app/assets/images/payment_icons/google_pay.svg
+amazon-pay.svg: app/assets/images/payment_icons/amazon.svg
+wechat-pay.svg: app/assets/images/payment_icons/wechatpay.svg
+alipay-hk.svg: app/assets/images/payment_icons/alipay_hk.svg

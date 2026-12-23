@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { PaymentMethodBadges } from '@/components/PaymentMethodBadges';
 import { PayPalButton } from '@/components/PayPalButton';
 import { Starfield } from '@/components/oriental/Starfield';
 import { CoverChart } from '@/components/oriental/CoverChart';
@@ -382,12 +383,13 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
               <PayPalButton onError={handlePayPalError} />
             )}
             {!pay.unlocked && pay.paymentsEnabled && (pay.provider === 'stripe' || pay.provider === 'dodo') && (
-              <button className="btn" disabled={buying} onClick={buy}>
+              pay.loggedIn ? <button className="btn" disabled={buying} onClick={buy}>
                 {buying ? L('redirecting') : t(lang, 'buyUnlock')}{!buying ? ' →' : ''}
-              </button>
+              </button> : <a className="btn" href={`/chart/new?lang=${lang}`}>{t(lang, 'previewUnlockCtaGen')} →</a>
             )}
             {!pay.paymentsEnabled && <p style={{ marginTop: 0 }}>{t(lang, 'buyUnavailable')}</p>}
           </div>
+          {!pay.unlocked && pay.paymentsEnabled && pay.provider === 'dodo' && <PaymentMethodBadges lang={lang} />}
           {(error || payError) && (
             <p style={{ color: '#d98a7a', marginTop: 18 }}>{error || payError}</p>
           )}

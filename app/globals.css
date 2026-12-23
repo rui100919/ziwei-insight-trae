@@ -5084,3 +5084,19 @@ footer {
     justify-content: center;
   }
 }
+
+/* Non-interactive payment acceptance marks, shown before hosted checkout. */
+.payment-method-badges {
+  margin: 20px auto 0;
+  max-width: 500px;
+  text-align: center;
+  color: var(--muted, #b7ac9c);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.payment-method-label { font-weight: 500; color: #e6cb92; margin-bottom: 10px; }
+.payment-method-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 5px; margin: 0 auto; }
+.payment-method-mark { flex: 0 0 65px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; line-height: 1.4; color: #eee6d8; }
+.payment-method-marks img { display: block; width: 48px; height: 30px; object-fit: contain; flex: 0 0 auto; }
+.payment-method-note { max-width: 400px; margin: 10px auto 0; color: rgba(244,238,225,.75); font-size: 12px; line-height: 1.5; }
+@media (max-width: 520px) { .payment-method-marks { max-width: 280px; } }

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { CityPicker } from '@/components/CityPicker';
 import { Starfield } from '@/components/oriental/Starfield';
 import { useLang } from '@/components/LangProvider';
+import { PaymentMethodBadges } from '@/components/PaymentMethodBadges';
 import { CheckoutBillingDialog, type CheckoutBillingFields } from '@/components/CheckoutBillingDialog';
 import { cityName, type City } from '@/lib/cities';
 import type { Lang } from '@/lib/i18n';
@@ -645,6 +646,8 @@ export default function SynastryClient({ checkoutOpen = false }: { checkoutOpen?
               </button>
             )}
           </div>
+
+          {!unlocked && !paymentsOff && checkoutOpen && pay.provider === 'dodo' && <PaymentMethodBadges lang={lang} />}
 
           {!pay.loggedIn && !paymentsOff && (unlocked || checkoutOpen) && (
             <p className="fine" style={{ marginTop: 14 }}>{ui.needLogin}</p>
