@@ -73,7 +73,7 @@ const FAQ = [
   {
     question: 'What if I do not know my exact birth time?',
     answer:
-      'You can still generate a chart, but the time affects the palace layout and several star placements. If you only know a rough window, treat the reading as provisional rather than precise.',
+      'Choose “Birth time uncertain” to see the facts that do not change with the birth hour and compare twelve possible time slots. Select the hour that best fits your recollection or life events before generating a reading. The candidates can help narrow down the possibilities, but cannot establish an exact birth time.',
   },
   {
     question: 'Why does the reading stop partway?',

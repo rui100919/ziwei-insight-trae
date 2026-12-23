@@ -2,7 +2,7 @@ import { calculateTrueSolarTime, resolveZiweiDayOffset, shiftGregorianDate } fro
 import { generateChart } from '@/lib/ziwei/algorithm';
 import type { BirthInfo, ZiweiChart } from '@/lib/ziwei/types';
 import { getTimezoneOffsetMinutes, isValidTimeZone } from '@/lib/time';
-import { isChinaDST, chinaDSTRange, chinaDSTSpan } from '@/lib/ziwei/dst-cn';
+import { isChinaDST, isChinaDSTForTimezone, chinaDSTRange, chinaDSTSpan } from '@/lib/ziwei/dst-cn';
 import type { Lang } from '@/lib/i18n';
 
 // 版本常量集中在 engine-version.ts，便于浏览器端计算缓存键时复用（不打包 iztro）。
@@ -188,11 +188,10 @@ export function buildChart(input: ChartInput, lang: Lang): BuiltChart {
     timeNote = timeNoteUnknown(lang);
   }
 
-  // 夏令时提示：仅判定、不自动改时间（遵循上游引擎口径）。
-  const inDST = isChinaDST(date.year, date.month, date.day);
-  const hasDST = input.timeKnown && inDST;
-  const dst = inDST ? chinaDSTNotice(date.year, date.month, date.day, lang) : null;
-  if (input.timeKnown && dst) timeNote += ` ${dst}`;
+  // 仅对中国大陆北京时间口径显示历史夏令时提醒。全球实际 IANA 偏移计算在上方，保持不变。
+  const hasDST = input.timeKnown && isChinaDSTForTimezone(input.timezone, date.year, date.month, date.day);
+  const dst = hasDST ? chinaDSTNotice(date.year, date.month, date.day, lang) : null;
+  if (dst) timeNote += ` ${dst}`;
 
   const birthInfo: BirthInfo = {
     ...chartDate,

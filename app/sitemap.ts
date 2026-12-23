@@ -54,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/synastry/me`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/synastry/new`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/guides/overseas-birth-time`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     ...guides,
     { url: `${base}/liunian/2026`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/liunian/2027`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },

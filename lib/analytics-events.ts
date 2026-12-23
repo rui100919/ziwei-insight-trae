@@ -5,7 +5,12 @@
 export const E = {
   PAGE_VIEW: 'page_view',
   CTA_CLICK: 'cta_click',
+  CHART_SUBMIT_ATTEMPT: 'chart_submit_attempt',
+  CHART_VALIDATION_FAILED: 'chart_validation_failed',
   CHART_STARTED: 'chart_started',
+  CHART_REQUEST_STARTED: 'chart_request_started',
+  CHART_REQUEST_FAILED: 'chart_request_failed',
+  CHART_CACHE_REUSED: 'chart_cache_reused',
   CHART_COMPLETED: 'chart_completed',
   SIGNUP_COMPLETED: 'signup_completed',
   EMAIL_VERIFIED: 'email_verified',

@@ -70,6 +70,34 @@ export function isChinaDST(year: number, month: number, day: number): boolean {
   return false;
 }
 
+/**
+ * The mainland historical table applies to Beijing clock time (Asia/Shanghai),
+ * not every country that shares UTC+08:00. GeoNames uses Asia/Shanghai for
+ * most mainland Chinese cities; these four IANA backward links share its rules.
+ * Asia/Urumqi/Asia/Kashgar are Xinjiang local time, not Beijing clock time.
+ * Do not infer a timezone from a city label, longitude or numeric offset.
+ */
+const MAINLAND_CLOCK_TIMEZONES = new Set([
+  'asia/shanghai', 'asia/chongqing', 'asia/chungking', 'asia/harbin', 'prc',
+]);
+
+export function isChinaDSTForTimezone(timezone: unknown, year: number, month: number, day: number): boolean {
+  if (typeof timezone !== 'string' || !MAINLAND_CLOCK_TIMEZONES.has(timezone.toLowerCase())) return false;
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return false;
+  // Existing table stays unchanged; protect legacy report metadata from impossible dates.
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return false;
+  return isChinaDST(year, month, day);
+}
+
+/** Report display only: require an explicitly known hour and stored timezone/date.
+ * Old reports missing these fields must not acquire an invented DST caveat. */
+export function profileHasChinaDST(profile?: { timezone?: unknown; birthDate?: unknown; timeKnown?: unknown } | null): boolean {
+  if (profile?.timeKnown !== true || typeof profile.birthDate !== 'string') return false;
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(profile.birthDate);
+  return m ? isChinaDSTForTimezone(profile.timezone, Number(m[1]), Number(m[2]), Number(m[3])) : false;
+}
+
 /** 该年是否在夏令时表内（用于表单在用户选年份时就提前提示，不必等排完盘）。 */
 export function isChinaDSTYear(year: number): boolean {
   return XLS_CN.some(([y]) => y === year);

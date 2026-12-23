@@ -50,6 +50,16 @@ export default function GuidesPage() {
         </p>
 
         <section className="guide-section">
+          <h2>排盘方法</h2>
+          <Link className="guide-card" href="/guides/overseas-birth-time">
+            <span className="body">
+              <span className="nm">海外出生怎么排紫微斗数？</span>
+              <span className="tt">新加坡、马来西亚、欧美的当地钟表时间、时区与夏令时。</span>
+            </span>
+          </Link>
+        </section>
+
+        <section className="guide-section">
           <h2>十二宫</h2>
           <div className="guide-grid">
             {PALACE_GUIDES.map((guide, i) => (

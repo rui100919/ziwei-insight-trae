@@ -9,6 +9,7 @@ import { isDemoMode, generateDemoReading, DEMO, type DemoReport } from '@/lib/de
 import { checkRateLimit, clientKey } from '@/lib/rate-limit';
 import { toPreviewChart } from '@/lib/chart-preview';
 import { isLang, type Lang } from '@/lib/i18n';
+import { scheduleChartMetric } from '@/lib/chart-daily-metrics';
 
 export const runtime = 'nodejs';
 
@@ -38,6 +39,10 @@ export async function POST(request: Request) {
     );
   }
 
+  // Set only after the anonymous engine has validated and built a real chart.
+  // Each request schedules at most one aggregate write (including failures).
+  let anonymousValidLanguage: Lang | null = null;
+  let anonymousCompleted = false;
   try {
     const body = await request.json() as ChartInput & {
       lang?: Lang;
@@ -133,6 +138,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'TIME_UNKNOWN' }, { status: 400 });
       }
       const built = buildChart(input, lang);
+      anonymousValidLanguage = lang;
       const facts = chartFacts(built.chart, built.timeNote, lang, built.timeStatus, built.hasDST);
       const label = body.profileLabel || DEFAULT_PROFILE_LABEL[lang];
       const report: DemoReport = {
@@ -156,7 +162,9 @@ export async function POST(request: Request) {
           gender: input.gender,
         },
       };
-      return NextResponse.json({ reportId: report.id, report, anonymous: true });
+      const response = NextResponse.json({ reportId: report.id, report, anonymous: true });
+      anonymousCompleted = true;
+      return response;
     }
 
     if (!body.idempotencyKey || body.idempotencyKey.length < 8) {
@@ -360,5 +368,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'INVALID_TIMEZONE' }, { status: 400 });
     }
     return NextResponse.json({ error: 'SERVER_ERROR', detail }, { status: 500 });
+  } finally {
+    if (anonymousValidLanguage !== null) {
+      scheduleChartMetric(
+        anonymousCompleted ? 'anonymous_known_completed' : 'anonymous_known_failed_after_validation',
+        anonymousValidLanguage,
+      );
+    }
   }
 }

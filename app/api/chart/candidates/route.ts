@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { candidateCharts, type CandidateInput } from '@/lib/ziwei/candidates';
 import { checkRateLimit, clientKey } from '@/lib/rate-limit';
 import { isLang, type Lang } from '@/lib/i18n';
+import { scheduleChartMetric } from '@/lib/chart-daily-metrics';
 
 export const runtime = 'nodejs';
 
@@ -34,7 +35,10 @@ export async function POST(request: Request) {
       gender: body.gender === 'female' ? 'female' : 'male',
     }, lang);
 
-    return NextResponse.json({ candidates });
+    const response = NextResponse.json({ candidates });
+    // This endpoint is one request in the unknown-time flow; count here only.
+    scheduleChartMetric('unknown_candidates_served', lang);
+    return response;
   } catch (error) {
     const detail = error instanceof Error ? error.message : 'UNKNOWN';
     if (detail === 'INVALID_TIMEZONE' || detail === 'INVALID_DATE' || detail === 'INVALID_TIME') {

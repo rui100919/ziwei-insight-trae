@@ -17,7 +17,7 @@ import { WhatsAppShare } from '@/components/WhatsAppShare';
 import { trackEvent, E } from '@/lib/analytics';
 import { palaceChoices, buildPalaceTeaser } from '@/lib/palace-teaser';
 import { composeCaveats, type CaveatTimeStatus } from '@/lib/caveats';
-import { isChinaDST } from '@/lib/ziwei/dst-cn';
+import { profileHasChinaDST } from '@/lib/ziwei/dst-cn';
 import type { ChartView } from '@/lib/chart-preview';
 
 type Profile = {
@@ -422,8 +422,7 @@ export default function ReportPage() {
     const timeStatus: CaveatTimeStatus = p?.timeKnown === false
       ? 'unknown'
       : p?.timezone ? 'corrected' : 'clock';
-    const m = p?.birthDate?.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-    const hasDST = m ? isChinaDST(Number(m[1]), Number(m[2]), Number(m[3])) : false;
+    const hasDST = profileHasChinaDST(p);
     return composeCaveats(lang, { timeStatus, hasDST });
   })();
   const sections = report?.content && !timeUnknown

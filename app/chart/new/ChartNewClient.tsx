@@ -18,6 +18,7 @@ import {
   type EventKind, type EventYearFact,
 } from '@/lib/ziwei/event-types';
 import { trackEvent, E } from '@/lib/analytics';
+import { chartRequestFailure, chartValidationFailure } from '@/lib/chart-funnel';
 
 /** 四化的短名。中文/日文沿用「天梁化禄」的写法，其他语言用罗马字或韩文。 */
 const HUA_SHORT: Record<Lang, Record<string, string>> = {
@@ -233,6 +234,7 @@ export default function NewChartPage() {
 
   // 未登录访客：不跳登录页，直接排盘拿基础解读（报告存本地 localStorage）。
   const [anonymous, setAnonymous] = useState(false);
+  const [authResolved, setAuthResolved] = useState(false);
 
   const [busy, setBusy] = useState(false);
   const [stage, setStage] = useState(0);
@@ -260,6 +262,7 @@ export default function NewChartPage() {
       setMode('new');
     }
     if (isDemoMode()) {
+      setAuthResolved(true);
       if (!demoStore.getUser()) demoStore.setUser({ id: 'demo-user', email: 'demo@example.com' });
       const list = demoStore.getBirthProfiles();
       setProfiles(list);
@@ -270,6 +273,7 @@ export default function NewChartPage() {
     }
     const supabase = createClient();
     supabase.auth.getUser().then(async ({ data }) => {
+      setAuthResolved(true);
       if (!data.user) {
         // 未登录：不拦登录，直接排盘拿基础解读。
         // 默认必须是空白表单——不预选任何档案，也不显示未标注来源的出生资料；
@@ -485,6 +489,25 @@ export default function NewChartPage() {
     setBusy(true); setError('');
     // 出生时辰未定：不排盘、不出解读、不进入购买，只展示能确定的信息。
     const hourKnown = mode === 'select' ? selectedProfile?.timeKnown !== false : timeKnown;
+    const funnelProps = {
+      mode,
+      time_known: mode === 'new' ? String(timeKnown) : 'select',
+      save_profile: mode === 'new' ? String(saveAsProfile) : 'skip',
+      report_kind: fullMode ? 'full' : 'basic',
+      flow: hourKnown ? 'chart' : 'time_candidates',
+    };
+    trackEvent(E.CHART_SUBMIT_ATTEMPT, funnelProps);
+    const invalid = chartValidationFailure({ mode, selectedId, birthDate, birthPlace, timezone, cityPicked, longitude });
+    if (invalid) {
+      trackEvent(E.CHART_VALIDATION_FAILED, { ...funnelProps, reason: invalid });
+      const message = invalid === 'profile_required' ? s.errChooseProfile
+        : invalid === 'birth_date_invalid' ? t(lang, 'chartBirthDateInvalid')
+        : invalid === 'place_timezone_required' ? s.errPlaceTimezone
+        : t(lang, 'pickCityRequired');
+      setError(message);
+      setBusy(false);
+      return;
+    }
     if (!hourKnown) {
       await loadTimeFacts();
       return;
@@ -495,16 +518,13 @@ export default function NewChartPage() {
       router.replace('/auth?next=%2Fchart%2Fnew%3Ffull%3D1');
       return;
     }
-    trackEvent(E.CHART_STARTED, {
-      mode,
-      time_known: mode === 'new' ? String(timeKnown) : 'select',
-      save_profile: mode === 'new' ? String(saveAsProfile) : 'skip',
-    });
+    // A valid chart attempt, not an empty/invalid form or uncertain-time candidate lookup.
+    // Local and server cache hits count as successful chart completions with a separate cache marker.
+    trackEvent(E.CHART_STARTED, funnelProps);
     try {
       const payload: Record<string, unknown> = { lang, idempotencyKey };
 
       if (mode === 'select') {
-        if (!selectedId) { setError(s.errChooseProfile); setBusy(false); return; }
         if (anonymous && selectedProfile) {
           // 匿名访客没有服务端档案可查，直接把本地档案展开成完整出生资料。
           Object.assign(payload, {
@@ -521,10 +541,6 @@ export default function NewChartPage() {
           payload.profileId = selectedId;
         }
       } else {
-        if (!birthDate || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) { setError(t(lang, 'birthDateRequired')); setBusy(false); return; }
-        if (!birthPlace || !timezone) { setError(s.errPlaceTimezone); setBusy(false); return; }
-        // 只打字没选中城市时 longitude 为空，真太阳时校正会静默失效，这里必须拦下。
-        if (!cityPicked && longitude === '') { setError(t(lang, 'chooseCityHint')); setBusy(false); return; }
         Object.assign(payload, {
           birthDate, birthTime, timeKnown, birthPlace, timezone,
           longitude: longitude === '' ? null : Number(longitude),
@@ -558,12 +574,16 @@ export default function NewChartPage() {
             };
         const cached = demoStore.findReportByCacheKey(chartCacheKey(source), lang);
         if (cached) {
+          const resultProps = { ...funnelProps, cache: 'local', demo: String(isDemoMode() ? 'demo' : false), anonymous: String(anonymous) };
+          trackEvent(E.CHART_CACHE_REUSED, resultProps);
+          trackEvent(E.CHART_COMPLETED, resultProps);
           setBusy(false);
           router.push(`/report/${cached.id}?v=4`);
           return;
         }
       }
 
+      trackEvent(E.CHART_REQUEST_STARTED, funnelProps);
       const res = await fetch(fullMode ? '/api/reading/full' : '/api/reading', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -571,6 +591,7 @@ export default function NewChartPage() {
       });
       const data = await res.json();
       if (!res.ok) {
+        trackEvent(E.CHART_REQUEST_FAILED, { ...funnelProps, reason: chartRequestFailure(data.error), status: res.status });
         if (data.error === 'NEED_LOGIN') {
           // 已填的出生资料带到登录后继续用，不在这一步丢掉。
           saveChartDraft();
@@ -583,6 +604,12 @@ export default function NewChartPage() {
         else if (data.error === 'INVALID_TIMEZONE') setError(t(lang, 'invalidTimezone'));
         else if (data.error === 'TIME_UNKNOWN') setError(t(lang, 'timeUnknownError'));
         else setError(t(lang, 'errorGeneric'));
+        return;
+      }
+      // An HTTP success without a report cannot truthfully be counted as a completion.
+      if (typeof data.reportId !== 'string' || !data.reportId) {
+        trackEvent(E.CHART_REQUEST_FAILED, { ...funnelProps, reason: 'missing_report' });
+        setError(t(lang, 'errorGeneric'));
         return;
       }
       // 演示模式 / 匿名访客：报告只在本地保存，服务端不落库、不占免费额度。
@@ -600,12 +627,17 @@ export default function NewChartPage() {
         demoStore.addReport(data.report as DemoReport);
         if (data.demo) demoStore.consumeEntitlement();
       }
-      trackEvent(E.CHART_COMPLETED, {
-        demo: String(data.demo ?? false),
-        anonymous: String(data.anonymous ?? false),
-      });
+      const resultProps = {
+        ...funnelProps,
+        cache: data.cached === true ? 'server' : 'none',
+        demo: String(data.demo === 'demo' ? 'demo' : data.demo === true),
+        anonymous: String(data.anonymous === true),
+      };
+      if (data.cached === true) trackEvent(E.CHART_CACHE_REUSED, resultProps);
+      trackEvent(E.CHART_COMPLETED, resultProps);
       router.push(`/report/${data.reportId}?v=4`);
     } catch {
+      trackEvent(E.CHART_REQUEST_FAILED, { ...funnelProps, reason: 'unexpected_error' });
       setError(t(lang, 'errorGeneric'));
     } finally {
       setBusy(false);
@@ -1052,7 +1084,7 @@ export default function NewChartPage() {
               <div className="sheet-actions">
                 <button
                   className="btn w-full"
-                  disabled={busy || (mode === 'select' ? !selectedId : !birthDate || !birthPlace || !timezone)}
+                  disabled={busy}
                   onClick={submit}
                 >
                   {busy ? t(lang, 'generating') : submitUnknown ? t(lang, 'submitTimeFacts') : t(lang, 'submit')}
@@ -1084,7 +1116,7 @@ export default function NewChartPage() {
                     </button>
                   </div>
                 ) : error ? (
-                  <p className="form-err">{error}</p>
+                  <p className="form-err" role="alert">{error}</p>
                 ) : null}
 
                 {/* 时辰未定：只列「已经能确定」的信息，说明为什么不解读、不收费，并给出补时辰的路。 */}
@@ -1430,7 +1462,7 @@ export default function NewChartPage() {
                   </div>
                 )}
 
-                <p className="fine">{t(lang, 'chartFinePrint')}</p>
+                <p className="fine">{!fullMode && (anonymous || !authResolved || isDemoMode()) ? s.freeNote : t(lang, 'chartFinePrint')}</p>
               </div>
             </div>
           </section>
