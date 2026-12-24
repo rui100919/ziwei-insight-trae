@@ -39,7 +39,7 @@ const STEPS = [
   {
     idx: '03',
     title: 'Read the summary',
-    body: 'You get the chart plus an excerpt of the reading, covering the core self and how you tend to work. The full basic reading opens after a free account.',
+    body: 'You get the chart plus an excerpt of the reading, covering the core self and how you tend to work. You can generate the basic interpretation without an account; sign in to save it or unlock the full report.',
   },
 ];
 
@@ -63,7 +63,7 @@ const FAQ = [
   {
     question: 'Is the chart really free?',
     answer:
-      'Yes. The chart and an excerpt of the reading are free and require no account. Reading the full basic interpretation requires a free account, which needs an email address only.',
+      'Yes. The chart and basic reading are free without an account. Sign in to save your reading or unlock the detailed report.',
   },
   {
     question: 'Do you store my birth details?',
@@ -78,7 +78,7 @@ const FAQ = [
   {
     question: 'Why does the reading stop partway?',
     answer:
-      'The excerpt is deliberately short. Registering unlocks the rest of the basic reading; paid reports add the full palace-by-palace interpretation and the twelve decade cycles.',
+      'The free reading is intentionally concise. A paid report adds the complete palace-by-palace interpretation and the twelve decade cycles.',
   },
 ];
 
@@ -137,13 +137,13 @@ export default function FreeZiWeiChartPage() {
           </p>
 
           <div className="guide-screen-cta">
-            <Link href="/chart/new" className="btn">
+            <Link href="/chart/new?lang=en" className="btn">
               Get your free chart
               <span className="arw" aria-hidden="true">
                 →
               </span>
             </Link>
-            <Link className="btn-ghost" href="/full-preview">
+            <Link className="btn-ghost" href="/full-preview?lang=en">
               See a sample reading first
             </Link>
           </div>
@@ -186,10 +186,10 @@ export default function FreeZiWeiChartPage() {
           </section>
 
           <section className="guide-section">
-            <h2>Why some of it requires an account</h2>
+            <h2>What requires an account?</h2>
             <p>
-              The chart and an excerpt are free without an account. The full basic reading needs a free account so
-              that it can be saved and reopened; paid reports go further, with the complete palace-by-palace
+              The chart and basic reading are free without an account. Sign in if you want to save it to your account;
+              paid reports go further, with the complete palace-by-palace
               interpretation and the twelve decade cycles, for a one-time fee.
             </p>
             <p>
@@ -221,7 +221,7 @@ export default function FreeZiWeiChartPage() {
               <h2>Calculate your chart</h2>
               <p>Date, time, city. The chart appears in about a minute, and no account is needed to see it.</p>
             </div>
-            <Link href="/chart/new" className="btn">
+            <Link href="/chart/new?lang=en" className="btn">
               Start
               <span className="arw" aria-hidden="true">
                 →
@@ -232,6 +232,12 @@ export default function FreeZiWeiChartPage() {
           <nav className="guide-related" aria-label="Related reading">
             <p className="eyebrow">Keep reading</p>
             <ul>
+              <li>
+                <Link href="/synastry?lang=en">
+                  <span className="nm">Chinese astrology compatibility</span>
+                  <span className="tt">Compare two birth charts with a free relationship preview.</span>
+                </Link>
+              </li>
               <li>
                 <Link href="/en/what-is-zi-wei-dou-shu">
                   <span className="nm">What is Zi Wei Dou Shu?</span>

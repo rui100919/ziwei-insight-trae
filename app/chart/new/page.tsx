@@ -15,7 +15,7 @@ const META: Record<Lang, { title: string; description: string }> = {
   en: {
     title: 'Free Zi Wei Dou Shu Chart Calculator · No Sign-up',
     description:
-      'Enter your birth date, time and place to calculate your Zi Wei Dou Shu (Purple Star Astrology) chart with an open-source engine. See the twelve palaces and core stars free — no sign-up needed.',
+      'Calculate your Zi Wei Dou Shu (Purple Star Astrology) birth chart for free. See the twelve palaces, core stars and a basic reading in plain English. No sign-up needed.',
   },
   es: {
     title: 'Carta de Zi Wei Dou Shu gratis · sin registro',

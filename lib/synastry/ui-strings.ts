@@ -17,9 +17,9 @@ export const SYNASTRY_META: Record<Lang, {
 }> = {
   zh: {
     landing: {
-      title: '紫微斗数合盘 · 两张命盘的结构解读',
+      title: '紫微斗数合盘 · 免费看缘分与相处模式',
       description:
-        '输入两个人的出生资料，用紫微斗数五个维度看双方的相处结构：命宫契合、夫妻宫互参、福德宫、地支关系与四化互参。免费预览，完整报告 $14.99 一次解锁。',
+        '输入两个人的出生日期、时间和地点，从紫微斗数观察沟通方式、伴侣期待和相处节奏，不用注册即可免费预览。不是关系判决。',
     },
     form: {
       title: '填写合盘资料 · 紫微斗数合盘',
@@ -29,9 +29,9 @@ export const SYNASTRY_META: Record<Lang, {
   },
   en: {
     landing: {
-      title: 'Zi Wei Synastry · How Two Charts Fit Together',
+      title: 'Chinese Astrology Compatibility · Zi Wei Dou Shu',
       description:
-        'Enter two sets of birth details and read the relationship structure across five Zi Wei dimensions: Life Palace, Spouse Palace, Fortune Palace, branch relations and the four transformations. Free preview, full report $14.99 one-time.',
+        'Compare two Zi Wei Dou Shu birth charts for relationship compatibility. Explore communication, partner expectations and emotional rhythms. Free preview; no account needed.',
     },
     form: {
       title: 'Synastry Birth Details · Zi Wei Synastry',
@@ -202,12 +202,12 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
   zh: {
     landing: {
       eyebrow: '合盘',
-      title: '合盘：两张命盘的结构关系',
+      title: '紫微斗数合盘：看看你们如何相处',
       intro:
-        '合盘不是判断两个人会不会在一起，而是把两张盘的命宫、夫妻宫、福德宫、地支关系与四化并排放在一起，看哪些地方顺着走、哪些地方需要提前约定做法。',
+        '两个人的相处方式、对伴侣的期待、处理情绪的节奏，哪里容易合得来，哪里需要多沟通？输入双方出生资料，先免费看看合盘结果，无需注册。',
       whatTitle: '合盘在看什么',
       whatBody:
-        '同一件事，两个人默认的做法常常不同。合盘把这种差异拆成五个可以指认的结构，给出具体的相处动作，而不是一句结论。',
+        '例如吵架后，一方想马上说清楚，另一方想先独处冷静。合盘从命宫、夫妻宫、福德宫等五个传统维度观察这类差异，给出可以尝试的相处建议，而不是判断两人应该在一起还是分开。',
       dimsTitle: '五个维度',
       dims: [
         { name: '命宫契合', line: '两人的性格主轴是否同频，沟通成本有多高。' },
@@ -232,7 +232,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
         '界面支持七种语言；报告正文目前提供中文与英文',
       ],
       disclaimer: '本报告只描述两张命盘的结构关系，不预测关系结果，也不构成任何决策建议。',
-      primaryCta: '开始合盘',
+      primaryCta: '免费开始合盘',
       chartCta: '先排自己的命盘',
       sampleCta: '看完整报告样品',
     },
@@ -310,12 +310,12 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
   en: {
     landing: {
       eyebrow: 'Synastry',
-      title: 'Synastry: how two charts fit together',
+      title: 'Chinese Astrology Compatibility',
       intro:
-        'A synastry reading is not a verdict on whether a relationship lasts. It places both charts side by side — Life Palace, Spouse Palace, Fortune Palace, branch relations and the four transformations — and shows where you flow and where you need to agree on a method in advance.',
+        'Compare your birth chart with your partner’s using Zi Wei Dou Shu. See how your communication styles, expectations and ways of recharging might differ. Start with a free preview; no account needed.',
       whatTitle: 'What a synastry reading looks at',
       whatBody:
-        'Two people rarely default to the same way of handling the same situation. The reading separates that difference into five structures you can point to, and gives concrete ways to act instead of a single conclusion.',
+        'For example, after an argument one person may want to talk immediately while the other needs time alone. The reading uses five traditional chart relationships to explore patterns like this and suggests ways to talk about them. It does not decide whether you should stay together.',
       dimsTitle: 'Five dimensions',
       dims: [
         { name: 'Life Palace fit', line: 'Whether your core temperaments run at the same pace, and how much translation communication needs.' },
@@ -341,7 +341,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       ],
       disclaimer:
         'This report describes structural relationships between two charts. It does not predict outcomes and is not advice.',
-      primaryCta: 'Start the synastry reading',
+      primaryCta: 'Check compatibility for free',
       chartCta: 'Chart your own first',
       sampleCta: 'See a sample full report',
     },
@@ -421,12 +421,12 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
   es: {
     landing: {
       eyebrow: 'Sinastría',
-      title: 'Sinastría: cómo encajan dos cartas',
+      title: 'Compatibilidad en la astrología china',
       intro:
-        'La sinastría no decide si una relación va a durar. Coloca las dos cartas lado a lado —Palacio de la Vida, Palacio del Cónyuge, Palacio de la Fortuna, relaciones de ramas y las cuatro transformaciones— y muestra dónde fluye y dónde conviene acordar un método de antemano.',
+        'Compara las cartas de nacimiento de dos personas con Zi Wei Dou Shu. Explora cómo os comunicáis, qué esperáis de la relación y cómo recuperáis la calma. Empieza con una vista previa gratuita, sin cuenta.',
       whatTitle: 'Qué mira una sinastría',
       whatBody:
-        'Dos personas rara vez reaccionan igual ante la misma situación. La lectura separa esa diferencia en cinco estructuras identificables y propone formas concretas de actuar en lugar de una conclusión.',
+        'Por ejemplo, después de una discusión, una persona quiere hablar de inmediato y la otra necesita un rato a solas. La lectura explora diferencias como esta a través de cinco dimensiones tradicionales; no decide el futuro de la relación.',
       dimsTitle: 'Cinco dimensiones',
       dims: [
         { name: 'Encaje del Palacio de la Vida', line: 'Si los temperamentos van al mismo ritmo y cuánta traducción necesita la comunicación.' },
@@ -452,7 +452,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       ],
       disclaimer:
         'Este informe describe relaciones estructurales entre dos cartas. No predice resultados ni constituye un consejo.',
-      primaryCta: 'Empezar la sinastría',
+      primaryCta: 'Ver compatibilidad gratis',
       chartCta: 'Primero tu propia carta',
       sampleCta: 'Ver un informe de ejemplo',
     },
@@ -532,12 +532,12 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
   fr: {
     landing: {
       eyebrow: 'Synastrie',
-      title: 'Synastrie : comment deux thèmes s’accordent',
+      title: 'Compatibilité en astrologie chinoise',
       intro:
-        'La synastrie ne dit pas si une relation va durer. Elle place les deux thèmes côte à côte — palais de la Vie, palais du Conjoint, palais de la Fortune, relations de branches et les quatre transformations — et montre où ça coule et où il faut convenir d’une méthode à l’avance.',
+        'Comparez deux thèmes de naissance avec le Zi Wei Dou Shu. Explorez vos façons de communiquer, vos attentes et vos rythmes émotionnels. Commencez par un aperçu gratuit, sans compte.',
       whatTitle: 'Ce que regarde une synastrie',
       whatBody:
-        'Deux personnes réagissent rarement de la même façon à la même situation. La lecture sépare cet écart en cinq structures identifiables et propose des façons d’agir concrètes plutôt qu’une conclusion.',
+        'Par exemple, après une dispute, l’un veut en parler immédiatement, tandis que l’autre a besoin d’un moment seul. La lecture explore ces différences selon cinq dimensions traditionnelles, sans décider de l’avenir de la relation.',
       dimsTitle: 'Cinq dimensions',
       dims: [
         { name: 'Accord du palais de la Vie', line: 'Si les tempéraments vont au même rythme et combien de traduction demande la communication.' },
@@ -563,7 +563,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       ],
       disclaimer:
         'Ce rapport décrit les relations structurelles entre deux thèmes. Il ne prédit aucun résultat et ne constitue pas un conseil.',
-      primaryCta: 'Commencer la synastrie',
+      primaryCta: 'Voir la compatibilité gratuitement',
       chartCta: 'D’abord votre propre thème',
       sampleCta: 'Voir un rapport d’exemple',
     },
@@ -643,12 +643,12 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
   de: {
     landing: {
       eyebrow: 'Synastrie',
-      title: 'Synastrie: wie zwei Horoskope zusammenpassen',
+      title: 'Kompatibilität in der chinesischen Astrologie',
       intro:
-        'Synastrie entscheidet nicht, ob eine Beziehung hält. Sie stellt beide Horoskope nebeneinander — Lebenspalast, Partnerpalast, Glückspalast, Zweigbeziehungen und die vier Wandlungen — und zeigt, wo es läuft und wo ihr vorher eine Methode vereinbaren solltet.',
+        'Vergleiche zwei Geburtshoroskope mit Zi Wei Dou Shu. Entdecke Unterschiede in Kommunikation, Erwartungen an die Partnerschaft und emotionalem Rhythmus. Starte kostenlos und ohne Konto.',
       whatTitle: 'Was eine Synastrie betrachtet',
       whatBody:
-        'Zwei Menschen reagieren selten gleich auf dieselbe Situation. Die Deutung trennt diesen Unterschied in fünf benennbare Strukturen und gibt konkrete Handlungsweisen statt eines Urteils.',
+        'Nach einem Streit möchte eine Person vielleicht sofort reden, während die andere erst Zeit für sich braucht. Die Deutung betrachtet solche Unterschiede anhand von fünf traditionellen Dimensionen, ohne über die Zukunft der Beziehung zu urteilen.',
       dimsTitle: 'Fünf Dimensionen',
       dims: [
         { name: 'Passung des Lebenspalasts', line: 'Ob die Kerntemperamente im selben Takt laufen und wie viel Übersetzung die Kommunikation braucht.' },
@@ -674,7 +674,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
       ],
       disclaimer:
         'Dieser Bericht beschreibt strukturelle Beziehungen zwischen zwei Horoskopen. Er sagt keinen Ausgang voraus und ist keine Beratung.',
-      primaryCta: 'Synastrie starten',
+      primaryCta: 'Kompatibilität kostenlos prüfen',
       chartCta: 'Erst das eigene Horoskop',
       sampleCta: 'Beispielbericht ansehen',
     },
@@ -754,12 +754,12 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
   ja: {
     landing: {
       eyebrow: '相性鑑定',
-      title: '相性鑑定：二つの命盤の構造',
+      title: '紫微斗数で二人の相性を読み解く',
       intro:
-        '相性鑑定は「付き合うべきか」を決めるものではありません。二つの命盤の命宮・夫妻宮・福徳宮・地支の関係・四化を並べ、どこが自然に進み、どこに前もってやり方を決めておくべきかを示します。',
+        '紫微斗数で二人の命盤を比較し、会話の仕方、相手への期待、感情を整えるペースの違いを見てみましょう。登録不要の無料プレビューから始められます。',
       whatTitle: '相性鑑定が見るもの',
       whatBody:
-        '同じ出来事でも、二人の既定の対応はしばしば異なります。その差を五つの指し示せる構造に分け、結論ではなく具体的な関わり方を示します。',
+        '例えば、けんかの後すぐ話し合いたい人と、一人で気持ちを落ち着かせたい人がいます。このような違いを五つの伝統的な観点から読み解きます。関係の結末を決めるものではありません。',
       dimsTitle: '五つの軸',
       dims: [
         { name: '命宮の噛み合い', line: '性格の主轴が同じテンポか、意思疎通にどれだけ翻訳が要るか。' },
@@ -784,7 +784,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
         '画面は七言語に対応。本文は現在、中国語と英語で提供しています',
       ],
       disclaimer: '本レポートは二つの命盤の構造的な関係を述べるもので、結果を予測せず、助言でもありません。',
-      primaryCta: '相性鑑定をはじめる',
+      primaryCta: '無料で相性を見る',
       chartCta: 'まず自分の命盤を出す',
       sampleCta: '完全版レポートのサンプルを見る',
     },
@@ -864,12 +864,12 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
   ko: {
     landing: {
       eyebrow: '궁합',
-      title: '궁합: 두 명반의 구조 읽기',
+      title: '자미두수로 보는 두 사람의 궁합',
       intro:
-        '궁합은 두 사람이 함께해야 하는지를 판정하지 않습니다. 두 명반의 명궁, 부처궁, 복덕궁, 지지 관계, 사화를 나란히 놓고 어디가 자연스럽게 흐르고 어디에 미리 방식을 정해야 하는지 보여 줍니다.',
+        '자미두수로 두 사람의 명반을 비교해 소통 방식, 상대에게 바라는 점, 감정을 추스르는 리듬의 차이를 살펴보세요. 가입 없이 무료 미리보기부터 시작할 수 있어요.',
       whatTitle: '궁합이 보는 것',
       whatBody:
-        '같은 일에도 두 사람의 기본 대응은 자주 다릅니다. 그 차이를 다섯 가지 짚을 수 있는 구조로 나누고, 결론 대신 구체적인 관계 방식을 제시합니다.',
+        '예를 들어 다툰 뒤 한 사람은 바로 이야기하고 싶어 하고, 다른 사람은 혼자 진정할 시간이 필요할 수 있어요. 이런 차이를 다섯 가지 전통적인 관점으로 살펴봅니다. 관계의 미래를 판단하는 것은 아니에요.',
       dimsTitle: '다섯 축',
       dims: [
         { name: '명궁 궁합', line: '성격의 주축이 같은 속도인지, 의사소통에 얼마나 번역이 필요한지.' },
@@ -894,7 +894,7 @@ export const SYNASTRY_UI: Record<Lang, SynastryStrings> = {
         '인터페이스는 7개 언어를 지원하며, 리포트 본문은 현재 중국어와 영어로 제공됩니다',
       ],
       disclaimer: '이 리포트는 두 명반의 구조적 관계를 설명할 뿐 결과를 예측하지 않으며 조언이 아닙니다.',
-      primaryCta: '궁합 시작하기',
+      primaryCta: '무료 궁합 보기',
       chartCta: '먼저 내 명반 보기',
       sampleCta: '전체 리포트 예시 보기',
     },

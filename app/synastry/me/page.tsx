@@ -1,28 +1,18 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import { normalizeLang, type Lang } from '@/lib/i18n';
+import { seoRobots } from '@/lib/seo';
+import { synastryLocale } from '@/lib/synastry/seo';
 import { ME_UI } from '@/lib/synastry/ui-me';
 import { MeClient } from './MeClient';
 
-async function detectLang(): Promise<Lang> {
-  try {
-    const h = await headers();
-    const accept = h.get('accept-language');
-    if (accept) return normalizeLang(accept.split(',')[0]);
-  } catch {
-    // headers() 在部分渲染上下文不可用，回退默认语言。
-  }
-  return 'en';
-}
-
-export async function generateMetadata(): Promise<Metadata> {
-  const lang = await detectLang();
-  const ui = ME_UI[lang];
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ lang?: string | string[] }> }): Promise<Metadata> {
+  const locale = synastryLocale('/synastry/me', (await searchParams).lang, (await headers()).get('accept-language'));
+  const ui = ME_UI[locale.lang];
   return {
     title: ui.title,
     description: ui.intro,
-    alternates: { canonical: '/synastry/me' },
-    robots: { index: true, follow: true },
+    alternates: { canonical: locale.canonical, languages: locale.languages },
+    robots: seoRobots(),
   };
 }
 

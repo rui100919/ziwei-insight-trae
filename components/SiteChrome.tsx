@@ -54,7 +54,7 @@ export function SiteFooter() {
         </Link>
         <span className="mx-2 text-line-strong">|</span>
         {/* 合盘落地页此前没有站内入口（孤儿页），固定在页脚给一个入口 */}
-        <Link href="/synastry" className="underline decoration-line hover:text-gold">
+        <Link href={`/synastry?lang=${lang}`} className="underline decoration-line hover:text-gold">
           {t(lang, 'navSynastry')}
         </Link>
         <span className="mx-2 text-line-strong">|</span>

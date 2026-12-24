@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { ALL_GUIDES, guidePath } from '@/lib/guides';
 import { EN_ARTICLES, articlePath } from '@/lib/en';
 import { SITE_URL, langAlternates } from '@/lib/seo';
+import { synastryLocale } from '@/lib/synastry/seo';
 
 /**
  * 站点地图：收录全部公开可索引页面。
@@ -50,9 +51,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       alternates: { languages: langAlternates('/full-preview') },
     },
-    { url: `${base}/synastry`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/synastry/me`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/synastry/new`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${base}/synastry`, lastModified: now, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: synastryLocale('/synastry', undefined, null).languages } },
+    { url: `${base}/synastry/me`, lastModified: now, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: synastryLocale('/synastry/me', undefined, null).languages } },
+    { url: `${base}/synastry/new`, lastModified: now, changeFrequency: 'monthly', priority: 0.7, alternates: { languages: synastryLocale('/synastry/new', undefined, null).languages } },
     { url: `${base}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/guides/overseas-birth-time`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     ...guides,

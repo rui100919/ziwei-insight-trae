@@ -19,7 +19,22 @@ export function LanguageSwitcher({ className = '', compact = false }: { classNam
     // 同步改掉并刷新一次服务端内容，避免正文已经换了语言、样例还停在上一种。
     if (typeof window === 'undefined') return;
     const url = new URL(window.location.href);
-    if (!url.searchParams.has('lang')) return;
+    // Fixed-language landing and Korean alias routes need navigation, not merely
+    // changing the header dropdown; otherwise the main body stays in its old language.
+    if (/^\/(en|es|ko)\/?$/.test(url.pathname)) {
+      url.pathname = ['en', 'es', 'ko'].includes(next) ? `/${next}` : '/';
+      if (url.pathname === '/') url.searchParams.set('lang', next);
+      else url.searchParams.delete('lang');
+      router.push(url.pathname + url.search + url.hash);
+      return;
+    }
+    if (/^\/ko\/(chart\/new|full-preview)\/?$/.test(url.pathname)) {
+      url.pathname = url.pathname.replace(/^\/ko/, '');
+      url.searchParams.set('lang', next);
+      router.push(url.pathname + url.search + url.hash);
+      return;
+    }
+    if (!url.searchParams.has('lang') && !/^\/synastry(?:\/new|\/me)?$/.test(url.pathname)) return;
     url.searchParams.set('lang', next);
     window.history.replaceState(null, '', url.toString());
     router.refresh();

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 const PATH = '/guides/overseas-birth-time';
-const TITLE = '海外出生怎么排紫微斗数？新马、欧美时区与夏令时';
+const TITLE = '海外出生紫微斗数排盘：新马、欧美时区与夏令时';
 const DESCRIPTION = '在新加坡、马来西亚、美国、加拿大、英国或欧洲出生，紫微斗数排盘用当地钟表时间还是北京时间？用四个虚构案例说明历史时区、夏令时与真太阳时，免费在线排盘。';
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ export default function OverseasBirthTimeGuide() {
         <h1>{TITLE}</h1>
         <div className="guide-meta"><span>新加坡 · 马来西亚 · 欧美</span><span>免费排盘 · 不用注册</span></div>
         <p className="guide-lead">
-          出生在新加坡、吉隆坡、美国、加拿大或英国，想用中文看紫微斗数命盘？在本站排盘，不用先换算北京时间：按出生地的当地钟表日期和时间填写，再选择真正出生的城市。
+          人在海外出生，紫微斗数要填北京时间还是当地时间？本站用出生记录上的当地日期、钟表时间和实际城市排盘，不用自己换算时差或夏令时。
         </p>
         <div className="guide-screen-cta">
           <Link className="btn" href="/chart/new?lang=zh">免费排出我的命盘<span className="arw" aria-hidden="true">→</span></Link>
@@ -61,14 +61,20 @@ export default function OverseasBirthTimeGuide() {
           已经有写着「<span lang="zh-Hant">紫微斗數命盤</span>」的截图？可在浏览器选图、圈出命宫，工具尝试识别简体、繁体或英文拼音星名；请核对或手动选定主星，再看单星的白话释义。图片不上传，也不是自动解读整张盘。
         </p>
         <section className="guide-section">
-          <h2>先弄清楚三件事</h2>
+          <h2>不同地区出生，怎么填时间？</h2>
+          <p><strong>新加坡、马来西亚：</strong>尤其是1982年前出生，历史时区可能不同；使用出生记录上的当地时间，选择实际出生城市。</p>
+          <p><strong>美国、加拿大：</strong>同一个国家也有多个时区；填写当年当地的原始时间，而不是现在的时区偏移。</p>
+          <p><strong>英国、欧洲：</strong>夏令时不需要手动减一小时。出生地是伦敦、巴黎还是柏林，按实际城市选择。</p>
+        </section>
+        <section className="guide-section">
+          <h2>为什么不用转换北京时间？</h2>
           <p><strong>当地钟表时间：</strong>以出生记录或家人记得的当地日期、时间为准。日期也不要先换成北京日期。</p>
           <p><strong>历史时区与夏令时：</strong>同一座城市在不同时代可能用不同偏移。例如新加坡和马来西亚半岛在1982年统一调整到 UTC+08:00；更早的出生日期可能使用 UTC+07:30。纽约、多伦多与伦敦夏季也可能和冬季不同。</p>
           <p><strong>真太阳时：</strong>本站使用出生那一刻的 IANA 时区实际偏移，按城市经度与均时差校正。不要再加减一小时。有些排盘流派使用当地钟表时，有些采用真太阳时；两种口径应先核对，尤其靠近时辰交界时。</p>
         </section>
         <section className="guide-section">
-          <h2>四个虚构算例：同样是钟表时间，结果可能不一样</h2>
-          <p>以下由本站同一真太阳时引擎本地计算，使用城市代表经度，时分取近似值并省略秒，并非真实用户资料或命理解读。</p>
+          <h2>四个排盘算例：同一钟表时间，时辰可能不同</h2>
+          <p>以下示例由本站真太阳时引擎本地计算，使用城市代表经度，时分取近似值。用于说明时间换算，不是实际用户资料或命理解读。</p>
           <div className="guide-grid">
             {EXAMPLES.map((example) => (
               <div className="guide-card" key={example.city}>
