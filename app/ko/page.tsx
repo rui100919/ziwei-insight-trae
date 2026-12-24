@@ -6,7 +6,7 @@ const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').r
 
 /**
  * 标题用 absolute 绕过根布局的 " · Zi Wei Insight" 后缀：Naver 只按最终渲染的 <title> 计宽，
- * 韩文每字算 2，加上后缀就超 40。当前：title 36，description 70。
+ * 韩文每字算 2，加上后缀就超 40。当前：title 34，description 70。
  */
 export const metadata: Metadata = {
   title: { absolute: '자미두수 명반으로 사주와 궁합 읽기' },
