@@ -9,10 +9,13 @@ import Client from '@/app/chart/new/ChartNewClient';
  * 搜索引擎不会单独收录，韩语的排盘类搜索词也就没有落地页。
  * 这里给它一条真实路径：标题与描述是韩文的，正文由 LangProvider(initial="ko") 固定成韩语。
  */
+/**
+ * 标题用 absolute 绕过根布局的 " · Zi Wei Insight" 后缀，保证渲染出的 <title> 在 Naver 40 以内。
+ * 当前：title 33，description 75。
+ */
 export const metadata: Metadata = {
-  title: '자미두수 명반 무료 만들기 · 회원가입 없이',
-  description:
-    '생년월일, 출생 시간, 출생지를 입력하면 오픈소스 엔진으로 자미두수 명반을 계산해 드립니다. 회원가입 없이 열두 궁과 주성을 무료로 확인할 수 있습니다.',
+  title: { absolute: '자미두수 사주 명반, 무료로 만들기' },
+  description: '생년월일과 출생지만 넣으면 무료 자미두수 명반이 나와요. 가입은 필요 없어요.',
   alternates: {
     canonical: '/ko/chart/new',
     languages: { ko: '/ko/chart/new', 'x-default': '/chart/new' },
@@ -21,16 +24,16 @@ export const metadata: Metadata = {
   keywords: ['자미두수', '자미두수 명반', '무료 명반', '자미두수 무료', '명반 만들기'],
   twitter: {
     card: 'summary_large_image',
-    title: '자미두수 명반 무료 만들기 · 회원가입 없이',
-    description: '생년월일과 출생지만 입력하면 무료로 자미두수 명반을 계산합니다.',
+    title: '자미두수 사주 명반, 무료로 만들기',
+    description: '생년월일과 출생지만 넣으면 무료로 자미두수 명반을 계산합니다.',
   },
   openGraph: {
     type: 'website',
     url: '/ko/chart/new',
     siteName: 'Zi Wei Insight',
     locale: 'ko_KR',
-    title: '자미두수 명반 무료 만들기 · 회원가입 없이',
-    description: '생년월일과 출생지만 입력하면 무료로 자미두수 명반을 계산합니다.',
+    title: '자미두수 사주 명반, 무료로 만들기',
+    description: '생년월일과 출생지만 넣으면 무료 자미두수 명반이 나와요. 가입은 필요 없어요.',
   },
 };
 

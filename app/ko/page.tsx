@@ -4,10 +4,13 @@ import { SampleExcerpts } from '@/components/SampleExcerpts';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
+/**
+ * 标题用 absolute 绕过根布局的 " · Zi Wei Insight" 后缀：Naver 只按最终渲染的 <title> 计宽，
+ * 韩文每字算 2，加上后缀就超 40。当前：title 36，description 70。
+ */
 export const metadata: Metadata = {
-  title: '자미두수 명반, 무료로 만들고 쉽게 읽기',
-  description:
-    '오픈소스 엔진으로 계산하는 무료 자미두수 명반. 회원가입도, 전화번호도 필요 없고, 예언은 하지 않아요. 명반에 실제로 있는 별과 궁만 가지고 해석합니다.',
+  title: { absolute: '자미두수 명반으로 사주와 궁합 읽기' },
+  description: '무료 자미두수 명반으로 사주와 궁합을 가입 없이, 예언 없이 읽어 보세요.',
   alternates: {
     canonical: '/ko',
     languages: { ko: '/ko', en: '/en', es: '/es', 'x-default': '/' },
@@ -17,14 +20,13 @@ export const metadata: Metadata = {
     url: '/ko',
     siteName: 'Zi Wei Insight',
     locale: 'ko_KR',
-    title: '자미두수: 태어난 시간이 말해 주는 것',
-    description:
-      '1분이면 무료로 명반을 만들 수 있어요. 가입 없이, 일·돈·관계에 대해 명반에 있는 사실만으로 해석합니다. 예언은 하지 않아요.',
+    title: '자미두수 명반으로 사주와 궁합 읽기',
+    description: '무료 자미두수 명반으로 사주와 궁합을 가입 없이, 예언 없이 읽어 보세요.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: '자미두수: 태어난 시간이 말해 주는 것',
-    description: '1분이면 무료로 명반을 만들 수 있어요. 가입 없이, 일·돈·관계에 대해 해석합니다.',
+    title: '자미두수 명반으로 사주와 궁합 읽기',
+    description: '무료 자미두수 명반으로 사주와 궁합을 가입 없이 읽어 보세요.',
   },
 };
 

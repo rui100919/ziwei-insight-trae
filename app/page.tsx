@@ -19,6 +19,15 @@ export function generateMetadata(): Metadata {
       canonical: '/',
       languages: { ko: '/ko', en: '/en', es: '/es', 'x-default': '/' },
     },
+    // 与上面的短文案保持一致，避免分享卡片继续沿用根布局里的中文默认值。
+    openGraph: {
+      type: 'website',
+      siteName: 'Zi Wei Insight',
+      url: '/',
+      locale: 'en_US',
+      title: 'Zi Wei Dou Shu Chart · Zi Wei Insight',
+      description: 'Computed by an open-source engine, read plainly. No sign-up, no predictions.',
+    },
   };
 }
 
