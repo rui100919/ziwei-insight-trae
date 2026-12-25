@@ -7,21 +7,21 @@ import { WealthPalaceSampleZh } from '@/components/WealthPalaceSampleZh';
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
 export const metadata: Metadata = {
-  title: 'Zi Wei Dou Shu (Purple Star Astrology), read plainly',
+  title: 'Free Zi Wei Dou Shu Chart & Plain-English Reading',
   description:
-    'A free Zi Wei Dou Shu (Purple Star Astrology) chart, calculated by an open-source engine. No sign-up, no phone number, no predictions — just your chart and a reading that stays inside it.',
+    'Calculate your free Zi Wei Dou Shu (Purple Star Astrology) chart using your birth date, local time and birthplace. Explore the twelve palaces in plain English, without signing up.',
   alternates: { canonical: '/en', languages: { en: '/en', es: '/es', ko: '/ko', 'x-default': '/' } },
   openGraph: {
     type: 'website',
     url: '/en',
     siteName: 'Zi Wei Insight',
-    title: 'Zi Wei Dou Shu: what your birth hour says about you',
+    title: 'Free Zi Wei Dou Shu Chart & Plain-English Reading',
     description:
       'A free Zi Wei Dou Shu chart in under a minute, no sign-up. A clear reading of your work, money, and relationships — no predictions.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zi Wei Dou Shu: what your birth hour says about you',
+    title: 'Free Zi Wei Dou Shu Chart & Plain-English Reading',
     description:
       'Free chart in under a minute, no sign-up. A clear reading of your work, money, and relationships.',
   },
@@ -69,7 +69,7 @@ export default function EnglishHome() {
           </nav>
 
           <p className="eyebrow">Zi Wei Dou Shu · Purple Star Astrology</p>
-          <h1>Your Zi Wei Dou Shu chart, explained in plain English.</h1>
+          <h1>Free Zi Wei Dou Shu chart, explained in plain English.</h1>
           <div className="guide-meta">
             <span>Under a minute · free · no sign-up</span>
             <span>Tendencies only, no predictions</span>

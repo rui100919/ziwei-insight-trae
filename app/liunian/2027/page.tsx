@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import ForecastArticle, { type ForecastFaq, type ForecastRelated, type ForecastSection } from '@/components/liunian/ForecastArticle';
 
 const PATH = '/liunian/2027';
-const TITLE = '2027 丁未年流年简看：这一年适合做什么，别硬扛什么';
+const TITLE = '2027 紫微斗数流年四化：丁未年十二宫解读';
 const DESC =
-  '2027 是丁未年，传统紫微斗数里丁年四化为太阴化禄、天同化权、天机化科、巨门化忌。这一年的底色是「把话说清楚」：适合做深已有的事、主动减项、把方法写成文字；不适合押注新方向、含糊分工。附十二宫各一句与常见误读。';
+  '2027丁未年紫微斗数四化：太阴化禄、天同化权、天机化科、巨门化忌。理解四化与十二宫的传统含义，附免费排盘和常见误读说明，仅供文化研究与自我反思。';
 
 export const metadata: Metadata = {
-  title: '2027 丁未年流年：适合做什么，别硬扛什么',
+  title: '2027 紫微斗数流年四化｜丁未年十二宫解读',
   description: DESC,
   alternates: { canonical: PATH },
   openGraph: {
