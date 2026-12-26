@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from 'react';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
-export type ForecastSection = { heading: string; paragraphs: string[] };
+export type ForecastSection = { heading: string; paragraphs: string[]; extra?: ReactNode };
 export type ForecastFaq = { question: string; answer: string };
 export type ForecastRelated = { href: string; name: string; title: string };
 
@@ -134,6 +134,7 @@ export default function ForecastArticle({
                 {section.paragraphs.map((text) => (
                   <p key={text.slice(0, 12)}>{text}</p>
                 ))}
+                {section.extra}
               </section>
               {i === 2 && (
                 <aside className="guide-cta guide-inline-cta">
