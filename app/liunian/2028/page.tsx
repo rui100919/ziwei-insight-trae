@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import ForecastArticle, { type ForecastFaq, type ForecastRelated, type ForecastSection } from '@/components/liunian/ForecastArticle';
 
@@ -22,12 +23,43 @@ export const metadata: Metadata = {
 /** 正文按「一年气候 → 四个牵引 → 宫位对照 → 误读 → 可做的事」排列。 */
 const SECTIONS: ForecastSection[] = [
   {
-    heading: '戊申年的框架：机会变多，判断变难',
+    heading: '2028 流年四化是什么意思？',
     paragraphs: [
-      '2028 年是戊申年。戊年四化是贪狼化禄、太阴化权、右弼化科、天机化忌。这四条和丁未年的组合完全不同，读法也不同。',
-      '如果 2027 像一段阴湿天气，考的是「把话说清楚」；2028 更像集市开门：人多、机会多、声音杂，考的是「选得准」。',
-      '所以戊申年的底色可以概括成一句：这一年不缺机会，缺的是取舍。先挑一条主线，剩下的机会才有意义。',
+      '在紫微斗数里，四化是给四颗星加上的四种标记。化禄看收获，化权看主动权和责任，化科看认可与口碑，化忌看牵挂和阻碍。',
+      '按本站采用的排法，2028 是戊申年，年干「戊」决定了这一行怎么读：贪狼化禄、太阴化权、右弼化科、天机化忌。',
     ],
+    extra: (
+      <>
+        <table style={{ width: '100%', textAlign: 'center', lineHeight: 2 }}>
+          <caption>2027 至 2029 年流年四化对照表</caption>
+          <thead>
+            <tr>
+              {['流年', '化禄', '化权', '化科', '化忌'].map(label => (
+                <th key={label} scope="col">{label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><Link href="/liunian/2027">2027 丁未</Link></th>
+              <td>太阴</td><td>天同</td><td>天机</td><td>巨门</td>
+            </tr>
+            <tr style={{ fontWeight: 700 }}>
+              <th scope="row">2028 戊申</th>
+              <td>贪狼</td><td>太阴</td><td>右弼</td><td>天机</td>
+            </tr>
+            <tr>
+              <th scope="row"><Link href="/liunian/2029">2029 己酉</Link></th>
+              <td>武曲</td><td>贪狼</td><td>天梁</td><td>文曲</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>同一年的四化相同，每个人本命盘中星曜所在的宫位却可能不同。先找天机星，看看它在哪一宫。比如天机在官禄宫，可以问自己：工作中有没有一件事，我反复推演却迟迟没动手？化忌不代表一定会遇到坏事。</p>
+        <Link href="/chart/new?lang=zh&source=liunian2028" className="btn">
+          免费排盘，找找我的天机星
+        </Link>
+      </>
+    ),
   },
   {
     heading: '贪狼化禄：每条机会都有成本',
