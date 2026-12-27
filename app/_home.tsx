@@ -38,7 +38,7 @@ const GUIDES_LINK: Record<Lang, string> = {
 
 /** 流年页内链：给「今年怎么样」这类搜索一个落点。 */
 const LIUNIAN_LINK: Record<Lang, string> = {
-  zh: '2027 丁未年流年简看',
+  zh: '2027 丁未年紫微斗数流年四化',
   en: '2027, the year ahead at a glance',
   es: '2027, el año que viene de un vistazo',
   fr: '2027, l’année à venir en bref',
@@ -134,6 +134,7 @@ export function Home() {
               <div>
                 <p id="hero-screenshot-note" className="mt-2 text-xs text-[#c8bba9]">目前支持中英文命盘截图解读。</p>
                 <p className="mt-1 text-xs text-[#ded0b2]">完整版 $9.99 USD 一次性付费 · 无订阅</p>
+                <Link href="/liunian/2027" className="mt-3 inline-block text-sm text-gold underline underline-offset-4">2027 丁未年紫微斗数流年四化 →</Link>
               </div>
             )}
             {lang === 'en' && (
