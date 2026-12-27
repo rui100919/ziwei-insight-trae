@@ -5,23 +5,23 @@ const PATH = '/en/free-zi-wei-chart';
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
 export const metadata: Metadata = {
-  title: 'Free Zi Wei Dou Shu chart, no sign-up',
+  title: 'Zi Wei Dou Shu (ZWDS) Chart Calculator Guide',
   description:
-    'Generate a free Zi Wei Dou Shu chart from your birth date, time and place. No account, no email, no phone number. The chart comes from an open-source engine and the reading only uses what is in it.',
+    'Learn how to use the free Zi Wei Dou Shu (ZWDS) chart calculator with your birth date, time and city. No sign-up. Interpretations are for cultural reference only.',
   alternates: { canonical: PATH, languages: { en: PATH, 'x-default': '/' } },
   openGraph: {
     type: 'website',
     url: PATH,
     siteName: 'Zi Wei Insight',
-    title: 'Free Zi Wei Dou Shu chart, no sign-up',
+    title: 'Zi Wei Dou Shu (ZWDS) Chart Calculator Guide',
     description:
-      'Enter birth date, time and place. The chart is calculated by an open-source engine and shown immediately — no account required.',
+      'Learn how to calculate your Zi Wei Dou Shu (ZWDS) birth chart for free, with no account. Interpretations are for cultural reference only.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Zi Wei Dou Shu chart, no sign-up',
+    title: 'Zi Wei Dou Shu (ZWDS) Chart Calculator Guide',
     description:
-      'Enter birth date, time and place. The chart is calculated by an open-source engine and shown immediately — no account required.',
+      'Learn how to calculate your Zi Wei Dou Shu (ZWDS) birth chart for free, with no account. Interpretations are for cultural reference only.',
   },
 };
 
@@ -89,7 +89,7 @@ export default function FreeZiWeiChartPage() {
     '@graph': [
       {
         '@type': 'WebApplication',
-        name: 'Free Zi Wei Dou Shu chart',
+        name: 'Free Zi Wei Dou Shu (ZWDS) Chart Calculator',
         url,
         applicationCategory: 'LifestyleApplication',
         operatingSystem: 'Web',
@@ -121,7 +121,7 @@ export default function FreeZiWeiChartPage() {
           </nav>
 
           <p className="eyebrow">Free tool</p>
-          <h1>Free Zi Wei Dou Shu chart, no sign-up</h1>
+          <h1>Zi Wei Dou Shu (ZWDS) Chart Calculator Guide</h1>
           <div className="guide-meta">
             <span>About a minute</span>
             <span>No email, no phone number</span>
@@ -129,7 +129,7 @@ export default function FreeZiWeiChartPage() {
 
           <p className="guide-lead">
             Enter your birth date, time and place, and the chart appears immediately. There is no account step, no
-            email confirmation, and no phone number — the tool does the calculation and shows you the result.
+            email confirmation, and no phone number — the tool does the calculation and shows you the result. The interpretation is for cultural reference only, not a prediction.
           </p>
           <p className="guide-lead">
             The chart is produced by an open-source engine, so the calculation is reproducible: anyone who enters
@@ -211,7 +211,7 @@ export default function FreeZiWeiChartPage() {
           </section>
 
           <p className="digest-note">
-            Zi Wei Dou Shu is used here for self-reflection and cultural study. Nothing on this site is a
+            For cultural reference only: Zi Wei Dou Shu is used here for self-reflection and cultural study. Nothing on this site is a
             prediction, a diagnosis or life advice.
           </p>
 
