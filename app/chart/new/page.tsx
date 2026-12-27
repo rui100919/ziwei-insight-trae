@@ -13,9 +13,9 @@ const META: Record<Lang, { title: string; description: string }> = {
     description: '填写出生日期、时间与地点，用开源引擎精确排出紫微斗数命盘，免费查看十二宫与主星骨架，无需注册。',
   },
   en: {
-    title: 'Free Zi Wei Dou Shu Chart Calculator · No Sign-up',
+    title: 'Free Zi Wei Dou Shu Chart Calculator (ZWDS)',
     description:
-      'Calculate your Zi Wei Dou Shu (Purple Star Astrology) birth chart for free. See the twelve palaces, core stars and a basic reading in plain English. No sign-up needed.',
+      'Free Zi Wei Dou Shu (ZWDS) chart calculator: enter birth date, local time and city. See twelve palaces and a basic reading. No sign-up. For cultural reference only.',
   },
   es: {
     title: 'Carta de Zi Wei Dou Shu gratis · sin registro',
