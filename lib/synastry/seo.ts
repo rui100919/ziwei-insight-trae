@@ -1,15 +1,14 @@
-import { isLang, LANG_META, SUPPORTED_LANGS } from '@/lib/i18n';
-import { SITE_URL, resolveLang } from '@/lib/seo';
+import { isLang } from '@/lib/i18n';
+import { langAlternates, langUrl } from '@/lib/seo';
 
-/** Legacy URL follows browser language; explicit locale addresses are self-canonical. */
-export function synastryLocale(path: string, query: unknown, accept: string | null) {
+/**
+ * /synastry 这一组的语言口径：无参数固定中文，不再跟随 Accept-Language，
+ * 避免同一路径因 UA 不同输出多份内容、让参数变体互相稀释。
+ * canonical 与 hreflang 收敛为同一套：中文 → base，其余语言 → base?lang=xx，x-default → base。
+ */
+export function synastryLocale(path: string, query: unknown) {
   const raw = Array.isArray(query) ? query[0] : query;
   const explicit = isLang(raw);
-  const firstSupported = (accept || '').split(',').map((v) => v.trim().split(';')[0].split('-')[0].toLowerCase()).find(isLang);
-  const lang = resolveLang(raw, firstSupported || 'en');
-  const base = `${SITE_URL}${path}`;
-  const languages: Record<string, string> = {};
-  for (const item of SUPPORTED_LANGS) languages[LANG_META[item].htmlLang] = `${base}?lang=${item}`;
-  languages['x-default'] = base;
-  return { lang, explicit, canonical: explicit ? `${base}?lang=${lang}` : base, languages };
+  const lang = isLang(raw) ? raw : 'zh';
+  return { lang, explicit, canonical: langUrl(path, lang), languages: langAlternates(path) };
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { seoRobots } from '@/lib/seo';
 import { synastryLocale } from '@/lib/synastry/seo';
 import { SYNASTRY_META } from '@/lib/synastry/ui-strings';
@@ -10,7 +9,7 @@ import { isSynastryCheckoutEnabled } from '@/lib/dodo';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ lang?: string | string[] }> }): Promise<Metadata> {
-  const locale = synastryLocale('/synastry/new', (await searchParams).lang, (await headers()).get('accept-language'));
+  const locale = synastryLocale('/synastry/new', (await searchParams).lang);
   const meta = SYNASTRY_META[locale.lang].form;
   return {
     title: meta.title,
