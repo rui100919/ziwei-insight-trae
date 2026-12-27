@@ -134,54 +134,67 @@ export const CORE_ARTICLES: EnArticle[] = [
     slug: 'how-to-read-a-zi-wei-chart',
     name: 'How to read a chart',
     eyebrow: 'First chart · Worked example',
-    title: 'How to read a Zi Wei Dou Shu chart',
-    metaTitle: 'How to Read a Zi Wei Dou Shu Chart: First Example',
+    title: 'How to read a Zi Wei Dou Shu chart, step by step',
+    metaTitle: 'How to Read a Zi Wei Dou Shu Chart',
     description:
-      'Follow a fictional twelve-palace chart, find the Life Palace, and see how one star becomes a plain-English reading. No birth details needed for the example.',
-    readMinutes: 3,
+      'Follow a fictional twelve-palace chart, find the Life Palace (Ming Gong), confirm Ju Men and read one star in plain English. Free screenshot tool.',
+    readMinutes: 4,
     lead: [
-      'Twelve boxes on your chart? Start with the one marked Life. It is the Life Palace (命宮); the reading calls it Core Self.',
-      'In the example below, find Life, notice the star Ju Men, and read one sentence before you look anywhere else.',
+      'Already have a Zi Wei Dou Shu (Purple Star Astrology) chart? Start with the Life Palace, not with every star at once. It may be labelled Life, Core Self, Ming Gong, 命宫 or 命宮.',
+      'Follow this fictional example from the chart grid to one readable passage. Then try the same steps in our free screenshot reader, without entering birth details again.',
     ],
     sections: [
       {
-        heading: '1. Find Life, then name the star',
+        heading: '1. Find the Life Palace',
         paragraphs: [
-          'A palace is a topic; a star is a symbol interpreted within that topic. Life asks how someone tends to approach situations. The box will not always sit in the same corner on other charts.',
-          'The fictional chart above has Ju Men (巨門) in Life. Read that as a placement before you read any interpretation: Life is the topic, Ju Men is the symbol.',
+          'The chart has twelve boxes, each representing a different topic. In this simplified example the Life box is highlighted in gold. It shows Ju Men (巨门 / 巨門). On your own chart, the Life box may be in a different position, so find the label rather than copying a corner.',
+          'Start with the palace name, then identify a major star in that exact box. Do not use the star from a neighbouring palace, and do not confuse a palace label with a star name.',
         ],
       },
       {
-        heading: '2. Turn the placement into something you can picture',
+        heading: '2. Try the free screenshot reader',
         paragraphs: [
-          'Imagine being handed an unclear task. This example reading suggests that you may ask two or three questions before agreeing to it. That can uncover assumptions others missed; it can also slow down a quick decision.',
-          'Ask whether that trade-off fits a real situation. If it does not, leave it there. A single star is not a verdict about someone’s personality or future.',
+          'Open the screenshot reader and choose English under “Screenshot text”. For a practice run, click “Load the fictional sample”. If you are using your own full chart, choose the image and click “Select the Life box”, then tap opposite corners of that box. Keep both its label and star names visible.',
+          'Click “Read the image”. The on-device reader attempts to recognise a supported star. Check the suggestion against the actual image before proceeding. If the text is unclear, or two stars are present, use “Confirmed major star in Life” to choose one that is visible in that box.',
         ],
       },
       {
-        heading: '3. Pick one more box, not all eleven',
+        heading: '3. Confirm Ju Men and read one placement',
         paragraphs: [
-          'If your question is about work, find Career. For relationships, look for Partner. Read the palace name first, then its stars. Do not carry the Ju Men example across to a different box or a different chart.',
+          'The sample contains Ju Men. Select Ju Men and click “Explain this placement”. You will see Life Palace · Ju Men and a short reflection: imagine being given an unclear task. Asking questions before agreeing may reveal missing assumptions; it may also slow a quick decision.',
+          'This is a possible interpretation of one traditional symbol, not a claim about the reader. Ask whether the trade-off fits a real situation; if it does not, leave it there. A single placement cannot establish a personality or a future event.',
+        ],
+      },
+      {
+        heading: '4. Decide what to read next',
+        paragraphs: [
+          'For a work question, look for Career; for a relationship question, look for Partner. Keep each palace and its stars together. The free screenshot reader currently explains one confirmed major star in the Life Palace, not every box or the complete chart.',
+          'If you want the twelve palaces placed from your birth details, use the free chart calculator instead. If the birth hour is uncertain, compare candidate hours before generating a personal chart. Do not default to noon.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Are Life Palace and Core Self the same thing?',
+        question: 'Are Life Palace, Ming Gong and Core Self the same thing?',
         answer:
-          'Yes. The chart grid labels this palace Life and the reading calls it Core Self. Other sites may use Life Palace or Ming Gong.',
+          'Yes. The English chart grid labels this palace Life; the reading calls it Core Self. Other charts may use Life Palace, Ming Gong, 命宫 or 命宮.',
+      },
+      {
+        question: 'Do I need to make another chart to interpret a screenshot?',
+        answer:
+          'No. You can choose a PNG, JPG or WebP image up to 10 MB and confirm the major star in the Life box. The tool supports English pinyin, simplified Chinese and traditional Chinese; it does not recalculate the whole chart.',
       },
       {
         question: 'What if my birth time is missing?',
         answer:
-          'Use the fictional chart to learn the layout. Your birth hour can change the palace positions; Zi Wei Insight does not guess a time or give a personal reading without one.',
+          'Use the fictional example to learn the layout or compare twelve candidate clock times in the free calculator. A candidate chart is a possibility, not a verified birth time. We do not generate a personal reading while the hour remains unknown.',
       },
       {
         question: 'What if there is no major star in my Life Palace?',
         answer:
-          'An empty box is not a bad sign or a missing life area. Traditional readings look to the opposite palace for context. Leave that for a second pass rather than guessing.',
+          'An empty box is not a bad sign or a missing life area. Traditional readings may look to the opposite palace. Do not guess a star or choose one from a different box just to obtain an explanation.',
       },
     ],
-    related: ['twelve-palaces', 'four-transformations'],
+    related: ['twelve-palaces', 'four-transformations', 'unknown-birth-time'],
   },
 ];

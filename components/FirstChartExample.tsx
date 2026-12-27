@@ -9,7 +9,7 @@ export function FirstChartExample() {
     <figure aria-labelledby="first-chart-caption" className="mx-0 my-8 max-w-[35rem] rounded-2xl border border-[#8d7956] bg-[#101725] p-3 text-[#e3dfd0] sm:p-5">
       <figcaption id="first-chart-caption" className="mb-4 text-sm leading-relaxed">
         <strong className="block text-lg text-[#f6deb0]">Find the Life Palace</strong>
-        Fictional example · Simplified to show the labels you need first.
+        Fictional example · Simplified twelve-palace layout. Highlighted box = Life (命宫 / 命宮).
       </figcaption>
       <div role="list" aria-label="Twelve palaces in a fictional chart" className="grid grid-cols-4 grid-rows-4 gap-1.5">
         {cells.map(([name, row, col]) => (
@@ -31,7 +31,7 @@ export function FirstChartExample() {
         </div>
       </div>
       <p className="mb-0 mt-4 text-sm leading-relaxed">
-        <strong className="text-[#f6deb0]">Life → Ju Men →</strong> One possible reading: you ask questions before making up your mind.
+        <strong className="text-[#f6deb0]">Life → Ju Men →</strong> One possible reading: you may ask questions before making up your mind. Verify this star in the Life box before you interpret it.
       </p>
     </figure>
   );

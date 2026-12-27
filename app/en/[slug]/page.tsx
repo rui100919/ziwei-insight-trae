@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FirstChartExample } from '@/components/FirstChartExample';
+import { UnknownBirthTimeExample } from '@/components/UnknownBirthTimeExample';
 import { EN_ARTICLES, articleJsonLd, articleMetadata, articlePath, getEnArticle } from '@/lib/en';
 
 /** 文末 CTA 按主题直达对应功能页，避免所有英文稿都回到首页。 */
@@ -19,9 +20,15 @@ const CTA_BY_SLUG: Record<string, { title: string; body: string; label: string; 
   },
   'how-to-read-a-zi-wei-chart': {
     title: 'Read a chart you already have',
-    body: 'Upload a screenshot of a Zi Wei Dou Shu chart — Chinese or English — and read it palace by palace.',
+    body: 'Choose a Chinese or English chart image, confirm one major star in Life, and read its free explanation.',
     label: 'Read a chart screenshot',
     href: '/en/read-chart-screenshot',
+  },
+  'unknown-birth-time': {
+    title: 'Compare possible birth hours for free',
+    body: 'Choose Birth time uncertain in the chart form. View the fixed facts and compare candidate times, without choosing an assumed hour.',
+    label: 'Compare birth hours',
+    href: '/chart/new?lang=en',
   },
   'zi-wei-vs-bazi': {
     title: 'Compare on your own chart',
@@ -67,6 +74,7 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
   const path = articlePath(article);
   const cta = CTA_BY_SLUG[article.slug] ?? DEFAULT_CTA;
   const isFirstChart = slug === 'how-to-read-a-zi-wei-chart';
+  const isUnknownTime = slug === 'unknown-birth-time';
   const related = article.related
     .map((slug) => getEnArticle(slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
@@ -77,7 +85,7 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article, SITE, path)) }}
       />
-      <article className="guide">
+      <article className="guide" lang="en">
         <div className="guide-inner">
           <nav className="guide-crumb" aria-label="Breadcrumb">
             <Link href="/en">English</Link>
@@ -102,8 +110,17 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
             <>
               <FirstChartExample />
               <div className="guide-screen-cta">
-                <Link className="btn-ghost" href="/en/read-chart-screenshot">Use your own chart screenshot</Link>
+                <Link className="btn" href="/en/read-chart-screenshot">Try the free screenshot reader</Link>
               </div>
+            </>
+          )}
+
+          {isUnknownTime && (
+            <>
+              <div className="guide-screen-cta">
+                <Link className="btn" href="/chart/new?lang=en">Compare birth hours for free</Link>
+              </div>
+              <UnknownBirthTimeExample />
             </>
           )}
 
@@ -129,7 +146,7 @@ export default async function EnArticlePage({ params }: { params: Promise<{ slug
           </section>
 
           <p className="digest-note">
-            Zi Wei Dou Shu is used here for self-reflection and cultural study. Nothing on this site is a
+            {isFirstChart || isUnknownTime ? 'For reference only. ' : ''}Zi Wei Dou Shu is used here for self-reflection and cultural study. Nothing on this site is a
             prediction, a diagnosis or life advice.
           </p>
 
