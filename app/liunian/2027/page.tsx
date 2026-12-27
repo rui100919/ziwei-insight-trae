@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { annualReferenceSections } from '@/components/liunian/AnnualReference';
 import ForecastArticle, { type ForecastFaq, type ForecastRelated, type ForecastSection } from '@/components/liunian/ForecastArticle';
 
 const PATH = '/liunian/2027';
-const TITLE = "2027 丁未年流年四化｜紫微斗数十二宫解读";
-const DESC = "2027 丁未年紫微斗数流年四化查询：太阴化禄、天同化权、天机化科、巨门化忌。附十二宫参考含义、免费排盘与常见问题，仅供文化参考。";
+const TITLE = "2027 丁未年紫微斗数流年四化｜命宫主星与十二宫解读";
+const DESC = "2027 丁未年紫微斗数流年四化：太阴化禄、天同化权、天机化科、巨门化忌。附四化查询表、命宫十四主星、十二宫与免费排盘，仅供参考。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -14,19 +15,7 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS: ForecastSection[] = [
-  {heading: "2027 丁未年流年四化是哪四颗星？", paragraphs: ["按本站采用的传统四化表，丁年为太阴化禄、天同化权、天机化科、巨门化忌（禄、权、科、忌顺序）。2027 年的年干为丁，因此使用这一组。", "禄、权、科、忌分别是传统解盘中的资源、主动权、认可与牵挂等象征，不是给全年打一个吉凶分数。"], extra: (<>
-<table style={{width:'100%', textAlign:'left', lineHeight:1.8}}>
-<caption>2027 丁未年四化查询表</caption>
-<thead><tr><th scope="col">四化</th><th scope="col">星曜</th><th scope="col">传统参考含义</th></tr></thead>
-<tbody>
-<tr><th scope="row">化禄</th><td>太阴</td><td>积累、资源与安全感</td></tr>
-<tr><th scope="row">化权</th><td>天同</td><td>主动安排节奏与责任</td></tr>
-<tr><th scope="row">化科</th><td>天机</td><td>方法、表达与认可</td></tr>
-<tr><th scope="row">化忌</th><td>巨门</td><td>沟通、歧义与反复核对</td></tr>
-</tbody></table>
-<p>先找自己的四颗星在哪些宫位，再阅读下面的例子。</p>
-<Link href="/chart/new?lang=zh&source=liunian2027" className="btn">免费排盘，查我的四化星曜</Link>
-</>)},
+  ...annualReferenceSections(2027),
   {heading: "太阴化禄：积累、收入与安全感", paragraphs: ["传统上太阴常与积累、稳定资源和内在感受联系在一起。化禄可作为检查已有资源是否被充分使用的提示，并不代表一定进财或买房。", "如果太阴在财帛宫，可以对照固定收入、储蓄和支出；如果在田宅宫，则可以思考居住安排与家庭预算。也可以检查自己是否囤了很多计划，却没有实际开始。"]},
   {heading: "天同化权：安逸和责任如何平衡", paragraphs: ["天同在传统解读中与安稳、享受、相处有关，化权可以读作主动调整生活节奏、厘清责任。", "例如天同在官禄宫，先想一想工作中是否能合理安排任务；在夫妻宫则可讨论时间分配和家务安排。不能仅凭这一颗星判断升职或感情结果。"]},
   {heading: "天机化科：方法与沟通更容易被看见", paragraphs: ["天机常被用来象征思考、学习、方法和变动，化科与表达、名声、认可有关。实际参考时，不妨把经验整理为清单、作品或可复述的方法。", "如天机在官禄宫，可以整理手里的工作经验；在命宫，可以观察自己如何学习和做决定。化科不能保证考试、升职或签约成功。"]},
@@ -54,7 +43,7 @@ export default function Liunian2027Page() {
       title={TITLE}
       description={DESC}
       minutes={10}
-      lead={["想查2027年是什么流年、四化是哪四颗星？这里先给出答案，再解释四化在不同宫位如何作为参考。", "以下是传统紫微斗数的文化解读，仅供参考和自我探索，不是科学预测，不构成医疗、投资、法律或人生决策建议。"]}
+      lead={["以下内容基于传统紫微斗数，仅供参考，不是科学预测，也不构成医疗、投资、法律或人生决策建议。"]}
       sections={SECTIONS}
       faq={FAQ}
       related={RELATED}
