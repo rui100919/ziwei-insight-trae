@@ -17,9 +17,9 @@ export const SYNASTRY_META: Record<Lang, {
 }> = {
   zh: {
     landing: {
-      title: '紫微斗数合盘 · 免费看缘分与相处模式',
+      title: "紫微斗数合盘计算器｜免费合盘看缘分与相处",
       description:
-        '输入两个人的出生日期、时间和地点，从紫微斗数观察沟通方式、伴侣期待和相处节奏，不用注册即可免费预览。不是关系判决。',
+        "输入两人的出生日期、出生地，出生时辰可未知，免费预览紫微斗数合盘，了解沟通、缘分和相处模式，无需注册。仅供参考。",
     },
     form: {
       title: '填写合盘资料 · 紫微斗数合盘',
@@ -29,9 +29,9 @@ export const SYNASTRY_META: Record<Lang, {
   },
   en: {
     landing: {
-      title: 'Chinese Astrology Compatibility · Zi Wei Dou Shu',
+      title: "Zi Wei Dou Shu Compatibility Calculator – Free Synastry Chart",
       description:
-        'Compare two Zi Wei Dou Shu birth charts for relationship compatibility. Explore communication, partner expectations and emotional rhythms. Free preview; no account needed.',
+        "Enter both birth dates and birthplaces for a free Zi Wei Dou Shu synastry chart preview. Birth times may be unknown. No sign-up. For reference only.",
     },
     form: {
       title: 'Synastry Birth Details · Zi Wei Synastry',
@@ -42,9 +42,9 @@ export const SYNASTRY_META: Record<Lang, {
   },
   es: {
     landing: {
-      title: 'Sinastría Zi Wei · Cómo encajan dos cartas',
+      title: "Calculadora de compatibilidad Zi Wei Dou Shu – Sinastría gratis",
       description:
-        'Introduce los datos de nacimiento de dos personas y lee la estructura de la relación en cinco dimensiones del Zi Wei: Palacio de la Vida, Palacio del Cónyuge, Palacio de la Fortuna, relaciones de ramas y las cuatro transformaciones. Vista previa gratis, informe completo por 14,99 $ una sola vez.',
+        "Fechas y lugares de nacimiento de ambos: vista previa gratis de sinastría Zi Wei Dou Shu. Hora opcional, sin registro. Solo como referencia.",
     },
     form: {
       title: 'Datos de nacimiento · Sinastría Zi Wei',
@@ -55,9 +55,9 @@ export const SYNASTRY_META: Record<Lang, {
   },
   fr: {
     landing: {
-      title: 'Synastrie Zi Wei · Comment deux thèmes s’accordent',
+      title: "Calculateur de compatibilité Zi Wei Dou Shu – Synastrie gratuite",
       description:
-        'Saisissez les données de naissance de deux personnes et lisez la structure de la relation sur cinq dimensions Zi Wei : palais de la Vie, palais du Conjoint, palais de la Fortune, relations de branches et les quatre transformations. Aperçu gratuit, rapport complet à 14,99 $ en une fois.',
+        "Dates et lieux de naissance des deux personnes : aperçu gratuit de synastrie Zi Wei Dou Shu. Heure facultative, sans inscription. À titre indicatif uniquement.",
     },
     form: {
       title: 'Données de naissance · Synastrie Zi Wei',
@@ -68,9 +68,9 @@ export const SYNASTRY_META: Record<Lang, {
   },
   de: {
     landing: {
-      title: 'Zi-Wei-Synastrie · Wie zwei Horoskope zusammenpassen',
+      title: "Zi Wei Dou Shu Kompatibilitätsrechner – kostenlose Synastrie",
       description:
-        'Gib zwei Geburtsdatensätze ein und lies die Beziehungsstruktur in fünf Zi-Wei-Dimensionen: Lebenspalast, Partnerpalast, Glückspalast, Zweigbeziehungen und die vier Wandlungen. Kostenlose Vorschau, Vollbericht einmalig 14,99 $.',
+        "Geburtsdaten und -orte zweier Personen eingeben: kostenlose Zi Wei Dou Shu-Synastrie-Vorschau. Geburtszeit optional, ohne Anmeldung. Nur als Orientierung.",
     },
     form: {
       title: 'Geburtsdaten · Zi-Wei-Synastrie',
@@ -81,9 +81,9 @@ export const SYNASTRY_META: Record<Lang, {
   },
   ja: {
     landing: {
-      title: '紫微斗数 相性鑑定 · 二つの命盤の構造',
+      title: "紫微斗数の相性診断｜無料で二人の命盤を比較",
       description:
-        '二人の出生情報を入力し、紫微斗数の五つの軸で関係の構造を読みます：命宮の噛み合い、夫妻宮の相互参照、福徳宮、地支の関係、四化の相互参照。無料プレビュー、完全版レポートは14.99ドルの一度きり。',
+        "二人の生年月日と出生地を入力して、紫微斗数の相性を無料プレビュー。出生時刻が不明でも利用可能、登録不要。参考情報です。",
     },
     form: {
       title: '相性鑑定の入力 · 紫微斗数',
@@ -93,9 +93,9 @@ export const SYNASTRY_META: Record<Lang, {
   },
   ko: {
     landing: {
-      title: '자미두수 궁합 · 두 명반의 구조 읽기',
+      title: "자미두수 궁합 계산기 – 무료 명반 궁합 보기",
       description:
-        '두 사람의 출생 정보를 입력하고 자미두수 다섯 축으로 관계 구조를 읽습니다: 명궁 궁합, 부처궁 상호 참조, 복덕궁, 지지 관계, 사화 상호 참조. 무료 미리보기, 전체 리포트는 14.99달러 1회 결제.',
+        "두 사람의 생년월일과 출생지를 입력해 자미두수 궁합을 무료로 미리 보세요. 출생 시간을 몰라도 가능하며 회원가입은 필요 없습니다. 참고용입니다.",
     },
     form: {
       title: '궁합 정보 입력 · 자미두수',
