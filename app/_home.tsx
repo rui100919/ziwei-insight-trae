@@ -5,6 +5,8 @@ import type { CSSProperties } from 'react';
 import { HOME_SAMPLE_LABELS, PALACE_LABELS, t, type Lang } from '@/lib/i18n';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
 import { WealthPalaceSampleZh } from '@/components/WealthPalaceSampleZh';
+import { ReportComparison } from '@/components/ReportComparison';
+import { TRUST_COPY } from '@/lib/trust-copy';
 import sampleLayout from './home-sample.module.css';
 import { useLang } from '@/components/LangProvider';
 import { Starfield } from '@/components/oriental/Starfield';
@@ -129,7 +131,10 @@ export function Home() {
               </Link>
             </div>
             {lang === 'zh' && (
-              <p id="hero-screenshot-note" className="mt-2 text-xs text-[#c8bba9]">目前支持中英文命盘截图解读。</p>
+              <div>
+                <p id="hero-screenshot-note" className="mt-2 text-xs text-[#c8bba9]">目前支持中英文命盘截图解读。</p>
+                <p className="mt-1 text-xs text-[#ded0b2]">完整版 $9.99 USD 一次性付费 · 无订阅</p>
+              </div>
             )}
             {lang === 'en' && (
               <p id="hero-screenshot-note" className="mt-2 text-xs text-[#c8bba9]">
@@ -138,9 +143,12 @@ export function Home() {
               </p>
             )}
             {lang !== 'en' && lang !== 'zh' && (
-              <p className="mt-5 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.7)]" data-reveal style={revealDelay('.52s')}>
-                {t(lang, 'heroReassure')}
-              </p>
+              <div>
+                <p className="mt-3 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.7)]" data-reveal style={revealDelay('.52s')}>
+                  {t(lang, 'heroReassure')}
+                </p>
+                <p className="mt-1 text-xs text-[#ded0b2]">{TRUST_COPY[lang].comparison.heroPrice}</p>
+              </div>
             )}
             {lang !== 'zh' && (<>
             <p className="hidden sm:block mt-2 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.6)]" data-reveal style={revealDelay('.56s')}>
@@ -277,6 +285,7 @@ export function Home() {
                 ))}
               </div>
 
+              <ReportComparison lang={lang} showSample={false} />
               <SampleExcerpts lang={lang} />
 
               <Link

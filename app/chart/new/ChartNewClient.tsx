@@ -19,6 +19,9 @@ import {
 } from '@/lib/ziwei/event-types';
 import { trackEvent, E } from '@/lib/analytics';
 import { chartRequestFailure, chartValidationFailure } from '@/lib/chart-funnel';
+import { BirthTimeCheck } from '@/components/BirthTimeCheck';
+import { TRUST_COPY } from '@/lib/trust-copy';
+import Link from 'next/link';
 
 /** 四化的短名。中文/日文沿用「天梁化禄」的写法，其他语言用罗马字或韩文。 */
 const HUA_SHORT: Record<Lang, Record<string, string>> = {
@@ -228,7 +231,7 @@ export default function NewChartPage() {
   const [pickedCityTz, setPickedCityTz] = useState('');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [gender, setGender] = useState<'male' | 'female'>('male');
-  const [saveAsProfile, setSaveAsProfile] = useState(true);
+  const [saveAsProfile, setSaveAsProfile] = useState(false);
   // /chart/new?full=1：为某位家人直接生成付费完整解读（一人一份，生成即消耗一次权益）。
   const [fullMode, setFullMode] = useState(false);
 
@@ -1069,18 +1072,27 @@ export default function NewChartPage() {
                   </div>
 
                   <div style={{ borderTop: '1px solid rgba(27,23,16,.14)', marginTop: '6px', paddingTop: '18px' }}>
-                    <label className="check" style={{ margin: 0 }}>
+                    <label className="check" style={{ margin: 0, fontSize:13,color:'#493c29' }}>
                       <input
                         type="checkbox"
                         checked={saveAsProfile}
                         onChange={(e) => setSaveAsProfile(e.target.checked)}
                       />
-                      {s.saveProfileHint}
+                      {(anonymous || isDemoMode()) ? TRUST_COPY[lang].privacy.saveLocal : s.saveProfileHint}
                     </label>
                   </div>
                 </>
               )}
 
+              {!submitUnknown && (mode === 'select' ? selectedProfile?.birthPlace : birthPlace && !tzCityMismatch) && (
+                <BirthTimeCheck lang={lang} input={mode === 'select' && selectedProfile ? selectedProfile : {
+                  birthDate, birthTime, timeKnown, timezone, longitude,
+                }} />
+              )}
+              <p data-testid="birth-privacy-note" className="mt-3 text-[13px] leading-relaxed text-[#514736]">
+                {(anonymous || isDemoMode()) ? TRUST_COPY[lang].privacy.guest : TRUST_COPY[lang].privacy.account}
+                {' '}<Link href={`/legal?lang=${lang}#privacy`} className="underline underline-offset-2">{t(lang, 'footerPrivacy')}</Link>
+              </p>
               <div className="sheet-actions">
                 <button
                   className="btn w-full"

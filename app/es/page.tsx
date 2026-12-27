@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WhatsAppShare } from '@/components/WhatsAppShare';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
+import { ReportComparison } from '@/components/ReportComparison';
+import { TRUST_COPY } from '@/lib/trust-copy';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -103,6 +105,7 @@ export default function SpanishHome() {
             <Link className="btn-ghost" href="/full-preview?lang=es">
               Ver una lectura de ejemplo
             </Link>
+            <p className="basis-full mt-1 text-xs text-[#dfcfae] sm:hidden">{TRUST_COPY.es.comparison.heroPrice}</p>
             <WhatsAppShare path="/es" className="btn-ghost" />
           </div>
 
@@ -113,6 +116,7 @@ export default function SpanishHome() {
           </div>
         </div>
 
+          <ReportComparison lang="es" showSample={false} />
           <SampleExcerpts lang="es" />
 
           <section className="guide-section">

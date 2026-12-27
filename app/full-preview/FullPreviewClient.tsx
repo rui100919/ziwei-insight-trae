@@ -1,5 +1,7 @@
 'use client';
 
+import { ReportComparison } from '@/components/ReportComparison';
+
 import { useEffect, useRef, useState } from 'react';
 import { PaymentMethodBadges } from '@/components/PaymentMethodBadges';
 import { PayPalButton } from '@/components/PayPalButton';
@@ -215,6 +217,7 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
       )}
 
       {/* 服务端渲染的静态样例：保证爬虫能拿到实质内容，同时给访客一个稳定可读的版本 */}
+      <div className="wrap"><ReportComparison lang={lang} showSample={false} /></div>
       {digest}
 
       {/* 样例说明：本页只用固定的虚构样本，不接收访客出生资料，避免与真实用户数据混淆。 */}

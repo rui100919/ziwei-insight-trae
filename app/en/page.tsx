@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { EN_ARTICLES, articlePath } from '@/lib/en';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
 import { WealthPalaceSampleZh } from '@/components/WealthPalaceSampleZh';
+import { ReportComparison } from '@/components/ReportComparison';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -96,6 +97,7 @@ export default function EnglishHome() {
             <Link href="/full-preview?lang=en" className="mt-1 inline-block text-sm text-gold underline underline-offset-4">
               Preview a full report
             </Link>
+            <p className="mt-1 text-xs text-[#dfcfae] sm:hidden">Full report: $9.99 USD one-time · no subscription</p>
           </div>
 
           {/* 先给一张虚构样例：看得懂再往下走。
@@ -111,6 +113,7 @@ export default function EnglishHome() {
           </div>
         </div>
 
+          <ReportComparison lang="en" showSample={false} />
           <SampleExcerpts lang="en" />
 
           <section className="guide-section">

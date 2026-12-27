@@ -124,7 +124,7 @@ export const demoStore = {
     if (raw === null) return [];
     try {
       const parsed = JSON.parse(raw) as DemoBirthProfile[];
-      return Array.isArray(parsed) ? parsed : [];
+      return Array.isArray(parsed) ? parsed.filter(p => p.id !== 'demo-profile-chart' && p.id !== 'demo-profile-mum') : [];
     } catch { return []; }
   },
   addBirthProfile: (profile: DemoBirthProfile) => {
