@@ -134,4 +134,69 @@ export const MORE_ARTICLES: EnArticle[] = [
     ],
     related: ['four-transformations', 'twelve-palaces'],
   },
+  {
+    slug: 'unknown-birth-time',
+    name: 'Birth time uncertain',
+    eyebrow: 'Birth hour · Practical guide',
+    title: 'Zi Wei Dou Shu when your birth time is unknown',
+    metaTitle: 'Zi Wei Dou Shu with Unknown Birth Time',
+    description: 'Compare twelve possible birth-hour charts for free. Learn which chart facts are fixed and how overseas local time and daylight saving affect the hour branch.',
+    readMinutes: 5,
+    lead: [
+      'Know your birth date but not the exact time? Do not simply enter 12 noon to make a complete-looking Zi Wei Dou Shu chart. The birth hour determines the Life Palace and affects which stars appear in which palace.',
+      'Zi Wei Insight can show information that does not depend on the hour and compare twelve candidate charts. It is a free comparison tool, not a way to establish the time you were really born.',
+    ],
+    sections: [
+      {
+        heading: '1. Begin with what you can verify',
+        paragraphs: [
+          'Look for a birth certificate, hospital record or other reliable record. If no exact time is recorded, ask family for a broad window: before breakfast, around lunchtime or after dark. Document what you know and keep uncertain information separate.',
+          'Open the free chart calculator, enter the date and actual city of birth, then tick “Birth time uncertain”. Click “See what is already fixed” to check information such as birth-year transformations and the lunar date used by the calculation. These are not a personal reading.',
+        ],
+      },
+      {
+        heading: '2. Compare the candidate charts',
+        paragraphs: [
+          'Under “Candidate charts: twelve hours side by side”, compare the twelve representative two-hour clock windows. The table shows the Life Palace branch, Life-Palace stars, Body Palace and the Five-Element bureau. A star marked * is borrowed from the opposite palace when the Life Palace has no major star.',
+          'If your family remembers the time was around breakfast, start with nearby windows rather than deciding from all twelve at once. The fictional New York example above shows how two candidate clock times can place the Life Palace in different branches with different major stars.',
+          'Each row uses its starting clock time as a representative calculation. A time within the window can cross a corrected hour boundary, so it is worth checking the precise time when you find a reliable record.',
+        ],
+      },
+      {
+        heading: '3. Use life events as optional clues, not evidence',
+        paragraphs: [
+          'The candidate screen has “Check the signs, chart by chart” and an optional “Event check”. You can compare your recollection of up to three turning-point years, such as moving or changing jobs, and mark only traits you are genuinely sure about.',
+          'The comparison scores are a way to organise candidate charts using this traditional method. They are not probabilities, a scientific test, or proof of a birth hour. Broad interpretations can match many people. Keep multiple plausible candidates if the available evidence does not distinguish them.',
+          'Selecting “This is my hour” uses that representative clock time for a new chart. Do that only if you are comfortable treating it as an assumption; a record of the actual time is more reliable. Without an identified hour, this tool does not provide a personal reading or an option to buy one.',
+        ],
+      },
+      {
+        heading: '4. Births outside China: enter the original local time',
+        paragraphs: [
+          'For a birth in New York, London, Kuala Lumpur or another city, enter the date and civil clock time recorded at that birthplace. Do not convert it to Beijing time, and do not subtract daylight saving time yourself if the record shows the local clock reading.',
+          'When the city is selected, the calculator uses the historical time-zone offset, longitude and equation of time to calculate a local true solar time. If the clock time was close to a two-hour boundary, the corrected hour may be different. Other charting schools use different calculation conventions.',
+          'After choosing a time, inspect “Check your birth time” in the chart form: compare your entered local clock time, corrected time and hour branch. The displayed example shows a fictional New York birth on 15 July 1990. The correction illustrates the existing calculator’s method, not a recovered birth time.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Can Zi Wei Dou Shu determine my exact birth time from life events?',
+        answer: 'No. Candidate comparison can organise possible hours and highlight similarities in traditional chart readings, but it cannot establish a factual time of birth. Records and reliable recollections take priority.',
+      },
+      {
+        question: 'Should I use Beijing time for a birth abroad?',
+        answer: 'Not with this calculator. Use the local date and clock time from your birth record and select the actual birth city. The site uses the historic time-zone offset, including daylight saving when applicable, and corrects for longitude and equation of time.',
+      },
+      {
+        question: 'Is birth-hour comparison free?',
+        answer: 'Yes. Select “Birth time uncertain” in the free chart calculator to view fixed facts and candidate charts. No personal reading or paid report is provided as long as your birth hour is unknown.',
+      },
+      {
+        question: 'What if two or more candidate charts both seem to fit?',
+        answer: 'Keep the alternatives open. Check independent records or ask relatives for a narrower time window. Similar chart interpretations or matching event scores are not enough to identify the actual time.',
+      },
+    ],
+    related: ['how-to-read-a-zi-wei-chart', 'twelve-palaces'],
+  },
 ];

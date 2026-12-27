@@ -239,6 +239,12 @@ export default function FreeZiWeiChartPage() {
                 </Link>
               </li>
               <li>
+                <Link href="/en/unknown-birth-time">
+                  <span className="nm">Birth time uncertain?</span>
+                  <span className="tt">Learn how to compare candidate hours and check overseas birth times.</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/en/what-is-zi-wei-dou-shu">
                   <span className="nm">What is Zi Wei Dou Shu?</span>
                   <span className="tt">The twelve palaces, the fourteen stars, and how the chart is built.</span>
