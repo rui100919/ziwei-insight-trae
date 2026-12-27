@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
+import { ReportComparison } from '@/components/ReportComparison';
+import { TRUST_COPY } from '@/lib/trust-copy';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
@@ -102,6 +104,7 @@ export default function KoreanHome() {
             <Link className="btn-ghost" href="/ko/full-preview">
               샘플 해석 보기
             </Link>
+            <p className="basis-full mt-1 text-xs text-[#dfcfae] sm:hidden">{TRUST_COPY.ko.comparison.heroPrice}</p>
           </div>
 
           <div className="guide-meta hero-meta-tail">
@@ -111,6 +114,7 @@ export default function KoreanHome() {
           </div>
         </div>
 
+          <ReportComparison lang="ko" showSample={false} />
           <SampleExcerpts lang="ko" />
 
           <section className="guide-section">

@@ -20,6 +20,8 @@ import { palaceChoices, buildPalaceTeaser } from '@/lib/palace-teaser';
 import { composeCaveats, type CaveatTimeStatus } from '@/lib/caveats';
 import { profileHasChinaDST } from '@/lib/ziwei/dst-cn';
 import type { ChartView } from '@/lib/chart-preview';
+import { ReportComparison } from '@/components/ReportComparison';
+import { BirthTimeCheck } from '@/components/BirthTimeCheck';
 
 type Profile = {
   label: string; birthDate: string; birthTime: string; birthPlace: string; timezone: string; timeKnown: boolean;
@@ -617,6 +619,12 @@ export default function ReportPage() {
                   lang={lang}
                   linkedPalaces={chartFull && linkedPalaces.size ? linkedPalaces : undefined}
                 />
+                {report.profile && report.chart.birthInfo && (
+                  <BirthTimeCheck lang={lang} input={{
+                    ...report.profile,
+                    longitude: report.profile.longitude || report.chart.birthInfo.longitude,
+                  }} actual={report.chart.birthInfo} />
+                )}
                 {/* 未解锁：盘面只显示十二宫骨架与主星，完整星曜在购买后由服务端下发。 */}
                 {!chartFull && (
                   <div className="locked mt-8" data-reveal>
@@ -653,6 +661,7 @@ export default function ReportPage() {
                       <h3>{t(lang, 'chartPaywallTitle')}</h3>
                       <p>{t(lang, 'chartPaywallDesc')}</p>
                     </div>
+                    <ReportComparison lang={lang} showSample={false} />
                     <div className="locked-actions">
                       <button className="btn" onClick={() => void buy()} disabled={buying}>
                         {buying ? t(lang, 'payOverlaySub') : t(lang, 'chartPaywallCta')}
@@ -980,6 +989,7 @@ export default function ReportPage() {
                         <li>{t(lang, 'buyInc3')}</li>
                         <li>{t(lang, 'buyInc4')}</li>
                       </ul>
+                      {(!report.chart || chartFull) && <ReportComparison lang={lang} showSample={false} />}
                       <div className="locked-actions">
                         <button className="btn" onClick={() => void buy()} disabled={buying}>
                           {buying ? t(lang, 'payOverlaySub') : t(lang, 'readingUnlock')}
