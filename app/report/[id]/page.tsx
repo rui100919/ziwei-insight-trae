@@ -10,6 +10,8 @@ import { useLang } from '@/components/LangProvider';
 import { PaymentMethodBadges } from '@/components/PaymentMethodBadges';
 import { CheckoutBillingDialog, pendingCheckoutMessage, type CheckoutBillingFields } from '@/components/CheckoutBillingDialog';
 import { StatusBadge } from '@/components/StatusBadge';
+import { AnnualView } from '@/components/AnnualView';
+import { canExplore, annualView, getPeriodStart } from '@/lib/annual-view';
 import { ChartBoard } from '@/components/ChartBoard';
 import { ReportCoverDesktop, type CoverProps, type CoverText } from '@/components/report/ReportCoverDesktop';
 import { ReportCoverMobile } from '@/components/report/ReportCoverMobile';
@@ -114,6 +116,7 @@ export default function ReportPage() {
   /** 当前是否已登录：本地旧匿名报告也可能由已登录用户打开，不能再提示注册。 */
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   /** 命盘是否完整版（服务端按权益裁剪，前端只读结果）。 */
+  const [year,setYear]=useState<number|null>(null);
   const [chartFull, setChartFull] = useState(false);
   /** 本报告是否已可直接生成完整版：这张命盘已买断，或手里有一次未绑定的购买。 */
   const [entitled, setEntitled] = useState(false);
@@ -463,6 +466,8 @@ export default function ReportPage() {
     ? new Date(report.created_at).toLocaleDateString(LANG_META[lang].locale, { year: 'numeric', month: 'short', day: 'numeric' })
     : '';
   const reportYear = report ? String(new Date(report.created_at).getFullYear()) : '';
+  const explorer = canExplore(report?.chart,isFull,chartFull,report?.profile?.timeKnown===true) ? report.chart : null;
+  const chosenIndex=explorer && year!==null ? annualView(explorer,year)?.index : undefined;
   const curDaXian = fullContent?.daXian?.length
     ? currentDaXianIndex(fullContent.daXian.map((d) => ({ label: daXianLabel(d, rl) })), report?.chart?.currentAge)
     : -1;
@@ -614,11 +619,15 @@ export default function ReportPage() {
           {report.chart && !timeUnknown && (
             <section id="chart" className="bg-paper scroll-mt-24" data-reveal>
               <div className="wrap py-10">
-                <ChartBoard
+                {explorer ? <AnnualView key={id} chart={explorer} year={year} onYear={setYear} lang={rl}
+                  passages={new Map((fullContent?.palaces??[]).map(p=>[p.key,palaceText(p,rl)]))}
+                  decades={(fullContent?.daXian??[]).map(d=>daXianText(d,rl))}/> : <ChartBoard
+                  onPick={!chartFull || !isFull ? pickPalace : undefined} selected={palacePick??undefined}
                   chart={report.chart}
                   lang={lang}
                   linkedPalaces={chartFull && linkedPalaces.size ? linkedPalaces : undefined}
-                />
+                />}
+                {chartFull && !isFull && palaceTeaser && <p aria-live="polite" className="v7-info">{palaceTeaser.text}</p>}
                 {report.profile && report.chart.birthInfo && (
                   <BirthTimeCheck lang={lang} input={{
                     ...report.profile,
@@ -861,7 +870,8 @@ export default function ReportPage() {
                           const [agePart, ...rest] = daXianLabel(d, rl).split(' · ');
                           const palPart = rest.join(' · ');
                           return (
-                            <div key={i} className={`decade${i === curDaXian ? ' current' : ''}`}>
+                            <div key={i} className={`decade${i === (chosenIndex??curDaXian) ? ' current' : ''}`}>
+                              {explorer && getPeriodStart(explorer,i)!==null && <a className="phase-link print:hidden" href="#annual" aria-label={daXianLabel(d,rl)} onClick={()=>setYear(getPeriodStart(explorer,i))} />}
                               <span className="age">{agePart}</span>
                               <span className="pal">{palPart}</span>
                               <span className="theme whitespace-pre-wrap">{daXianText(d, rl)}</span>

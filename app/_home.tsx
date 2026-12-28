@@ -7,9 +7,9 @@ import { SampleExcerpts } from '@/components/SampleExcerpts';
 import { WealthPalaceSampleZh } from '@/components/WealthPalaceSampleZh';
 import { ReportComparison } from '@/components/ReportComparison';
 import { TRUST_COPY } from '@/lib/trust-copy';
-import sampleLayout from './home-sample.module.css';
+import {Explore, HomeIntro} from '@/components/Explore';
 import { useLang } from '@/components/LangProvider';
-import { Starfield } from '@/components/oriental/Starfield';
+
 import { trackEvent, E } from '@/lib/analytics';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
@@ -77,19 +77,13 @@ export function Home() {
   return (
     <>
       {/* HERO */}
-      <section className={`${lang === 'zh' || lang === 'en' ? `hero ${sampleLayout.readingHero}` : 'hero'}${lang === 'en' ? ' en-hero' : ''}`} id="top">
-        <div className="hero-media" aria-hidden="true" />
-        <div className="hero-veil" aria-hidden="true" />
-        <Starfield />
-
-        <div className={lang === 'zh' || lang === 'en' ? `hero-inner ${sampleLayout.readingInner}` : 'hero-inner'}>
-          <div className="hero-copy">
+      <HomeIntro lang={lang}>
             <p className="eyebrow" data-reveal>
               <span className="dot" />
               {lang === 'en' ? 'Zi Wei Insight · Zi Wei Dou Shu' : t(lang, 'heroEyebrow')}
             </p>
             <h1 className="hero-title" data-reveal style={revealDelay('.1s')}>
-              {lang === 'en' ? HERO_TITLE_EN : t(lang, 'brand')}
+              {lang === 'en' ? HERO_TITLE_EN : lang === 'zh' ? '读懂自己的命盘。' : t(lang, 'brand')}
             </h1>
             {lang === 'en' ? (
               <>
@@ -111,30 +105,29 @@ export function Home() {
               </p>
             )}
             <div className="hero-actions" data-reveal style={revealDelay('.34s')}>
-              <Link href={signedIn ? '/account?v=3' : `/chart/new?lang=${lang}`} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: signedIn ? 'hero_account' : 'hero_free_chart' })}>
-                {signedIn ? t(lang, 'account') : t(lang, 'ctaFreeChart')}
+              <Link href={`/chart/new?lang=${lang}`} className="btn" onClick={() => trackEvent(E.CTA_CLICK, { button: 'hero_free_chart' })}>
+                {t(lang, 'ctaFreeChart')}
                 <span className="arw" aria-hidden="true">→</span>
               </Link>
               <Link
                 href={
                   lang === 'zh'
                     ? '/read-chart-screenshot?lang=zh'
-                    : lang === 'en'
-                      ? '/en/read-chart-screenshot'
-                      : `/full-preview?v=3&lang=${lang}`
+                    : '/en/read-chart-screenshot'
                 }
                 className="btn-ghost"
                 aria-describedby={lang === 'zh' || lang === 'en' ? 'hero-screenshot-note' : undefined}
-                onClick={() => trackEvent(E.CTA_CLICK, { button: lang === 'zh' || lang === 'en' ? 'hero_screenshot_reading' : 'hero_full_sample' })}
+                onClick={() => trackEvent(E.CTA_CLICK, { button: 'hero_screenshot_reading' })}
               >
-                {lang === 'zh' ? '免费解盘' : lang === 'en' ? 'Read a chart screenshot' : t(lang, 'heroCtaFullSample')}
+                {lang === 'zh' ? '免费截图解盘' : lang === 'en' ? 'Read a chart screenshot' : ({es:'Leer captura (EN)',fr:'Lire une capture (EN)',de:'Screenshot lesen (EN)',ja:'画像を読む（英語）',ko:'스크린샷 해석 (영어)'})[lang]}
               </Link>
             </div>
+            {lang === 'en' && <p className="mt-2 text-xs">{TRUST_COPY.en.comparison.heroPrice}</p>}
             {lang === 'zh' && (
               <div>
                 <p id="hero-screenshot-note" className="mt-2 text-xs text-[#c8bba9]">目前支持中英文命盘截图解读。</p>
                 <p className="mt-1 text-xs text-[#ded0b2]">完整版 $9.99 USD 一次性付费 · 无订阅</p>
-                <Link href="/liunian/2027" className="mt-3 inline-block text-sm text-gold underline underline-offset-4">2027 丁未年紫微斗数流年四化 →</Link>
+
               </div>
             )}
             {lang === 'en' && (
@@ -155,26 +148,10 @@ export function Home() {
             <p className="hidden sm:block mt-2 text-[12px] tracking-[0.06em] text-[rgba(244,238,225,0.6)]" data-reveal style={revealDelay('.56s')}>
               {t(lang, 'engineTrust')}
             </p>
-            <p className="hero-note hidden sm:flex" data-reveal style={revealDelay('.46s')}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-                <path d="M12 2.6l2.2 6.1 6.1 2.2-6.1 2.2L12 19.2l-2.2-6.1L3.7 10.9l6.1-2.2z" />
-              </svg>
-              {t(lang, 'tagline')}
-            </p>
             </>)}
-          </div>
-          {(lang === 'zh' || lang === 'en') && <WealthPalaceSampleZh lang={lang} />}
-        </div>
-
-        <div className="hero-edge" aria-hidden="true">
-          <i />
-          <span>{t(lang, 'heroEdge')}</span>
-        </div>
-        <div className="scroll-cue" aria-hidden="true">
-          <span>SCROLL</span>
-          <span className="line" />
-        </div>
-      </section>
+      </HomeIntro>
+      {(lang==='zh'||lang==='en') && <div className="v7-sample"><WealthPalaceSampleZh lang={lang}/></div>}
+      <Explore lang={lang} cards/>
 
       {/* CREED */}
       <section className="creed" id="creed">

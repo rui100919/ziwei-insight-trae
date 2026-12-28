@@ -92,11 +92,15 @@ type Props = {
   chart: ChartView;
   lang: Lang;
   /** 有对应解读章节的宫位名，点击可跳到对应文字。 */
+  selected?: string;
+  focusPalace?: string;
+  related?: (string|undefined)[];
+  onPick?: (key:string)=>void;
   linkedPalaces?: Set<string>;
 };
 
 /** 真实排盘结果：十二宫按传统方位排布，空宫显示借星。 */
-export function ChartBoard({ chart, lang, linkedPalaces }: Props) {
+export function ChartBoard({ chart, lang, linkedPalaces, selected, onPick, focusPalace, related }: Props) {
   const label = LABEL[lang];
   const lunar = chart.lunarInfo;
 
@@ -160,7 +164,13 @@ export function ChartBoard({ chart, lang, linkedPalaces }: Props) {
 
           const style = { gridRow: pos.row, gridColumn: pos.col };
 
-          return linkedPalaces?.has(palace.name) ? (
+          return onPick ? (
+            <button type="button" key={palace.branch} className={className} style={style}
+              aria-pressed={selected===palace.name} data-related={related?.includes(palace.name)}
+              data-annual={focusPalace===palace.name} onClick={()=>onPick(palace.name)}>
+              {inner}
+            </button>
+          ) : linkedPalaces?.has(palace.name) ? (
             <a key={palace.branch} href={`#palace-${palace.name}`} className={className} style={style}>
               {inner}
             </a>

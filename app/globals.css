@@ -26,10 +26,10 @@
   --gold-dim: rgba(184, 148, 92, 0.3);
   --cinnabar: #9e3b2b;
   --cream: #f4eee1;
-  --muted: rgba(244, 238, 225, 0.58);
+  --muted: rgba(72, 52, 35, 0.58);
   /* 夜间背景上的小字：0.34 在手机上几乎看不清，提到 0.52 仍在「次要」一档。 */
-  --muted-2: rgba(244, 238, 225, 0.52);
-  --line: rgba(244, 238, 225, 0.13);
+  --muted-2: rgba(72, 52, 35, 0.52);
+  --line: rgba(72, 52, 35, 0.13);
   --ink-line: rgba(var(--ink-rgb), 0.15);
   --ink-muted: rgba(var(--ink-rgb), 0.62);
   --ink-faint: rgba(var(--ink-rgb), 0.4);
@@ -127,7 +127,7 @@ button {
   transition: background 0.5s ease, border-color 0.5s ease, backdrop-filter 0.5s ease;
 }
 .nav.scrolled {
-  background: rgba(7, 8, 10, 0.76);
+  background: rgba(248, 244, 237, 0.76);
   backdrop-filter: blur(16px) saturate(115%);
   -webkit-backdrop-filter: blur(16px) saturate(115%);
   border-bottom-color: var(--line);
@@ -568,16 +568,16 @@ section {
   z-index: -2;
   background: linear-gradient(
       90deg,
-      rgba(7, 8, 10, 0.97) 0%,
-      rgba(7, 8, 10, 0.86) 32%,
-      rgba(7, 8, 10, 0.42) 64%,
-      rgba(7, 8, 10, 0.18) 100%
+      rgba(248, 244, 237, 0.97) 0%,
+      rgba(248, 244, 237, 0.86) 32%,
+      rgba(248, 244, 237, 0.42) 64%,
+      rgba(248, 244, 237, 0.18) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(7, 8, 10, 0.9) 0%,
-      rgba(7, 8, 10, 0.08) 30%,
-      rgba(7, 8, 10, 0.12) 62%,
+      rgba(248, 244, 237, 0.9) 0%,
+      rgba(248, 244, 237, 0.08) 30%,
+      rgba(248, 244, 237, 0.12) 62%,
       var(--ink) 100%
     );
 }
@@ -601,7 +601,7 @@ section {
   line-height: 1.22;
   letter-spacing: 0.02em;
   font-weight: 400;
-  color: #f5eedf;
+  color: var(--cream);
 }
 .hero-title em {
   font-style: normal;
@@ -890,7 +890,7 @@ section {
 .palace .nm {
   font-size: 19px;
   letter-spacing: 0.22em;
-  color: rgba(244, 238, 225, 0.95);
+  color: var(--muted);
   transition: color 0.4s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .palace .nm.translated {
@@ -902,7 +902,7 @@ section {
   margin-top: 8px;
   font-size: 10.5px;
   letter-spacing: 0.18em;
-  color: rgba(244, 238, 225, 0.38);
+  color: var(--muted);
   opacity: 0.85;
   transition: opacity 0.4s ease, color 0.4s ease;
 }
@@ -915,7 +915,7 @@ section {
 }
 .palace:hover .st {
   opacity: 1;
-  color: rgba(244, 238, 225, 0.5);
+  color: var(--muted);
 }
 .palace.p1 {
   grid-area: p1;
@@ -1056,7 +1056,7 @@ section {
   margin: 0;
   font-size: 14.5px;
   line-height: 2.1;
-  color: rgba(244, 238, 225, 0.62);
+  color: var(--muted);
 }
 .excerpt-item .tag {
   display: inline-flex;
@@ -1065,7 +1065,7 @@ section {
   margin-top: 14px;
   font-size: 10px;
   letter-spacing: 0.2em;
-  color: rgba(244, 238, 225, 0.34);
+  color: var(--muted);
 }
 .excerpt-item .tag::before {
   content: "";
@@ -1084,7 +1084,7 @@ section {
   margin-top: 22px;
   font-size: 10px;
   letter-spacing: 0.2em;
-  color: rgba(244, 238, 225, 0.34);
+  color: var(--muted);
   transition: color 0.35s ease;
 }
 .sample-excerpts .excerpt-more:hover {
@@ -1175,7 +1175,7 @@ section {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(85% 80% at 50% 52%, rgba(7, 8, 10, 0.45) 0%, rgba(7, 8, 10, 0.86) 66%, var(--ink) 100%),
+  background: radial-gradient(85% 80% at 50% 52%, rgba(248, 244, 237, 0.45) 0%, rgba(248, 244, 237, 0.86) 66%, var(--ink) 100%),
     linear-gradient(180deg, var(--ink) 0%, transparent 26%, transparent 72%, var(--ink) 100%);
 }
 .final-inner {
@@ -1303,7 +1303,7 @@ footer {
 .foot-brand span {
   font-size: 15px;
   letter-spacing: 0.22em;
-  color: rgba(244, 238, 225, 0.72);
+  color: var(--muted);
 }
 .foot-links {
   display: flex;
@@ -1492,7 +1492,7 @@ footer {
   line-height: 1.24;
   font-weight: 400;
   letter-spacing: 0.03em;
-  color: #f5eedf;
+  color: var(--cream);
   text-wrap: balance;
 }
 .cover h1 em {
@@ -1515,7 +1515,7 @@ footer {
   font-family: var(--latin);
   font-size: 12px;
   letter-spacing: 0.18em;
-  color: rgba(244, 238, 225, 0.5);
+  color: var(--muted);
 }
 .cover-meta i {
   width: 3px;
@@ -1599,7 +1599,7 @@ footer {
   text-align: center;
   font-size: 10px;
   letter-spacing: 0.32em;
-  color: rgba(244, 238, 225, 0.5);
+  color: var(--muted);
 }
 .medal-cap b {
   display: block;
@@ -1613,12 +1613,8 @@ footer {
 /* ---------------- report on paper ---------------- */
 .report {
   position: relative;
-  /* 暗色宣纸：正文区与全站深色底统一，靠金色线与星空点做层次 */
-  --paper: #07080b;
-  --paper-2: #0b0d12;
-  --paper-ink: #ece5d8;
-  --ink-rgb: 244, 238, 225;
-  --ink-line: rgba(244, 238, 225, 0.12);
+  --ink-rgb: 36, 40, 32;
+  --ink-line: rgba(72, 52, 35, 0.12);
   background: var(--paper);
   color: var(--paper-ink);
   padding: clamp(40px, 6vw, 70px) 0 clamp(60px, 9vw, 100px);
@@ -1630,11 +1626,11 @@ footer {
   pointer-events: none;
   background-image:
     radial-gradient(58% 34% at 50% 0%, rgba(184, 148, 92, 0.1), transparent 64%),
-    radial-gradient(1px 1px at 24px 36px, rgba(244, 238, 225, 0.5), transparent),
-    radial-gradient(1px 1px at 132px 96px, rgba(244, 238, 225, 0.3), transparent),
+    radial-gradient(1px 1px at 24px 36px, rgba(72, 52, 35, 0.5), transparent),
+    radial-gradient(1px 1px at 132px 96px, rgba(72, 52, 35, 0.3), transparent),
     radial-gradient(1.5px 1.5px at 232px 48px, rgba(230, 203, 146, 0.42), transparent),
-    radial-gradient(1px 1px at 68px 172px, rgba(244, 238, 225, 0.26), transparent),
-    radial-gradient(1px 1px at 196px 208px, rgba(244, 238, 225, 0.22), transparent);
+    radial-gradient(1px 1px at 68px 172px, rgba(72, 52, 35, 0.26), transparent),
+    radial-gradient(1px 1px at 196px 208px, rgba(72, 52, 35, 0.22), transparent);
   background-size: auto, 300px 240px, 300px 240px, 300px 240px, 300px 240px, 300px 240px;
   opacity: 0.6;
 }
@@ -2123,7 +2119,7 @@ footer {
   padding-left: 15px;
   font-size: 13px;
   line-height: 1.75;
-  color: rgba(244, 238, 225, 0.78);
+  color: var(--muted);
 }
 .unlock-includes li::before {
   content: "";
@@ -2142,7 +2138,7 @@ footer {
   color: var(--muted-2);
 }
 .unlock .btn-ghost {
-  border-color: rgba(244, 238, 225, 0.18);
+  border-color: rgba(72, 52, 35, 0.18);
 }
 
 .locked {
@@ -2181,7 +2177,7 @@ footer {
   max-width: 640px;
   margin: 30px auto 0;
   text-align: left;
-  border-top: 1px solid rgba(244, 238, 225, 0.12);
+  border-top: 1px solid rgba(72, 52, 35, 0.12);
 }
 .lock-row {
   display: grid;
@@ -2189,7 +2185,7 @@ footer {
   gap: 16px;
   align-items: center;
   padding: 17px 2px;
-  border-bottom: 1px solid rgba(244, 238, 225, 0.12);
+  border-bottom: 1px solid rgba(72, 52, 35, 0.12);
 }
 .lock-row .idx {
   font-family: var(--latin);
@@ -2200,7 +2196,7 @@ footer {
 .lock-row .t {
   font-size: 15px;
   letter-spacing: 0.08em;
-  color: rgba(244, 238, 225, 0.86);
+  color: var(--muted);
 }
 .lock-row .d {
   font-size: 10.5px;
@@ -2239,8 +2235,7 @@ footer {
   min-height: 100svh;
   padding: 150px 0 clamp(70px, 10vw, 120px);
   overflow: hidden;
-  /* 页面底色是暗的，墨色得跟着变浅，否则 --ink-rgb 驱动的文字在暗底上不可见 */
-  --ink-rgb: 244, 238, 225;
+  --ink-rgb: 36, 40, 32;
 }
 .page-bg {
   position: absolute;
@@ -2282,7 +2277,7 @@ footer {
   line-height: 1.34;
   font-weight: 400;
   letter-spacing: 0.03em;
-  color: #f5eedf;
+  color: var(--cream);
 }
 .side h1 em {
   font-style: normal;
@@ -2347,7 +2342,7 @@ footer {
   display: block;
   font-size: 15px;
   letter-spacing: 0.16em;
-  color: rgba(244, 238, 225, 0.86);
+  color: var(--muted);
   transition: color 0.35s ease;
 }
 .saved-item .meta {
@@ -2596,7 +2591,7 @@ footer {
   line-height: 1.34;
   font-weight: 400;
   letter-spacing: 0.03em;
-  color: #f5eedf;
+  color: var(--cream);
 }
 .summary h1 em {
   font-style: normal;
@@ -2613,7 +2608,7 @@ footer {
   margin: clamp(26px, 3.4vw, 38px) 0 0;
   padding: 26px 24px 22px;
   border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(184, 148, 92, 0.08), rgba(16, 18, 24, 0.5));
+  background: linear-gradient(160deg, rgba(184, 148, 92, 0.08), rgba(248, 244, 237, 0.5));
 }
 .price {
   display: flex;
@@ -2658,7 +2653,7 @@ footer {
   border-bottom: 1px solid var(--line);
   font-size: 12.5px;
   line-height: 1.7;
-  color: rgba(244, 238, 225, 0.72);
+  color: var(--muted);
 }
 .includes li svg {
   width: 13px;
@@ -2683,7 +2678,7 @@ footer {
 }
 .secure b {
   font-weight: 400;
-  color: rgba(244, 238, 225, 0.55);
+  color: var(--muted);
 }
 .field {
   margin: 20px 0 0;
@@ -3026,10 +3021,10 @@ footer {
 
 /* 深色卡片：替代旧的浅色 bg-white 卡片 */
 .card {
-  background: rgba(16, 18, 24, 0.72);
+  background: rgba(248, 244, 237, 0.72);
   border: 1px solid var(--line);
   border-radius: 1rem;
-  box-shadow: inset 0 1px 0 rgba(244, 238, 225, 0.04),
+  box-shadow: inset 0 1px 0 rgba(72, 52, 35, 0.04),
     0 18px 44px -32px rgba(0, 0, 0, 0.85);
 }
 
@@ -3038,7 +3033,7 @@ footer {
   width: 100%;
   border-radius: 0.75rem;
   border: 1px solid var(--line);
-  background: rgba(16, 18, 24, 0.6);
+  background: rgba(248, 244, 237, 0.6);
   padding: 0.75rem 1rem;
   font-size: 15px;
   color: var(--cream);
@@ -3096,9 +3091,9 @@ footer {
   letter-spacing: -0.015em;
 }
 .app-surface .card {
-  background: rgba(16, 18, 24, 0.92);
+  background: rgba(248, 244, 237, 0.92);
   border-color: var(--line);
-  box-shadow: inset 0 1px 0 rgba(244, 238, 225, 0.04),
+  box-shadow: inset 0 1px 0 rgba(72, 52, 35, 0.04),
     0 14px 28px -24px rgba(0, 0, 0, 0.7);
 }
 
@@ -3114,8 +3109,8 @@ footer {
 }
 .auth-page .hero-veil {
   background:
-    linear-gradient(90deg, rgba(7, 8, 10, 0.96), rgba(7, 8, 10, 0.78) 48%, rgba(7, 8, 10, 0.93)),
-    linear-gradient(180deg, rgba(7, 8, 10, 0.76), rgba(7, 8, 10, 0.16) 45%, var(--ink));
+    linear-gradient(90deg, rgba(248, 244, 237, 0.96), rgba(248, 244, 237, 0.78) 48%, rgba(248, 244, 237, 0.93)),
+    linear-gradient(180deg, rgba(248, 244, 237, 0.76), rgba(248, 244, 237, 0.16) 45%, var(--ink));
 }
 .auth-page .stars {
   z-index: -1;
@@ -3556,7 +3551,7 @@ footer {
   font-size: 10.5px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(244, 238, 225, 0.45);
+  color: var(--muted);
 }
 .meta-panel {
   background: #fbf8f1;
@@ -3721,22 +3716,21 @@ footer {
   color: rgba(var(--ink-rgb), 0.9);
 }
 .report .palace {
-  background: linear-gradient(180deg, rgba(244, 238, 225, 0.055), rgba(244, 238, 225, 0.02));
+  background: linear-gradient(180deg, rgba(72, 52, 35, 0.055), rgba(72, 52, 35, 0.02));
 }
 .report .palace[open] summary {
   background: rgba(184, 148, 92, 0.1);
 }
 .report .decade {
-  background: rgba(244, 238, 225, 0.035);
+  background: rgba(72, 52, 35, 0.035);
 }
 .report .decade.current {
   background: linear-gradient(180deg, rgba(184, 148, 92, 0.18), rgba(184, 148, 92, 0.05));
 }
-/* 这两段不在 .report 内部，拿不到暗色变量；不覆盖的话文字会沿用宣纸的深墨色，在暗底上几乎看不见 */
 .meta-panel,
 .prenote {
-  background: #0a0c11;
-  --ink-rgb: 244, 238, 225;
+  background: var(--paper);
+  --ink-rgb: 36, 40, 32;
 }
 .meta-cell span {
   color: rgba(var(--ink-rgb), 0.58);
@@ -3745,8 +3739,7 @@ footer {
   color: rgba(var(--ink-rgb), 0.8);
 }
 .meta-note.warn {
-  /* 原本是深红 #8a3b2e，暗底上换成暖赭 */
-  color: #e0a08c;
+  color: var(--cinnabar);
 }
 .meta-sub {
   color: rgba(var(--ink-rgb), 0.62);
@@ -3840,7 +3833,7 @@ footer {
   margin: 18px 0 0;
   font-size: 15px;
   line-height: 1.95;
-  color: rgba(244, 238, 225, 0.72);
+  color: var(--muted);
 }
 .digest-item {
   margin-top: 30px;
@@ -3858,7 +3851,7 @@ footer {
   margin: 10px 0 0;
   font-size: 15px;
   line-height: 1.95;
-  color: rgba(244, 238, 225, 0.82);
+  color: var(--muted);
 }
 .digest-note {
   margin: 32px 0 0;
@@ -3913,7 +3906,7 @@ footer {
   margin: 22px 0 0;
   font-size: 15px;
   line-height: 1.95;
-  color: rgba(244, 238, 225, 0.72);
+  color: var(--muted);
 }
 /* 首屏样例：直接给一段真实解读，比任何形容词都更能说明质量 */
 .guide-sample {
@@ -3932,7 +3925,7 @@ footer {
   margin: 10px 0 0;
   font-size: 15px;
   line-height: 1.95;
-  color: rgba(244, 238, 225, 0.86);
+  color: var(--muted);
 }
 /* 样例折叠按钮：首屏默认只露「金钱」「关系」两段 */
 .guide-sample-toggle {
@@ -3987,7 +3980,7 @@ footer {
   margin: 12px 0 0;
   font-size: 15px;
   line-height: 1.95;
-  color: rgba(244, 238, 225, 0.82);
+  color: var(--muted);
 }
 .guide-faq {
   margin-top: 44px;
@@ -4016,7 +4009,7 @@ footer {
   margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.9;
-  color: rgba(244, 238, 225, 0.72);
+  color: var(--muted);
 }
 .guide-cta {
   display: flex;
@@ -4044,7 +4037,7 @@ footer {
   max-width: 40ch;
   font-size: 14px;
   line-height: 1.85;
-  color: rgba(244, 238, 225, 0.68);
+  color: var(--muted);
 }
 .guide-related {
   margin-top: 48px;
@@ -5094,7 +5087,7 @@ footer {
   font-size: 12px;
   line-height: 1.6;
 }
-.payment-method-label { font-weight: 500; color: #e6cb92; margin-bottom: 10px; }
+.payment-method-label { font-weight: 500; color: var(--gold-lit); margin-bottom: 10px; }
 .payment-method-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 5px; margin: 0 auto; }
 .payment-method-mark { flex: 0 0 65px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; line-height: 1.4; color: #eee6d8; }
 .payment-method-marks img { display: block; width: 48px; height: 30px; object-fit: contain; flex: 0 0 auto; }

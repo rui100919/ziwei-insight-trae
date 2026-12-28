@@ -9,17 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: '#0B0C10',
-        'paper-deep': '#101218',
-        ink: '#F4EEE1',
-        'ink-soft': 'rgba(244,238,225,.7)',
-        'ink-muted': 'rgba(244,238,225,.5)',
-        gold: '#B8945C',
-        'gold-soft': '#E6CB92',
-        'gold-pale': '#8A6A3D',
+        paper: '#f8f4ed',
+        'paper-deep': '#f2eadf',
+        ink: '#242820',
+        'ink-soft': '#484b41',
+        'ink-muted': '#625e54',
+        gold: '#963c32',
+        'gold-soft': '#85372d',
+        'gold-pale': '#755238',
         plum: '#9E3B2B',
-        line: 'rgba(244,238,225,.13)',
-        'line-strong': 'rgba(244,238,225,.25)',
+        line: '#dacdbf',
+        'line-strong': '#b7a694',
       },
       fontFamily: {
         serif: [

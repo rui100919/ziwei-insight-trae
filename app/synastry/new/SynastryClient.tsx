@@ -533,7 +533,7 @@ export default function SynastryClient({ checkoutOpen = false }: { checkoutOpen?
               </div>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="pair-sheets grid gap-6">
               <PersonCard ui={ui} lang={lang} title={ui.personA} person={a} onChange={setA} />
               <PersonCard ui={ui} lang={lang} title={ui.personB} person={b} onChange={setB} />
             </div>

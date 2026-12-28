@@ -1,3 +1,4 @@
+import {Explore, HomeIntro} from '@/components/Explore';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EN_ARTICLES, articlePath } from '@/lib/en';
@@ -60,9 +61,7 @@ export default function EnglishHome() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="guide guide-en">
-        <div className="guide-inner">
-          <div className="guide-hero">
+      <HomeIntro lang="en">
           <nav className="guide-crumb" aria-label="Breadcrumb">
             <Link href="/">中文</Link>
             <span aria-hidden="true">/</span>
@@ -100,19 +99,16 @@ export default function EnglishHome() {
             <p className="mt-1 text-xs text-[#dfcfae] sm:hidden">Full report: $9.99 USD one-time · no subscription</p>
           </div>
 
-          {/* 先给一张虚构样例：看得懂再往下走。
-              小屏用 flex order 排在按钮之后，避免把主入口挤下去。 */}
-          <div className="guide-hero-sample mt-4 sm:mt-7">
-            <WealthPalaceSampleZh lang="en" />
-          </div>
-
           <div className="guide-meta hero-meta-tail hidden sm:flex">
             <span>Open-source engine</span>
             <span>Cities worldwide</span>
             <span>One-time $9.99 · no subscription</span>
           </div>
-        </div>
-
+              </HomeIntro>
+      <Explore lang="en" cards/>
+      <div className="guide guide-en">
+        <div className="guide-inner">
+          <WealthPalaceSampleZh lang="en" />
           <ReportComparison lang="en" showSample={false} />
           <SampleExcerpts lang="en" />
 
