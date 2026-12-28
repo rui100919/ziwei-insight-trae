@@ -107,3 +107,9 @@ body .v7-intro{position:relative;isolation:isolate;background:var(--ink);padding
 body input.ink::placeholder, body .input::placeholder, body .auth-input::placeholder { color:#716959;opacity:1 }
 body .row .fl, body .field .fl, body .row .fl small { color:var(--muted) }
 body .report { --paper-ink:#242820 }
+
+.pair-sheets { grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)) }
+.pair-sheets .sheet { padding:24px 20px;min-width:0;overflow-wrap:anywhere }
+.pair-sheets .row { grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0 }
+.pair-sheets .ink { max-width:100%;width:100%;min-height:44px;font-size:17px;padding-inline:8px }
+.pair-sheets .sheet-head { flex-wrap:wrap;gap:8px }
