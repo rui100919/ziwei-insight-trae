@@ -13,15 +13,15 @@ const copy:Record<Lang,string[]> = {
  ja:['関連情報','二人の相性','2027年の運勢（英語）','出生時刻が不明（英語）','命盤を読み解く十二の宮','宮を選ぶと意味が表示されます。','解説用の図です。個人の命盤ではありません。','二人の対話や期待の違いを考えます。','一年の四化の読み方を紹介します。','出生時刻の候補を絞る方法を紹介します。','さらに詳しく','宮の意味'],
  ko:['더 보기','두 사람의 궁합','2027년 (영어)','출생 시간 안내 (영어)','명반으로 보는 열두 영역','궁을 선택해 의미를 확인하세요.','개인 명반이 아닌 설명용 그림입니다.','서로의 소통 방식과 기대를 살펴보세요.','한 해의 사화를 읽는 방법을 알아보세요.','출생 시간의 범위를 좁히는 방법을 알아보세요.','관련 주제','궁의 의미']
 };
-export function Explore({lang,cards=false}:{lang:Lang;cards?:boolean}){
+function Explore({lang}:{lang:Lang}){
  const c=copy[lang];
  const links=[lang==='zh'?'/synastry':'/synastry?lang='+lang,lang==='zh'?'/liunian/2027':'/en/2027-zi-wei-forecast','/en/unknown-birth-time'];
- return <nav className={cards?'v7-tools':'v7-pills'} aria-label={c[10]}>
- {cards?<h2>{c[10]}</h2>:<span>{c[0]}</span>}
+ return <nav className="v7-pills" aria-label={c[10]}>
+ <span>{c[0]}</span>
  {links.map((href,i)=><Link key={href} href={href} prefetch={false}>
  <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5">
  {i===0?<><circle cx="8" cy="12" r="6"/><circle cx="16" cy="12" r="6"/></>:i===1?<><path d="M1 19L9 9l5 6 4-4 5 8Z"/><circle cx="15" cy="6" r="3"/></>:<><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></>}</svg>
- {c[i+1]}{cards&&<small>{c[i+7]} ↗</small>}</Link>)}</nav>
+ {c[i+1]}</Link>)}</nav>
 }
 
 const questions:Record<Lang,string[]>={
@@ -131,17 +131,18 @@ export function HomeIntro({lang,children}:{lang:Lang;children:ReactNode}){
  return <section className="v7-intro" id="top"><div className="v7-grid">
  <div className="v7-copy">{children}<Explore lang={lang}/></div>
  <div className="v7-wheel"><h2>{c[4]}</h2><p>{c[5]}</p>
- <svg viewBox="0 0 460 460" role="group" aria-label={c[4]}>
+ <div className="wheel-face"><svg viewBox="0 0 460 460" role="group" aria-label={c[4]}>
  <circle cx="230" cy="230" r="224" fill="none" stroke="#98765a" strokeDasharray="2 6"/>
  {labels.map((label,i)=>{
  const a=-90-i*30,[x,y]=point(160,a).split(' ');
  return <g key={i} role="button" tabIndex={0} aria-label={label} aria-pressed={index===i} onClick={()=>select(i)}
  onKeyDown={e=>{if(['Enter',' '].includes(e.key)){e.preventDefault(); select(i)}}}>
  <path d={['M',point(215,a-14.6),'A215 215 0 0 1',point(215,a+14.6),'L',point(106,a+14.6),'A106 106 0 0 0',point(106,a-14.6),'Z'].join(' ')}/>
- <text x={x} y={y} dy=".35em" fontSize={label.length>9?12:15}>{label}</text></g>})}
+ <text x={x} y={y} dy=".35em" fontSize={label.length>8?13:label.length>4?15:18} textLength={label.length>7?70:undefined} lengthAdjust="spacingAndGlyphs">{label}</text></g>})}
  <circle cx="230" cy="230" r="103" fill="#fff9eec9" stroke="#c3ab92"/>
- <text x="230" y="236" fill="#903429" fontSize={labels[index].length>8?22:28}>{labels[index]}</text>
- </svg><small>{c[6]}</small></div>
- <div className="v7-info" aria-live="polite"><small>{c[11]}</small><h2>{labels[index]}</h2><p>{AREA[lang][key]}</p><div>{questions[lang][index]}</div></div>
+ </svg>
+ <a className="wheel-center" href="#palace-meaning">{labels[index]}<span aria-hidden="true">↓</span></a>
+ </div><small>{c[6]}</small></div>
+ <div id="palace-meaning" tabIndex={-1} className="v7-info" aria-live="polite"><small>{c[11]}</small><h2>{labels[index]}</h2><p>{AREA[lang][key]}</p><div>{questions[lang][index]}</div></div>
  </div></section>
 }
