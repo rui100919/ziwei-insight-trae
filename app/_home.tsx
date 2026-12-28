@@ -2,12 +2,11 @@
 
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { HOME_SAMPLE_LABELS, PALACE_LABELS, t, type Lang } from '@/lib/i18n';
+import { HOME_SAMPLE_LABELS, t, type Lang } from '@/lib/i18n';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
 import { WealthPalaceSampleZh } from '@/components/WealthPalaceSampleZh';
 import { ReportComparison } from '@/components/ReportComparison';
 import { TRUST_COPY } from '@/lib/trust-copy';
-import {AREA} from '@/lib/palace-teaser';
 import {HomeIntro} from '@/components/Explore';
 import { useLang } from '@/components/LangProvider';
 
@@ -60,7 +59,6 @@ function sealLines(s: string): string[] {
 
 export function Home() {
   const { lang } = useLang();
-  const [topic, setTopic] = useState<number | null>(null);
   // 已登录时首屏主按钮改为「我的账户」，不再展示无意义的「注册」。
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
@@ -152,95 +150,17 @@ export function Home() {
             </p>
             </>)}
       </HomeIntro>
+      <nav id="palaces" className="home-guides" aria-label={t(lang, 'navPalaces')}>
+        <Link href="/guides" className="home-guide">
+          <strong>{GUIDES_LINK[lang]}{lang !== 'zh' && ' (ZH)'} ↗</strong>
+          <span>{t(lang, 'palacesDesc')}</span>
+        </Link>
+        <div>
+          {lang !== 'zh' && <Link href="/liunian/2027">{LIUNIAN_LINK[lang]} (ZH) →</Link>}
+          <Link href="/en" lang="en">English version →</Link>
+        </div>
+      </nav>
       {(lang==='zh'||lang==='en') && <div className="v7-sample"><WealthPalaceSampleZh lang={lang}/></div>}
-
-      {/* CREED */}
-      <section className="creed" id="creed">
-        <div className="wrap">
-          <div className="creed-inner">
-            <div data-reveal>
-              <p className="label">
-                <span className="cn">{t(lang, 'creedLabel')}</span>
-              </p>
-              <h2>{t(lang, 'creedTitle')}</h2>
-              <p className="creed-body">{t(lang, 'creedBody')}</p>
-              <div className="creed-meta">
-                <span className="seal" aria-hidden="true">
-                  {sealLines(t(lang, 'sealChars')).map((ch, i) => (
-                    <span key={i}>{ch}</span>
-                  ))}
-                </span>
-              </div>
-            </div>
-            <div className="scroll-strip" data-reveal style={revealDelay('.15s')} aria-hidden="true">
-              <p className="vertical">
-                <span>{t(lang, 'creedScroll')}</span>
-              </p>
-              <span className="cap">Zi Wei Insight</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PALACES */}
-      <section className="palaces" id="palaces">
-        <div className="wrap">
-          <div className="palaces-head">
-            <div data-reveal>
-              <p className="label">
-                <span className="cn">{t(lang, 'navPalaces')}</span>
-              </p>
-              <h2>{t(lang, 'palacesTitle')}</h2>
-            </div>
-            <p data-reveal style={revealDelay('.12s')}>
-              {t(lang, 'palacesDesc')}
-            </p>
-          </div>
-
-          <div className="chart-grid" data-reveal>
-            {PALACE_LABELS[lang].map((name, i) => (
-              <button type="button" aria-pressed={topic === i} onClick={()=>setTopic(i)} className={`palace p${i + 1}`} key={name}>
-                <span className="idx">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <div className={`nm${lang === 'zh' || lang === 'ja' ? '' : ' translated'}`}>{name}</div>
-                </div>
-              </button>
-            ))}
-
-            <div className="mid">
-              <div className="mid-inner">
-                <svg className="mid-mark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                  <circle cx="40" cy="40" r="38" stroke="currentColor" strokeWidth="0.7" opacity="0.55" />
-                  <circle cx="40" cy="40" r="28" stroke="currentColor" strokeWidth="0.6" opacity="0.3" strokeDasharray="2 5" />
-                  <circle cx="40" cy="40" r="18" stroke="currentColor" strokeWidth="0.6" opacity="0.3" />
-                  <path d="M40 22l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="currentColor" opacity="0.9" />
-                  <circle cx="40" cy="40" r="2" fill="#FCF8EF" />
-                </svg>
-                <div className="mid-name">{t(lang, 'palacesMidName')}</div>
-                <div className="mid-line" aria-hidden="true" />
-              </div>
-            </div>
-          </div>
-
-          <div aria-live="polite" className="topic-note">
-            {topic !== null && <p><strong>{PALACE_LABELS[lang][topic]}</strong> · {AREA[lang][topic===7?'仆役':PALACE_LABELS.zh[topic]]}</p>}
-          </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3" data-reveal>
-            <Link href="/guides" className="btn-ghost">
-              {GUIDES_LINK[lang]}
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/liunian/2027" className="btn-ghost">
-              {LIUNIAN_LINK[lang]}
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/en" className="btn-ghost">
-              English version
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* READING SAMPLE */}
       <section className="reading" id="sample">
@@ -333,6 +253,11 @@ export function Home() {
           </div>
         </div>
       </section>
+      <aside id="creed" className="home-principle" aria-label={t(lang, 'creedLabel')}>
+        <strong>{t(lang, 'creedTitle')}</strong>{' '}
+        <span>{t(lang, 'creedScroll')}</span>{' '}
+        <span>{t(lang, 'creedBody')}</span>
+      </aside>
     </>
   );
 }

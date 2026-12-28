@@ -71,6 +71,10 @@ export async function generateMetadata({
   };
 }
 
-export default function Page() {
-  return <Client />;
+export default async function Page({ searchParams }: {
+  searchParams: Promise<{ time?: string; full?: string }>;
+}) {
+  const params = await searchParams;
+  const unknown = params.time === 'unknown' && params.full !== '1';
+  return <Client key={unknown ? 'unknown' : 'standard'} startUnknown={unknown} />;
 }
