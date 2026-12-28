@@ -5,17 +5,17 @@ import {PALACE_LABELS, type Lang} from '@/lib/i18n';
 import {AREA} from '@/lib/palace-teaser';
 
 const copy:Record<Lang,string[]> = {
- zh:['你也可以看：','两人合盘','2027 流年','时辰不确定（英文）','一张盘，十二个侧面。','选择一个宫位，看看它代表什么。','示意图，不是个人命盘','从两个人的相处方式，了解沟通与期待。','看看丁未年的四化如何落在命盘上。','了解如何根据已知信息缩小出生时辰范围。','继续探索','宫位含义示例'],
- en:['Explore','Compatibility','2027 forecast','Birth time (English guide)','One chart, twelve perspectives','Select a life area to explore it.','Illustration only · Not your chart','Explore communication and expectations in a relationship.','See how the four annual transformations work.','Learn how to narrow down a possible birth time.','Explore more','About this palace'],
- es:['Explora','Compatibilidad','2027 (EN)','Hora natal (guía en inglés)','Una carta, doce ámbitos','Elige un ámbito para conocerlo.','Ejemplo ilustrativo, no es tu carta','Explora la comunicación y las expectativas en pareja.','Descubre las cuatro transformaciones del año.','Aprende a acotar tu hora de nacimiento.','Más recursos','Qué representa'],
- fr:['À voir','Compatibilité','2027 (EN)','Heure de naissance (anglais)','Douze facettes de votre thème','Choisissez un domaine à explorer.','Illustration, sans données personnelles','Explorez les attentes et le dialogue dans une relation.','Découvrez les quatre transformations annuelles.','Apprenez à préciser votre heure de naissance.','Pour aller plus loin','Ce palais évoque'],
- de:['Mehr','Partnerschaft','2027 (EN)','Geburtszeit (engl. Ratgeber)','Eine Karte, zwölf Lebensbereiche','Wähle einen Bereich aus.','Beispiel ohne persönliche Daten','Entdecke, wie ihr miteinander redet und was ihr erwartet.','Lerne die vier Wandlungen des Jahres kennen.','So kannst du deine Geburtszeit eingrenzen.','Weitere Themen','Dieser Bereich steht für'],
- ja:['関連情報','二人の相性','2027年の運勢（英語）','出生時刻が不明（英語）','命盤を読み解く十二の宮','宮を選ぶと意味が表示されます。','解説用の図です。個人の命盤ではありません。','二人の対話や期待の違いを考えます。','一年の四化の読み方を紹介します。','出生時刻の候補を絞る方法を紹介します。','さらに詳しく','宮の意味'],
- ko:['더 보기','두 사람의 궁합','2027년 (영어)','출생 시간 안내 (영어)','명반으로 보는 열두 영역','궁을 선택해 의미를 확인하세요.','개인 명반이 아닌 설명용 그림입니다.','서로의 소통 방식과 기대를 살펴보세요.','한 해의 사화를 읽는 방법을 알아보세요.','출생 시간의 범위를 좁히는 방법을 알아보세요.','관련 주제','궁의 의미']
+ zh:['你也可以看：','两人合盘','2027 流年','不知道出生时辰？','一张盘，十二个侧面。','选择一个宫位，看看它代表什么。','示意图，不是个人命盘','从两个人的相处方式，了解沟通与期待。','看看丁未年的四化如何落在命盘上。','了解如何根据已知信息缩小出生时辰范围。','继续探索','宫位含义示例'],
+ en:['Explore','Compatibility','2027 forecast','Unsure of your birth time?','One chart, twelve perspectives','Select a life area to explore it.','Illustration only · Not your chart','Explore communication and expectations in a relationship.','See how the four annual transformations work.','Learn how to narrow down a possible birth time.','Explore more','About this palace'],
+ es:['Explora','Compatibilidad','2027 (EN)','¿No sabes a qué hora naciste?','Una carta, doce ámbitos','Elige un ámbito para conocerlo.','Ejemplo ilustrativo, no es tu carta','Explora la comunicación y las expectativas en pareja.','Descubre las cuatro transformaciones del año.','Aprende a acotar tu hora de nacimiento.','Más recursos','Qué representa'],
+ fr:['À voir','Compatibilité','2027 (EN)','Heure de naissance inconnue ?','Douze facettes de votre thème','Choisissez un domaine à explorer.','Illustration, sans données personnelles','Explorez les attentes et le dialogue dans une relation.','Découvrez les quatre transformations annuelles.','Apprenez à préciser votre heure de naissance.','Pour aller plus loin','Ce palais évoque'],
+ de:['Mehr','Partnerschaft','2027 (EN)','Geburtszeit unbekannt?','Eine Karte, zwölf Lebensbereiche','Wähle einen Bereich aus.','Beispiel ohne persönliche Daten','Entdecke, wie ihr miteinander redet und was ihr erwartet.','Lerne die vier Wandlungen des Jahres kennen.','So kannst du deine Geburtszeit eingrenzen.','Weitere Themen','Dieser Bereich steht für'],
+ ja:['関連情報','二人の相性','2027年の運勢（英語）','生まれた時間がわからない？','命盤を読み解く十二の宮','宮を選ぶと意味が表示されます。','解説用の図です。個人の命盤ではありません。','二人の対話や期待の違いを考えます。','一年の四化の読み方を紹介します。','出生時刻の候補を絞る方法を紹介します。','さらに詳しく','宮の意味'],
+ ko:['더 보기','두 사람의 궁합','2027년 (영어)','태어난 시간을 모르시나요?','명반으로 보는 열두 영역','궁을 선택해 의미를 확인하세요.','개인 명반이 아닌 설명용 그림입니다.','서로의 소통 방식과 기대를 살펴보세요.','한 해의 사화를 읽는 방법을 알아보세요.','출생 시간의 범위를 좁히는 방법을 알아보세요.','관련 주제','궁의 의미']
 };
 function Explore({lang}:{lang:Lang}){
  const c=copy[lang];
- const links=[lang==='zh'?'/synastry':'/synastry?lang='+lang,lang==='zh'?'/liunian/2027':'/en/2027-zi-wei-forecast','/en/unknown-birth-time'];
+ const links=[lang==='zh'?'/synastry':'/synastry?lang='+lang,lang==='zh'?'/liunian/2027':'/en/2027-zi-wei-forecast',lang==='en'?'/en/unknown-birth-time':'/chart/new?lang='+lang+'&time=unknown'];
  return <nav className="v7-pills" aria-label={c[10]}>
  <span>{c[0]}</span>
  {links.map((href,i)=><Link key={href} href={href} prefetch={false}>

@@ -188,7 +188,7 @@ type CandidateSource = {
   gender: 'male' | 'female';
 };
 
-export default function NewChartPage() {
+export default function NewChartPage({ startUnknown = false }: { startUnknown?: boolean }) {
   const { lang } = useLang();
   const s = S[lang];
   const router = useRouter();
@@ -207,7 +207,7 @@ export default function NewChartPage() {
   const monthInputRef = useRef<HTMLInputElement>(null);
   const dayInputRef = useRef<HTMLInputElement>(null);
   const [birthTime, setBirthTime] = useState('12:00');
-  const [timeKnown, setTimeKnown] = useState(true);
+  const [timeKnown, setTimeKnown] = useState(!startUnknown);
   // 时辰未定：只展示不随时辰改变的信息，不生成解读、不进入付费。
   const [timeFacts, setTimeFacts] = useState<TimeFacts | null>(null);
   // 时辰未定：十二个时段的候选盘，供用户并排比对后选定。
@@ -269,7 +269,7 @@ export default function NewChartPage() {
       if (!demoStore.getUser()) demoStore.setUser({ id: 'demo-user', email: 'demo@example.com' });
       const list = demoStore.getBirthProfiles();
       setProfiles(list);
-      if (list.length) { setSelectedId(list[0].id); setMode('select'); }
+      if (list.length) { setSelectedId(list[0].id); if (!startUnknown) setMode('select'); }
       else setMode('new');
       setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai');
       return;
@@ -308,12 +308,12 @@ export default function NewChartPage() {
         };
       }) as DemoBirthProfile[];
       setProfiles(list);
-      if (list.length) { setSelectedId(list[0].id); setMode('select'); }
+      if (list.length) { setSelectedId(list[0].id); if (!startUnknown) setMode('select'); }
       else setMode('new');
       setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai');
 
       // 刚才因为未登录被弹去登录页：把提交前的表单原样填回来。
-      const draft = readChartDraft();
+      const draft = startUnknown ? null : readChartDraft();
       if (draft) {
         setMode('new');
         setLabel(draft.label);
@@ -331,7 +331,7 @@ export default function NewChartPage() {
         setResumeDraft(!draft.full);
       }
     });
-  }, [router]);
+  }, [router, startUnknown]);
 
   function handleCitySelect(city: City) {
     setLongitude(String(city.lon));
