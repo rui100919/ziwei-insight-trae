@@ -1,4 +1,4 @@
-import {Explore, HomeIntro} from '@/components/Explore';
+import {HomeIntro} from '@/components/Explore';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WhatsAppShare } from '@/components/WhatsAppShare';
@@ -115,7 +115,6 @@ export default function SpanishHome() {
             <span>Pago único de $9.99, sin suscripción</span>
           </div>
               </HomeIntro>
-      <Explore lang="es" cards/>
       <div className="guide">
         <div className="guide-inner">
           <ReportComparison lang="es" showSample={false} />

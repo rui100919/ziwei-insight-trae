@@ -1,3 +1,6 @@
+'use client';
+import { useState } from 'react';
+import { AREA } from '@/lib/palace-teaser';
 import Link from 'next/link';
 import type { Lang } from '@/lib/i18n';
 
@@ -59,7 +62,7 @@ const COPY = {
     more: '看完整样品',
     center: '1990 · 阴女',
     centerSub: '命宫在巳',
-    chartLabel: '虚构样例盘：高亮的是财帛宫',
+    chartLabel: '虚构样例盘，选择宫位查看含义',
   },
   en: {
     bad: 'Fictional example · not your chart',
@@ -74,11 +77,12 @@ const COPY = {
     more: 'Read the full sample',
     center: '1990 · Female',
     centerSub: 'Life palace in Si',
-    chartLabel: 'Fictional sample chart, with the Wealth palace highlighted',
+    chartLabel: 'Fictional chart. Choose a palace to see its meaning.',
   },
 } as const;
 
 export function WealthPalaceSampleZh({ lang = 'zh' }: { lang?: Lang }) {
+  const [selected, setSelected] = useState('财帛');
   const c = COPY[lang === 'en' ? 'en' : 'zh'];
   const cells = lang === 'en' ? EN_CELLS : ZH_CELLS;
 
@@ -95,34 +99,30 @@ export function WealthPalaceSampleZh({ lang = 'zh' }: { lang?: Lang }) {
         </h2>
       </div>
 
-      {/* 迷你盘面：宫位按这张样例盘的实际排布，只高亮财帛宫 */}
+      {/* 迷你盘面：宫位按这张样例盘的实际排布，默认选中财帛宫 */}
       <div
-        role="img"
+        role="group"
         aria-label={c.chartLabel}
         className="wealth-chart mb-3 grid grid-cols-4 gap-1 text-[10px] leading-tight sm:text-[11px]"
       >
-        {cells.map((cell) => {
-          const hot = cell.name === '财帛' || cell.name === 'Wealth';
+        {cells.map((cell, i) => {
+          const key = ZH_CELLS[i].name;
           return (
-            <div
-              key={cell.name}
-              style={{ gridRow: cell.row, gridColumn: cell.col }}
-              className={
-                hot
-                  ? 'min-h-[46px] rounded border border-[#e6ba75] bg-[#3c2c20] px-1 py-1 text-[#ffe7bb]'
-                  : 'min-h-[46px] rounded border border-[#455069] bg-[#1a2537] px-1 py-1 text-[#c9d2e2]'
-              }
-            >
+            <button type="button" key={key} aria-pressed={selected===key}
+              onClick={()=>setSelected(key)}
+              style={{ gridRow: cell.row, gridColumn: cell.col }}>
               <span className="block font-medium">{cell.name}</span>
               {cell.stars && <span className="mt-0.5 block opacity-90">{cell.stars}</span>}
-            </div>
+            </button>
           );
         })}
         <div
-          aria-hidden="true"
+          aria-live="polite"
           style={{ gridRow: '2 / span 2', gridColumn: '2 / span 2' }}
           className="grid place-content-center rounded border border-[#9d8057]/40 px-1 text-center"
         >
+          <strong>{cells[ZH_CELLS.findIndex(cell=>cell.name===selected)].name}</strong>
+          <span>{AREA[lang][selected==='交友'?'仆役':selected]}</span>
           <span className="text-[11px] text-[#e6ba75]">{c.center}</span>
           <span className="mt-0.5 text-[10px] text-[#a9b3c4]">{c.centerSub}</span>
         </div>

@@ -1,4 +1,4 @@
-import {Explore, HomeIntro} from '@/components/Explore';
+import {HomeIntro} from '@/components/Explore';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
@@ -113,7 +113,6 @@ export default function KoreanHome() {
             <span>1회 $9.99 · 구독 없음</span>
           </div>
               </HomeIntro>
-      <Explore lang="ko" cards/>
       <div className="guide">
         <div className="guide-inner">
           <ReportComparison lang="ko" showSample={false} />

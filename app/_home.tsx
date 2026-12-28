@@ -7,7 +7,8 @@ import { SampleExcerpts } from '@/components/SampleExcerpts';
 import { WealthPalaceSampleZh } from '@/components/WealthPalaceSampleZh';
 import { ReportComparison } from '@/components/ReportComparison';
 import { TRUST_COPY } from '@/lib/trust-copy';
-import {Explore, HomeIntro} from '@/components/Explore';
+import {AREA} from '@/lib/palace-teaser';
+import {HomeIntro} from '@/components/Explore';
 import { useLang } from '@/components/LangProvider';
 
 import { trackEvent, E } from '@/lib/analytics';
@@ -59,6 +60,7 @@ function sealLines(s: string): string[] {
 
 export function Home() {
   const { lang } = useLang();
+  const [topic, setTopic] = useState<number | null>(null);
   // 已登录时首屏主按钮改为「我的账户」，不再展示无意义的「注册」。
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
@@ -151,7 +153,6 @@ export function Home() {
             </>)}
       </HomeIntro>
       {(lang==='zh'||lang==='en') && <div className="v7-sample"><WealthPalaceSampleZh lang={lang}/></div>}
-      <Explore lang={lang} cards/>
 
       {/* CREED */}
       <section className="creed" id="creed">
@@ -198,12 +199,12 @@ export function Home() {
 
           <div className="chart-grid" data-reveal>
             {PALACE_LABELS[lang].map((name, i) => (
-              <div className={`palace p${i + 1}`} key={name}>
+              <button type="button" aria-pressed={topic === i} onClick={()=>setTopic(i)} className={`palace p${i + 1}`} key={name}>
                 <span className="idx">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <div className={`nm${lang === 'zh' || lang === 'ja' ? '' : ' translated'}`}>{name}</div>
                 </div>
-              </div>
+              </button>
             ))}
 
             <div className="mid">
@@ -221,6 +222,9 @@ export function Home() {
             </div>
           </div>
 
+          <div aria-live="polite" className="topic-note">
+            {topic !== null && <p><strong>{PALACE_LABELS[lang][topic]}</strong> · {AREA[lang][topic===7?'仆役':PALACE_LABELS.zh[topic]]}</p>}
+          </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3" data-reveal>
             <Link href="/guides" className="btn-ghost">
               {GUIDES_LINK[lang]}

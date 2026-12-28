@@ -1,4 +1,4 @@
-import {Explore, HomeIntro} from '@/components/Explore';
+import {HomeIntro} from '@/components/Explore';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EN_ARTICLES, articlePath } from '@/lib/en';
@@ -105,7 +105,6 @@ export default function EnglishHome() {
             <span>One-time $9.99 · no subscription</span>
           </div>
               </HomeIntro>
-      <Explore lang="en" cards/>
       <div className="guide guide-en">
         <div className="guide-inner">
           <WealthPalaceSampleZh lang="en" />
