@@ -9,6 +9,7 @@ import { isLang, type Lang } from '@/lib/i18n';
 function langFromRequest(request: NextRequest): Lang | null {
   const query = request.nextUrl.searchParams.get('lang');
   if (isLang(query)) return query;
+  if (/^\/synastry(?:\/new|\/me)?$/.test(request.nextUrl.pathname)) return 'zh';
   const fromPath = request.nextUrl.pathname.match(/^\/(en|es|ko)(?:\/|$)/)?.[1];
   return isLang(fromPath) ? fromPath : null;
 }

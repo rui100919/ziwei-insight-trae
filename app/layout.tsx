@@ -6,6 +6,7 @@ import { LANG_META, isLang, type Lang } from '@/lib/i18n';
 import { SITE_URL, seoRobots } from '@/lib/seo';
 // 手机端样式单独一份，必须在 globals.css 之后引入（同为媒体查询，后者覆盖前者）
 import './styles/mobile.css';
+import './styles/dawn.css';
 import { LangProvider } from '@/components/LangProvider';
 import { Header } from '@/components/Header';
 import { MainFrame } from '@/components/MainFrame';

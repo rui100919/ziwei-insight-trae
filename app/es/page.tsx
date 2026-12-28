@@ -1,3 +1,4 @@
+import {Explore, HomeIntro} from '@/components/Explore';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WhatsAppShare } from '@/components/WhatsAppShare';
@@ -64,9 +65,7 @@ export default function SpanishHome() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="guide">
-        <div className="guide-inner">
-          <div className="guide-hero">
+      <HomeIntro lang="es">
           <nav className="guide-crumb" aria-label="Ruta de navegación">
             <Link href="/">中文</Link>
             <span aria-hidden="true">/</span>
@@ -102,7 +101,8 @@ export default function SpanishHome() {
                 →
               </span>
             </Link>
-            <Link className="btn-ghost" href="/full-preview?lang=es">
+            <Link className="btn-ghost" href="/en/read-chart-screenshot">Leer captura (EN)</Link>
+            <Link className="basis-full text-sm underline" href="/full-preview?lang=es">
               Ver una lectura de ejemplo
             </Link>
             <p className="basis-full mt-1 text-xs text-[#dfcfae] sm:hidden">{TRUST_COPY.es.comparison.heroPrice}</p>
@@ -114,8 +114,10 @@ export default function SpanishHome() {
             <span>Ciudades de todo el mundo</span>
             <span>Pago único de $9.99, sin suscripción</span>
           </div>
-        </div>
-
+              </HomeIntro>
+      <Explore lang="es" cards/>
+      <div className="guide">
+        <div className="guide-inner">
           <ReportComparison lang="es" showSample={false} />
           <SampleExcerpts lang="es" />
 

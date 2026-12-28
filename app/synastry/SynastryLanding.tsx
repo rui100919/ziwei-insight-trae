@@ -33,7 +33,7 @@ export default function SynastryLanding({ initialLang, explicit }: { initialLang
             lineHeight: 1.34,
             fontWeight: 400,
             letterSpacing: '.03em',
-            color: '#f5eedf',
+            color: 'var(--cream)',
           }}
         >
           {ui.title}

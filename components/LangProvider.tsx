@@ -1,5 +1,6 @@
 'use client';
 
+import {usePathname} from 'next/navigation';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { isLang, LANG_META, normalizeLang, type Lang } from '@/lib/i18n';
 
@@ -7,6 +8,7 @@ type Ctx = { lang: Lang; setLang: (l: Lang) => void };
 const LanguageContext = createContext<Ctx>({ lang: 'zh', setLang: () => {} });
 
 export function LangProvider({ children, initial }: { children: ReactNode; initial?: Lang }) {
+  const pathname = usePathname();
   const [lang, setLangState] = useState<Lang>(initial ?? 'zh');
 
   useEffect(() => {
@@ -30,6 +32,12 @@ export function LangProvider({ children, initial }: { children: ReactNode; initi
     const detected = browser.map((item) => item.toLowerCase().split('-')[0]).find(isLang);
     setLangState(detected ?? normalizeLang(navigator.language));
   }, [initial]);
+
+  useEffect(() => {
+    if (!/^\/synastry(?:\/new|\/me)?$/.test(pathname)) return;
+    const query = new URLSearchParams(window.location.search).get('lang');
+    setLangState(isLang(query) ? query : 'zh');
+  }, [pathname]);
 
   // 切语言时同步 <html lang>，屏幕阅读器和浏览器翻译都依赖它。
   useEffect(() => {

@@ -1,3 +1,4 @@
+import {Explore, HomeIntro} from '@/components/Explore';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
@@ -64,9 +65,7 @@ export default function KoreanHome() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="guide">
-        <div className="guide-inner">
-          <div className="guide-hero">
+      <HomeIntro lang="ko">
           <nav className="guide-crumb" aria-label="Breadcrumb">
             <Link href="/">中文</Link>
             <span aria-hidden="true">/</span>
@@ -101,7 +100,8 @@ export default function KoreanHome() {
                 →
               </span>
             </Link>
-            <Link className="btn-ghost" href="/ko/full-preview">
+            <Link className="btn-ghost" href="/en/read-chart-screenshot">스크린샷 해석 (영어)</Link>
+            <Link className="basis-full text-sm underline" href="/ko/full-preview">
               샘플 해석 보기
             </Link>
             <p className="basis-full mt-1 text-xs text-[#dfcfae] sm:hidden">{TRUST_COPY.ko.comparison.heroPrice}</p>
@@ -112,8 +112,10 @@ export default function KoreanHome() {
             <span>전 세계 도시</span>
             <span>1회 $9.99 · 구독 없음</span>
           </div>
-        </div>
-
+              </HomeIntro>
+      <Explore lang="ko" cards/>
+      <div className="guide">
+        <div className="guide-inner">
           <ReportComparison lang="ko" showSample={false} />
           <SampleExcerpts lang="ko" />
 

@@ -18,7 +18,7 @@ export const PALACE_PICK_ORDER = [
 ] as const;
 
 /** 这一宫管什么（只用于开头一句，避免和付费完整报告的逐宫标题重复）。 */
-const AREA: Record<Lang, Record<string, string>> = {
+export const AREA: Record<Lang, Record<string, string>> = {
   zh: { 命宫: '你这个人的底色', 夫妻: '亲密关系', 财帛: '钱怎么进出', 官禄: '做事与职业', 迁移: '出门在外的状态', 福德: '内心的松弛感', 疾厄: '身体与压力', 田宅: '住处与家底', 父母: '长辈与支持', 兄弟: '同辈与合作', 子女: '晚辈与作品', 仆役: '朋友与人脉' },
   en: { 命宫: 'your basic nature', 夫妻: 'close relationships', 财帛: 'money in and out', 官禄: 'work and career', 迁移: 'how you are when away from home', 福德: 'your inner ease', 疾厄: 'the body and stress', 田宅: 'home and what you keep', 父母: 'elders and support', 兄弟: 'peers and cooperation', 子女: 'juniors and what you make', 仆役: 'friends and contacts' },
   es: { 命宫: 'tu forma de ser de base', 夫妻: 'las relaciones cercanas', 财帛: 'cómo entra y sale el dinero', 官禄: 'el trabajo y la carrera', 迁移: 'cómo estás fuera de casa', 福德: 'tu tranquilidad interior', 疾厄: 'el cuerpo y el estrés', 田宅: 'el hogar y lo que conservas', 父母: 'los mayores y el apoyo', 兄弟: 'los iguales y la cooperación', 子女: 'los menores y lo que creas', 仆役: 'amistades y contactos' },
