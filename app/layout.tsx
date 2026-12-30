@@ -27,6 +27,8 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  appleWebApp: { capable: true, title: "紫微光年", statusBarStyle: "default" },
+  icons: { apple: [{url: "/ziwei-apple.png", sizes:"180x180", type:"image/png"}] },
   title: {
     default: 'Zi Wei Insight · 紫微光年',
     template: '%s · Zi Wei Insight',

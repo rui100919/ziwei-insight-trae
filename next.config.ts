@@ -3,6 +3,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: 'standalone',
+  outputFileTracingIncludes: { '/download/android': ['./releases/*.apk'] },
   /**
    * 预览环境统一回 X-Robots-Tag: noindex，比页面级 meta 更硬（页面 metadata 改不了它），
    * 避免 Railway 预览域名被搜索引擎单独收录。
