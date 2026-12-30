@@ -1,0 +1,11 @@
+.box{max-width:510px;margin:4px auto 20px;color:#702b25;font:500 14px/1.45 system-ui,sans-serif;text-align:left}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row a,.row button{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left;background:#fffaf3;color:#772d26;min-height:64px;border:1px solid #d7b8a8;border-radius:14px;padding:10px;font:inherit;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.row svg{flex:none}
+.row small{display:block;font-size:12px;font-weight:400;color:#684d40;margin-top:2px}
+.row :is(a,button):hover,.row button[aria-expanded=true]{background:#f6e6da}
+.box :is(a,button):focus-visible{outline:3px solid #872e24;outline-offset:3px}
+.box p{padding:14px 4px 0;line-height:1.75}
+.box p a{text-decoration:underline}
+@media(max-width:440px){.row{grid-template-columns:1fr}.row a,.row button{justify-content:flex-start;padding-left:20px;min-height:58px}}
+@media(display-mode:standalone){.box{display:none}}

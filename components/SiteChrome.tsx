@@ -1,5 +1,6 @@
 'use client';
 
+import MobileAccess from "./MobileAccess";
 import Link from 'next/link';
 import { isDemoMode } from '@/lib/demo';
 import { t, type Lang } from '@/lib/i18n';
@@ -43,6 +44,7 @@ export function SiteFooter() {
   const f = FOOTER[lang];
   return (
     <footer className="border-t border-line/80 px-5 py-5 text-center text-[11px] leading-relaxed text-ink-muted print:hidden">
+      <MobileAccess lang={lang} />
       {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && (
         <p className="mb-1">
           <WhatsAppConsult className="inline-flex items-center gap-1.5 text-gold underline decoration-line hover:text-gold-soft" />
