@@ -1,0 +1,357 @@
+.zw-entry * {
+  box-sizing: border-box;
+}
+.zw-entry html {
+  background: #f8f4ed;
+  color: #302b24;
+  font:
+    16px/1.65 system-ui,
+    sans-serif;
+  scroll-padding: 20px;
+}
+.zw-entry body {
+  margin: 0;
+}
+.zw-entry body:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 630px;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #fcf8f1cc, #faf4ea77 48%, #f8f4ed),
+    url(/armillary-dawn.webp) center 52% / cover;
+}
+.zw-entry header,
+.zw-entry main {
+  width: min(94%, 1050px);
+  margin: auto;
+}
+.zw-entry header,
+.zw-entry header a,
+.zw-entry .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.zw-entry header {
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1px solid #79523b35;
+}
+.zw-entry header a:first-child {
+  font:
+    600 21px Georgia,
+    serif;
+  color: #40271f;
+}
+.zw-entry a,
+.zw-entry summary {
+  color: #872e25;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+}
+.zw-entry a:hover {
+  text-decoration: underline;
+}
+.zw-entry .intro {
+  text-align: center;
+  padding: 44px 0 24px;
+}
+.zw-entry small {
+  display: block;
+  color: #65574b;
+  font-size: 14px;
+}
+.zw-entry .intro small,
+.zw-entry .result > small:first-child {
+  letter-spacing: 0.14em;
+  color: #8a352b;
+  font-size: 12px;
+  font-weight: 650;
+}
+.zw-entry h1,
+.zw-entry h2,
+.zw-entry legend {
+  font-family: Georgia, 'Noto Serif TC', serif;
+}
+.zw-entry h1 {
+  font-size: clamp(30px, 4.4vw, 50px);
+  line-height: 1.25;
+  margin: 14px 0;
+}
+.zw-entry em {
+  display: block;
+  color: #8f3429;
+  font-style: normal;
+  font-size: 0.76em;
+  margin-top: 6px;
+}
+.zw-entry h2 {
+  font-size: 29px;
+  line-height: 1.24;
+  margin: 14px 0;
+}
+.zw-entry h3 {
+  font-size: 18px;
+  margin: 12px 0 6px;
+}
+.zw-entry p {
+  margin: 6px 0 16px;
+}
+.zw-entry form,
+.zw-entry .result {
+  padding: 28px;
+  border: 1px solid #dfcfc0;
+  border-radius: 22px;
+  background: #fffcf7f7;
+  box-shadow: 0 10px 28px #57321b0a;
+}
+.zw-entry form > small,
+.zw-entry form > p,
+.zw-entry .actions {
+  justify-content: center;
+  text-align: center;
+}
+.zw-entry .pair,
+.zw-entry .fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.zw-entry .fields {
+  gap: 14px;
+}
+.zw-entry fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.zw-entry legend {
+  font-size: 22px;
+  color: #822e25;
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+.zw-entry fieldset small {
+  margin-top: 12px;
+}
+.zw-entry .pair fieldset + fieldset {
+  border-left: 1px solid #eaded2;
+  padding-left: 22px;
+}
+.zw-entry label {
+  font-size: 14px;
+  font-weight: 550;
+  min-width: 0;
+}
+.zw-entry button,
+.zw-entry select,
+.zw-entry input {
+  appearance: auto;
+  color: inherit;
+  background: #fffdf9;
+  font: inherit;
+  font-size: 16px;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid #cebba9;
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+.zw-entry input,
+.zw-entry select {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  font-weight: 400;
+}
+.zw-entry button {
+  border-radius: 30px;
+  color: #802e24;
+  padding: 10px 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.zw-entry button:hover {
+  background: #faeadc;
+}
+.zw-entry button.primary {
+  background: #912f24;
+  color: white;
+  border-color: transparent;
+}
+.zw-entry button.primary:hover {
+  background: #74251f;
+}
+.zw-entry .actions {
+  margin: 24px 0 12px;
+  flex-wrap: wrap;
+}
+.zw-entry .result,
+.zw-entry .single,
+.zw-entry article,
+.zw-entry footer,
+.zw-entry :lang(en) form {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.zw-entry .result,
+.zw-entry article,
+.zw-entry footer {
+  margin: 28px auto;
+}
+.zw-entry .result:focus {
+  outline: none;
+}
+.zw-entry .note {
+  background: #f7efe4;
+  padding: 15px 20px;
+  margin: 20px 0;
+  border-radius: 14px;
+}
+.zw-entry .board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(88px, auto);
+  gap: 5px;
+}
+.zw-entry .board button {
+  border-radius: 10px;
+  font: 13px/1.4 system-ui;
+  padding: 7px;
+  color: #534335;
+  overflow-wrap: anywhere;
+}
+.zw-entry .board b {
+  display: block;
+  color: #7e2b22;
+  font-size: 14px;
+}
+.zw-entry .board button[aria-pressed='true'] {
+  background: #f7ded1;
+  border: 2px solid #923328;
+}
+.zw-entry .center {
+  grid-area: 2/2/4/4;
+  align-self: center;
+  text-align: center;
+  color: #893125;
+}
+.zw-entry .center strong {
+  display: block;
+  font:
+    600 22px Georgia,
+    serif;
+}
+.zw-entry article h2 {
+  margin-top: 36px;
+}
+.zw-entry details {
+  border-top: 1px solid #dcccc0;
+  padding: 14px 0;
+}
+.zw-entry footer {
+  padding: 12px 0 40px;
+}
+.zw-entry footer small {
+  font-size: 12px;
+}
+.zw-entry button:focus-visible,
+.zw-entry select:focus,
+.zw-entry input:focus,
+.zw-entry a:focus-visible {
+  outline: 3px solid #963d32;
+  outline-offset: 2px;
+}
+.zw-entry [role='alert'] {
+  color: #a22a1f;
+}
+
+@media (max-width: 840px) {
+  .zw-entry .pair {
+    grid-template-columns: 1fr;
+  }
+  .zw-entry .pair fieldset + fieldset {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .zw-entry .pair fieldset:first-child {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e6d8c6;
+  }
+  .zw-entry form,
+  .zw-entry .result {
+    padding: 19px;
+  }
+  .zw-entry .intro {
+    padding: 26px 0 10px;
+  }
+  .zw-entry main,
+  .zw-entry header {
+    width: 92%;
+  }
+  .zw-entry .intro p {
+    font-size: 15px;
+  }
+  .zw-entry .actions button {
+    width: 100%;
+  }
+  .zw-entry .board {
+    gap: 3px;
+  }
+  .zw-entry .board button,
+  .zw-entry .board b {
+    font-size: 12px;
+    padding: 2px;
+  }
+  .zw-entry .board b {
+    padding: 0;
+  }
+  .zw-entry .center strong {
+    font-size: 16px;
+  }
+  .zw-entry header a:first-child {
+    font-size: 17px;
+  }
+  .zw-entry header {
+    font-size: 14px;
+  }
+  .zw-entry header a {
+    gap: 6px;
+  }
+  .zw-entry .fields {
+    gap: 10px;
+  }
+  .zw-entry input,
+  .zw-entry select {
+    padding: 6px;
+  }
+  .zw-entry header {
+    padding: 14px 0;
+  }
+  .zw-entry small {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 370px) {
+  .zw-entry .fields {
+    grid-template-columns: 1fr;
+  }
+  .zw-entry form,
+  .zw-entry .result {
+    padding: 14px;
+  }
+  .zw-entry h1 {
+    font-size: 26px;
+  }
+  .zw-entry header {
+    font-size: 13px;
+  }
+  .zw-entry .actions button {
+    padding-inline: 8px;
+  }
+}

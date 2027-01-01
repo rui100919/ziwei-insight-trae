@@ -51,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       alternates: { languages: langAlternates('/full-preview') },
     },
+    { url: `${base}/zh-hant/synastry`, lastModified: now, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: synastryLocale('/synastry', undefined).languages } },
     { url: `${base}/synastry`, lastModified: now, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: synastryLocale('/synastry', undefined).languages } },
     { url: `${base}/synastry/me`, lastModified: now, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: synastryLocale('/synastry/me', undefined).languages } },
     { url: `${base}/synastry/new`, lastModified: now, changeFrequency: 'monthly', priority: 0.3, alternates: { languages: synastryLocale('/synastry/new', undefined).languages } },

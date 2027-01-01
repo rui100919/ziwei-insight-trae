@@ -15,7 +15,7 @@ test('synastry: 无参数固定中文，?lang=xx 自规范，hreflang 中文指 
   assert.equal(detected.canonical, base);
   assert.equal(detected.languages['zh-CN'], base);
   assert.equal(detected.languages['x-default'], base);
-  assert.equal(Object.keys(detected.languages).length, 8);
+  assert.equal(Object.keys(detected.languages).length, 9);
 
   for (const lang of SUPPORTED_LANGS) {
     const selected = synastryLocale(path, lang);
@@ -25,7 +25,7 @@ test('synastry: 无参数固定中文，?lang=xx 自规范，hreflang 中文指 
     assert.equal(selected.canonical, lang === 'zh' ? base : base + '?lang=' + lang);
     assert.equal(selected.languages[LANG_META[lang].htmlLang], lang === 'zh' ? base : base + '?lang=' + lang);
     assert.equal(selected.languages['x-default'], base);
-    assert.equal(Object.keys(selected.languages).length, 8);
+    assert.equal(Object.keys(selected.languages).length, 9);
   }
 
   // 数组参数取第一个；非法值按无参数处理。

@@ -1,4 +1,5 @@
 'use client';
+import {record as recordEntry} from '@/lib/entry-events';
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -426,7 +427,7 @@ export default function SynastryClient({ checkoutOpen = false }: { checkoutOpen?
       }
 
       if (res.ok && data?.url) {
-        window.location.href = data.url as string;
+        recordEntry('pair','checkout_started'); window.location.href = data.url as string;
         return;
       }
       const code = (data as { error?: string } | null)?.error;

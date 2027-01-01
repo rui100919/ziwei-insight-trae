@@ -10,5 +10,5 @@ export function synastryLocale(path: string, query: unknown) {
   const raw = Array.isArray(query) ? query[0] : query;
   const explicit = isLang(raw);
   const lang = isLang(raw) ? raw : 'zh';
-  return { lang, explicit, canonical: langUrl(path, lang), languages: langAlternates(path) };
+  return { lang, explicit, canonical: langUrl(path, lang), languages: path === '/synastry' ? {...langAlternates(path), 'zh-Hant':langUrl('/zh-hant/synastry','zh')} : langAlternates(path) };
 }
