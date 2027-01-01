@@ -100,6 +100,7 @@ export default function KoreanHome() {
                 →
               </span>
             </Link>
+            <Link href="/daily-fortune?lang=ko" className="btn-ghost">오늘의 사주 →</Link>
             <Link className="btn-ghost" href="/en/read-chart-screenshot">스크린샷 해석 (영어)</Link>
             <Link className="basis-full text-sm underline" href="/ko/full-preview">
               샘플 해석 보기

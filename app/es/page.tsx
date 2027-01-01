@@ -101,6 +101,7 @@ export default function SpanishHome() {
                 →
               </span>
             </Link>
+              <Link href="/daily-fortune?lang=es" className="btn-ghost">BaZi diario →</Link>
             <Link className="btn-ghost" href="/en/read-chart-screenshot">Leer captura (EN)</Link>
             <Link className="basis-full text-sm underline" href="/full-preview?lang=es">
               Ver una lectura de ejemplo

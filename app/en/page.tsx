@@ -85,6 +85,7 @@ export default function EnglishHome() {
               <Link href="/chart/new?lang=en" className="btn !px-3 sm:!px-5">
                 Get my free chart
               </Link>
+              <Link href="/daily-fortune?lang=en" className="btn-ghost">Daily BaZi →</Link>
               <Link href="/en/read-chart-screenshot" className="btn-ghost !px-3 sm:!px-5" aria-describedby="screenshot-note">
                 Read a chart screenshot
               </Link>

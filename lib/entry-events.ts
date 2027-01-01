@@ -19,10 +19,11 @@ export function valid(a: unknown): a is string[] {
     return false;
   const [entry, event, id, test, ...tags] = a;
   return (
-    ['pair', 'chart'].includes(entry) &&
+    ['pair', 'chart', 'daily'].includes(entry) &&
     [
       ...stages,
-      entry === 'pair' ? 'synastry_completed' : 'chart_completed',
+      entry === 'pair' ? 'synastry_completed' : entry === 'daily' ? 'daily_completed' : 'chart_completed',
+      ...(entry === 'daily' ? ['subscription_created'] : []),
     ].includes(event) &&
     /^[a-f0-9]{32}$/.test(id) &&
     ['live', 'test'].includes(test) &&
