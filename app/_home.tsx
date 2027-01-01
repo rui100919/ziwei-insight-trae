@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { copy as dailyCopy } from '@/lib/daily/copy';
 import type { CSSProperties } from 'react';
 import { HOME_SAMPLE_LABELS, t, type Lang } from '@/lib/i18n';
 import { SampleExcerpts } from '@/components/SampleExcerpts';
@@ -121,6 +122,7 @@ export function Home() {
               >
                 {lang === 'zh' ? '免费截图解盘' : lang === 'en' ? 'Read a chart screenshot' : ({es:'Leer captura (EN)',fr:'Lire une capture (EN)',de:'Screenshot lesen (EN)',ja:'画像を読む（英語）',ko:'스크린샷 해석 (영어)'})[lang]}
               </Link>
+              <Link href={`/daily-fortune?lang=${lang}`} className="btn-ghost">{dailyCopy.title[lang]} →</Link>
             </div>
             {lang === 'en' && <p className="mt-2 text-xs">{TRUST_COPY.en.comparison.heroPrice}</p>}
             {lang === 'zh' && (

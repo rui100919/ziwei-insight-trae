@@ -55,6 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/synastry`, lastModified: now, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: synastryLocale('/synastry', undefined).languages } },
     { url: `${base}/synastry/me`, lastModified: now, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: synastryLocale('/synastry/me', undefined).languages } },
     { url: `${base}/synastry/new`, lastModified: now, changeFrequency: 'monthly', priority: 0.3, alternates: { languages: synastryLocale('/synastry/new', undefined).languages } },
+    { url: `${base}/daily-fortune`, lastModified: now, changeFrequency: 'weekly', priority: 0.9, alternates: { languages: langAlternates('/daily-fortune') } },
     { url: `${base}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/guides/overseas-birth-time`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     ...guides,

@@ -1,0 +1,6 @@
+import { createSub } from '@/lib/daily/subscriptions';
+export const runtime='nodejs';
+const cap=new Map<string,{n:number;end:number}>();
+export async function POST(req:Request){const origin=req.headers.get('origin');const base=(process.env.NEXT_PUBLIC_SITE_URL||new URL(req.url).origin).replace(/\/$/,'');if(origin!==base)return new Response(null,{status:403});const length=Number(req.headers.get('content-length'));if(!length||length>2048||!req.headers.get('content-type')?.startsWith('application/json'))return new Response(null,{status:400});
+ const key=(req.headers.get('x-forwarded-for')||'local').split(',')[0];const now=Date.now();if(cap.size>10000)cap.clear();const a=cap.get(key);if(a&&a.end>now&&a.n>=10)return new Response(null,{status:429});cap.set(key,a&&a.end>now?{n:a.n+1,end:a.end}:{n:1,end:now+3600000});
+ try{const x=await createSub(await req.json());console.info(JSON.stringify({category:'daily_calendar',event:'subscription_created',mode:process.env.DAILY_CALENDAR_PREVIEW==='1'?'test':'live'}));return Response.json({url:base+'/api/daily-subscription/'+x.token,expires:x.expires},{headers:{'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}})}catch{return Response.json({error:'unable'},{status:400})}}
