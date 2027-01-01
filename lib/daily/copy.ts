@@ -2,7 +2,7 @@ import type { Lang } from '@/lib/i18n';
 import type { Daily } from './engine';
 const l=(zh:string,en:string,es:string,fr:string,de:string,ja:string,ko:string)=>({zh,en,es,fr,de,ja,ko});
 export const copy={
- title:l('每日运势','Daily Chinese Astrology','Tu día según BaZi','Votre journée selon le BaZi','Täglicher BaZi-Ausblick','今日の運勢（四柱推命）','오늘의 사주 운세'),
+ title:l('每日运势（八字）','Daily BaZi Forecast','Tu día según BaZi','Votre journée selon le BaZi','Täglicher BaZi-Ausblick','今日の運勢（四柱推命）','오늘의 사주 운세'),
  sub:l('每一天，给自己一点方向。','A small moment of reflection for every day.','Un momento de reflexión cada día.','Un moment de réflexion chaque jour.','Ein Moment der Besinnung für jeden Tag.','毎日に、ひとつの気づきを。','매일, 나를 위한 작은 성찰.'),
  free:l('30天日历免费体验 · 无需绑卡','30-day free calendar trial · no card','30 días de calendario gratis · sin tarjeta','30 jours de calendrier offerts · sans carte','30 Tage Kalender gratis · ohne Karte','30日間の無料カレンダー・カード不要','30일 무료 달력 · 카드 불필요'),
  today:l('今天','Today','Hoy','Aujourd’hui','Heute','今日','오늘'),
