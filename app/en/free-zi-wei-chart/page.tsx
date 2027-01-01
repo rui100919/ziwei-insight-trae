@@ -1,25 +1,26 @@
 import type { Metadata } from 'next';
+import Calculator from '@/components/entry/Calculator'
 import Link from 'next/link';
 
 const PATH = '/en/free-zi-wei-chart';
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ziwei-insight.com').replace(/\/$/, '');
 
 export const metadata: Metadata = {
-  title: 'Zi Wei Dou Shu (ZWDS) Chart Calculator Guide',
+  title: 'Free Zi Wei Dou Shu Calculator – Your 12-Palace Chart',
   description:
-    'Learn how to use the free Zi Wei Dou Shu (ZWDS) chart calculator with your birth date, time and city. No sign-up. Interpretations are for cultural reference only.',
+    'Calculate your free 12-palace Zi Wei Dou Shu chart with your birth date, time and city. No sign-up. Interpretations are for cultural reference only.',
   alternates: { canonical: PATH, languages: { en: PATH, 'x-default': '/' } },
   openGraph: {
     type: 'website',
     url: PATH,
     siteName: 'Zi Wei Insight',
-    title: 'Zi Wei Dou Shu (ZWDS) Chart Calculator Guide',
+    title: 'Free Zi Wei Dou Shu Calculator – Your 12-Palace Chart',
     description:
       'Learn how to calculate your Zi Wei Dou Shu (ZWDS) birth chart for free, with no account. Interpretations are for cultural reference only.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zi Wei Dou Shu (ZWDS) Chart Calculator Guide',
+    title: 'Free Zi Wei Dou Shu Calculator – Your 12-Palace Chart',
     description:
       'Learn how to calculate your Zi Wei Dou Shu (ZWDS) birth chart for free, with no account. Interpretations are for cultural reference only.',
   },
@@ -121,7 +122,7 @@ export default function FreeZiWeiChartPage() {
           </nav>
 
           <p className="eyebrow">Free tool</p>
-          <h1>Zi Wei Dou Shu (ZWDS) Chart Calculator Guide</h1>
+          <h1>Free Zi Wei Dou Shu Calculator – Your 12-Palace Chart</h1>
           <div className="guide-meta">
             <span>About a minute</span>
             <span>No email, no phone number</span>
@@ -136,6 +137,7 @@ export default function FreeZiWeiChartPage() {
             the same details gets the same chart. The reading you see afterwards only refers to what is in it.
           </p>
 
+          <Calculator en={true}/>
           <div className="guide-screen-cta">
             <Link href="/chart/new?lang=en" className="btn">
               Get your free chart

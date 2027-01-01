@@ -1,4 +1,5 @@
 'use client';
+import {record as recordEntry} from '@/lib/entry-events';
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -389,7 +390,7 @@ export default function ReportPage() {
       }
 
       if (res.ok && data.url) {
-        window.location.href = data.url;
+        recordEntry('chart','checkout_started'); window.location.href = data.url;
         return;
       }
       if (data.error === 'ALREADY_PENDING') {

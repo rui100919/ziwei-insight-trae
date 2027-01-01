@@ -1,4 +1,5 @@
 'use client';
+import {record as recordEntry} from '@/lib/entry-events';
 
 import { ReportComparison } from '@/components/ReportComparison';
 
@@ -141,7 +142,7 @@ export default function FullPreviewPage({ digest }: { digest?: React.ReactNode }
         body: JSON.stringify({ productId: 'full_report' }),
       });
       const data = await res.json();
-      if (res.ok && data.url) { window.location.href = data.url; return; }
+      if (res.ok && data.url) { recordEntry('chart','checkout_started'); window.location.href = data.url; return; }
       if (data.error === 'NEED_LOGIN') setError(t(lang, 'buyNeedLogin'));
       else if (data.error === 'PAYMENTS_NOT_CONFIGURED' || data.error === 'DEMO_MODE') setError(t(lang, 'buyUnavailable'));
       else setError(t(lang, 'buyError'));
