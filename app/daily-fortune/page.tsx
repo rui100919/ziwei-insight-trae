@@ -15,6 +15,6 @@ const desc:Record<Lang,string>={
 };
 export async function generateMetadata({searchParams}:{searchParams:Promise<{lang?:string}>}):Promise<Metadata>{
  const lang=resolveLang((await searchParams).lang,(await headers()).get('accept-language'));
- return {title:copy.title[lang]+' · BaZi',description:desc[lang],alternates:{canonical:langUrl('/daily-fortune',lang),languages:langAlternates('/daily-fortune')},robots:seoRobots()}
+ return {title:copy.title[lang],description:desc[lang],alternates:{canonical:langUrl('/daily-fortune',lang),languages:langAlternates('/daily-fortune')},robots:seoRobots()}
 }
 export default function Page(){return <DailyClient/>}
