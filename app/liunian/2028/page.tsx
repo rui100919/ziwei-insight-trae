@@ -3,8 +3,8 @@ import { annualReferenceSections } from '@/components/liunian/AnnualReference';
 import ForecastArticle, { type ForecastFaq, type ForecastRelated, type ForecastSection } from '@/components/liunian/ForecastArticle';
 
 const PATH = '/liunian/2028';
-const TITLE = "2028 戊申年紫微斗数流年四化｜命宫主星与十二宫解读";
-const DESC = "2028 戊申年紫微斗数流年四化：贪狼化禄、太阴化权、右弼化科、天机化忌。附四化表、命宫十四主星、十二宫与三年对照，仅供参考。";
+const TITLE = "2028 紫微斗数流年运势：戊申年四化与十二宫参考";
+const DESC = "2028 戊申年紫微斗数流年运势：四化为贪狼化禄、太阴化权、右弼化科、天机化忌。按十二宫与命宫主星说明可对照的生活主题，附三年四化对照与免费排盘。";
 
 export const metadata: Metadata = {
   title: TITLE,
