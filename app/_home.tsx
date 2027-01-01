@@ -156,6 +156,7 @@ export function Home() {
           <span>{t(lang, 'palacesDesc')}</span>
         </Link>
         <div>
+          {lang === 'zh' && <Link href="/liunian/2028">2028 戊申年流年运势 →</Link>}
           {lang !== 'zh' && <Link href="/liunian/2027">{LIUNIAN_LINK[lang]} (ZH) →</Link>}
           <Link href="/en" lang="en">English version →</Link>
         </div>
